@@ -187,6 +187,10 @@ window.addEventListener("unhandledrejection", function (e) {
     scrollbar-width: none;
   }
   .shorts-rail::-webkit-scrollbar { display: none; }
+  /* Zentriert die Reihe, wenn alle Kacheln hineinpassen — bleibt bei
+     Überbreite scrollbar (auto-Margins kollabieren dann auf 0) */
+  .shorts-rail .short:first-child { margin-left: auto; }
+  .shorts-rail .short:last-child { margin-right: auto; }
   .short {
     flex: 0 0 auto;
     width: clamp(148px, 42vw, 230px);
@@ -1242,25 +1246,20 @@ window.addEventListener("unhandledrejection", function (e) {
   <p class="shorts-lead" data-reveal>Tippen zum Abspielen</p>
   <div class="shorts-gallery shorts--untouched">
   <div class="shorts-rail" tabindex="0" aria-label="Kurzvideos">
-    <button class="short" type="button" data-video="JFgugqPO0Vs">
-      <img src="images/shorts/JFgugqPO0Vs.jpg" alt="" loading="lazy" decoding="async">
+    <button class="short" type="button" data-video="nzQvhUfN4-U">
+      <img src="images/shorts/nzQvhUfN4-U.jpg" alt="" loading="lazy" decoding="async">
       <span class="short-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
-      <span class="sr-only">Kurzvideo 1 von 4 abspielen</span>
+      <span class="sr-only">Kurzvideo 1 von 3 abspielen</span>
     </button>
-    <button class="short" type="button" data-video="7tr2oq-hb24">
-      <img src="images/shorts/7tr2oq-hb24.jpg" alt="" loading="lazy" decoding="async">
+    <button class="short" type="button" data-video="ALL6dQ1NZgc">
+      <img src="images/shorts/ALL6dQ1NZgc.jpg" alt="" loading="lazy" decoding="async">
       <span class="short-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
-      <span class="sr-only">Kurzvideo 2 von 4 abspielen</span>
-    </button>
-    <button class="short" type="button" data-video="sPil0OVsIyM">
-      <img src="images/shorts/sPil0OVsIyM.jpg" alt="" loading="lazy" decoding="async">
-      <span class="short-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
-      <span class="sr-only">Kurzvideo 3 von 4 abspielen</span>
+      <span class="sr-only">Kurzvideo 2 von 3 abspielen</span>
     </button>
     <button class="short" type="button" data-video="uEHC1P5MyUg">
       <img src="images/shorts/uEHC1P5MyUg.jpg" alt="" loading="lazy" decoding="async">
       <span class="short-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
-      <span class="sr-only">Kurzvideo 4 von 4 abspielen</span>
+      <span class="sr-only">Kurzvideo 3 von 3 abspielen</span>
     </button>
   </div>
   <button class="shorts-arrow shorts-arrow--prev" type="button" aria-label="Vorherige Kurzvideos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1571,9 +1570,12 @@ if (isMobile) {
           moon.style.opacity = Math.max(0, mOpacity).toFixed(2);
           /* Drei Bögen quer über den Bildschirm statt einem — die Kurve führt
              immer nach links INS Bild (eine symmetrische Sinuswelle um den
-             rechten Ankerpunkt schöbe den Mond zur Hälfte aus dem Bild) */
+             rechten Ankerpunkt schöbe den Mond zur Hälfte aus dem Bild).
+             |sin| statt (1−cos)/2: gleiche Bogenlagen, aber mit sofortigem
+             Anlauf — die flache Kosinus-Anfahrt ließ den Mond auf hohen
+             Mobilseiten die ersten Bildschirme lang stillstehen */
           var topOffset = 80 * pct + Math.sin(pct * Math.PI * 3) * 6 + sink;
-          var sweep = (1 - Math.cos(pct * Math.PI * 6)) / 2; /* 0→1→0, drei Mal */
+          var sweep = Math.abs(Math.sin(pct * Math.PI * 3)); /* 0→1→0, drei Mal */
           moon.style.transform = 'translate(' + (-sweep * 75).toFixed(2) + 'vw,' + topOffset.toFixed(2) + 'vh) translateZ(0)';
         }
 
