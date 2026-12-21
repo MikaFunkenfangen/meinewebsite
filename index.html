@@ -1538,13 +1538,26 @@ if (isMobile) {
     var parallaxAktiv = window.matchMedia('(min-width: 701px)').matches &&
       !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    var ticking = false;
-    function onScrollFrame() {
+    /* Durchlaufende Zeichenschleife statt Scroll-Events: iOS Safari
+       liefert Scroll-Ereignisse beim Wischen und Austrudeln nur
+       stockend, der Mond ruckelte und blieb hängen. Hier wird jeder
+       Bildschirm-Frame aus der echten Scroll-Position gezeichnet, und
+       die Bahn läuft leicht geglättet hinterher, damit sie nie springt.
+       Hat sich nichts bewegt, zeichnet der Frame nichts neu. */
+    var glattPct = -1, gezeichnetPct = -2, gezeichnetY = -1;
+    function himmelFrame() {
       try {
         /* Math.max fängt negatives scrollY beim iOS-Überscrollen ab */
         var scrollY = Math.max(window.scrollY, 0);
         var scrollH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-        var pct = Math.min(scrollY / scrollH, 1);
+        var zielPct = Math.min(scrollY / scrollH, 1);
+        if (glattPct < 0) glattPct = zielPct;
+        glattPct += (zielPct - glattPct) * 0.14;
+        if (Math.abs(zielPct - glattPct) < 0.0004) glattPct = zielPct;
+        if (glattPct === gezeichnetPct && scrollY === gezeichnetY) return;
+        gezeichnetPct = glattPct;
+        gezeichnetY = scrollY;
+        var pct = glattPct;
 
         // Stars
         if (starsCanvas) {
@@ -1592,16 +1605,10 @@ if (isMobile) {
 
 
       } finally {
-        ticking = false;
+        rAF(himmelFrame);
       }
     }
-
-    window.addEventListener('scroll', function() {
-      if (!ticking) {
-        rAF(onScrollFrame);
-        ticking = true;
-      }
-    }, { passive: true });
+    rAF(himmelFrame);
 
   })();
 
