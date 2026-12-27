@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "vorschau",
+      "runtimeExecutable": "/usr/bin/ruby",
+      "runtimeArgs": ["-run", "-e", "httpd", ".", "-p", "8735", "-b", "127.0.0.1"],
+      "port": 8735
+    },
+    {
       "name": "static-site",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
