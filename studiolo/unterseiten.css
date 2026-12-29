@@ -7,7 +7,7 @@
 .sprung a{pointer-events:auto;padding:12px 2px;font-style:italic;font-size:max(18px,calc(var(--fs)*.95));line-height:1;text-shadow:0 0 10px #000;background:linear-gradient(var(--honig),var(--honig)) 50% 84%/0 1px no-repeat;transition:background-size .4s var(--aus),color .3s}@media(hover:hover){.sprung a:hover{color:#ffe3b0;background-size:100% 1px}}
 .knopf{display:inline-block;font-style:italic;font-size:calc(var(--fs)*1.02);line-height:1;padding:.76em 1.5em .84em;border-radius:3em;border:1px solid rgba(240,211,160,.65);color:#ffe9c4;background:rgba(20,13,9,.55);box-shadow:0 0 26px rgba(255,205,130,.2),inset 0 0 14px rgba(255,205,130,.1);transition:background .3s,color .3s,box-shadow .3s}
 @media(hover:hover){.knopf:hover{background:#f0d3a0;color:#20140c;box-shadow:0 0 44px rgba(255,205,130,.5)}}
-html:not(.js) .menue{position:relative;visibility:visible;opacity:1;grid-template-columns:1fr}html:not(.js) .menue-bild{display:none}
+html:not(.js) .menue{position:relative;visibility:visible;opacity:1}
 h1,h2{font-family:Hermis,serif;font-weight:400}
 .js:not(.ruhig) .auf{opacity:0;transform:translate3d(0,34px,0);transition:opacity .7s,transform .9s var(--aus)}.js:not(.ruhig) .auf.an{opacity:1;transform:none}
 
@@ -17,7 +17,7 @@ h1,h2{font-family:Hermis,serif;font-weight:400}
 .expand-btn{margin-top:.7em;padding:.5em 0;font-style:italic;font-size:calc(var(--fs)*1.02);line-height:1.2;color:var(--honig);border-bottom:1px solid currentColor;transition:color .25s}.expand-btn .btn-less,.expanded .btn-more{display:none}.expanded .btn-less{display:inline}@media(hover:hover){.expand-btn:hover{color:#fff}.bogen .expand-btn:hover{color:#1f1510}}.bogen .expand-btn{color:var(--rost)}
 
 /* ---------- Bücher ---------- */
-.b-seite{background:#0d0a08}.b-seite main{overflow:hidden}
+.b-seite{background:#0d0a08}.b-seite main{overflow:hidden;overflow:clip}
 .regal{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}.regal img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:brightness(.82) saturate(.9)}
 .regal::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(13,10,8,.94) 6%,rgba(13,10,8,.76) 40%,rgba(13,10,8,.36) 72%,rgba(13,10,8,.55)),linear-gradient(0deg,#0d0a08 1%,rgba(13,10,8,0) 38%)}
 .werk{position:relative;min-height:max(calc(var(--svh)*100),560px);display:flex;align-items:center;overflow:hidden;padding:calc(var(--svh)*11) var(--pad) calc(var(--svh)*7)}
@@ -146,6 +146,7 @@ html:not(.js) img[data-src$="u-regal.jpg"]{content:url(bilder/u-regal.jpg)}
 html:not(.js) img[data-src$="u-kreuzgang.jpg"]{content:url(bilder/u-kreuzgang.jpg)}
 html:not(.js) img[data-src$="u-wald.jpg"]{content:url(bilder/u-wald.jpg)}
 html:not(.js) img[data-src$="u-abend.jpg"]{content:url(bilder/u-abend.jpg)}
+html:not(.js) img[data-src$="land.jpg"]{content:url(bilder/land.jpg)}html:not(.js) .nacht-vorn{display:none}
 html:not(.js) img[data-src$="u-gruen1.png"]{content:url(bilder/u-gruen1.png)}
 html:not(.js) img[data-src$="u-gruen2.png"]{content:url(bilder/u-gruen2.png)}
 html:not(.js) img[data-src$="u-ranke2.png"]{content:url(bilder/u-ranke2.png)}
@@ -153,3 +154,10 @@ html:not(.js) img[data-src$="seelen-ruecken.jpg"]{content:url(bilder/seelen-ruec
 html:not(.js) img[data-src$="seelen-vorn.jpg"]{content:url(bilder/seelen-vorn.jpg)}
 html:not(.js) img[data-src$="liebe-ruecken.jpg"]{content:url(bilder/liebe-ruecken.jpg)}
 html:not(.js) img[data-src$="liebe-vorn.jpg"]{content:url(bilder/liebe-vorn.jpg)}
+
+/* Gemalte Landschaften hinter den Texten der Bücherseite, davor zieht der Mond */
+.nacht{position:relative;padding-top:var(--luft)}.nacht>.teil{z-index:1}.nacht>.teil:nth-child(2){padding-top:0}.nacht-grund{position:absolute;top:0;right:0;bottom:0;left:0}.nacht-halt{position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}
+.nacht-halt picture{display:block;position:absolute;top:0;left:0;width:100%;height:100%}.nacht-halt img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.nacht-halt::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(13,10,8,.6)}
+.nacht-grund::before,.nacht-grund::after{content:'';position:absolute;z-index:1;left:0;right:0;height:calc(var(--svh)*45);pointer-events:none}.nacht-grund::before{top:0;background:linear-gradient(#0d0a08,rgba(13,10,8,0))}.nacht-grund::after{bottom:0;background:linear-gradient(rgba(13,10,8,0),#0d0a08)}
+.nacht .teil{text-shadow:0 0 3px rgba(13,10,8,.9),0 0 12px rgba(13,10,8,.85)}.nacht .bogen,.nacht .video{text-shadow:none}
+.m-kontakt .mond,.himmel .mond{z-index:0}

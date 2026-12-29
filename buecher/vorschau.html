@@ -26,13 +26,13 @@
 <body class="b-seite">
 <canvas class="staub" aria-hidden="true"></canvas>
 <div class="menue" id="menue"><nav aria-label="Bereiche"><ul>
-  <li><a href="../" data-bild="siegel.jpg">Startseite</a></li>
-  <li><a href="../buecher/" aria-current="page" data-bild="m-buch-gross.jpg">Bücher &amp; Kolumnen</a></li>
-  <li><a href="../ueber-mich/" data-bild="m-spiegel-gross.jpg">Über mich</a></li>
-  <li><a href="../#presse" data-bild="m-glocke-gross.jpg">Presse</a></li>
-  <li><a href="../#kontakt" data-bild="m-tinte-gross.jpg">Kontakt</a></li>
-  <li><a href="https://www.hexenwerk-forschung.com" target="_blank" rel="noopener" data-bild="m-sphaere-gross.jpg">Forschung</a></li>
-  <li><a href="https://mikamariamausshammer.com/musik/" target="_blank" rel="noopener" data-bild="m-fidel-gross.jpg">Musik</a></li>
+  <li><a href="../">Startseite</a></li>
+  <li><a href="../buecher/" aria-current="page">Bücher &amp; Kolumnen</a></li>
+  <li><a href="../ueber-mich/">Über mich</a></li>
+  <li><a href="../#presse">Presse</a></li>
+  <li><a href="../#kontakt">Kontakt</a></li>
+  <li><a href="https://www.hexenwerk-forschung.com" target="_blank" rel="noopener">Forschung</a></li>
+  <li><a href="https://mikamariamausshammer.com/musik/" target="_blank" rel="noopener">Musik</a></li>
 </ul></nav></div>
 <a class="zurueck" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Zurück</a>
 <nav class="sprung" aria-label="Auf dieser Seite">
@@ -67,6 +67,8 @@
   </div>
 </section>
 
+<div class="nacht n-liebe" data-lade>
+<div class="nacht-grund" aria-hidden="true"><div class="nacht-halt"><picture><source type="image/avif" data-srcset="../studiolo/bilder/u-abend-klein.avif 1400w, ../studiolo/bilder/u-abend.avif 2560w" sizes="(orientation:portrait) 180vh, 110vw"><img alt="" data-src="../studiolo/bilder/u-abend.jpg" width="2560" height="1584" decoding="async"></picture></div></div>
 <section class="teil gross">
   <div class="auf"><p class="quote-text">Dies ist kein Buch zum schnellen Durchlesen. Es ist ein <span class="glow-line">wunder-volles Werk</span>, welches – wie die Liebe – erforscht werden möchte und zur eigenen Entdeckung anregt. Danke.</p>
     
@@ -149,6 +151,7 @@
     <div class="holz" style="--q:1.501"><img src="../images/schmetterling.webp" alt="Mika Maria Schöberl – Schmetterling" width="1400" height="933" loading="lazy" decoding="async"></div>
   </div>
 </section>
+</div>
 
 <!-- Grüne Seelen -->
 <section class="werk w-gruen" id="buch-gruene-seelen" data-lade>
@@ -173,6 +176,8 @@
   </div>
 </section>
 
+<div class="nacht n-gruen" data-lade>
+<div class="nacht-grund" aria-hidden="true"><div class="nacht-halt"><picture><source type="image/avif" data-srcset="../studiolo/bilder/land-klein.avif 1100w, ../studiolo/bilder/land.avif 1920w" sizes="(orientation:portrait) 180vh, 110vw"><img alt="" data-src="../studiolo/bilder/land.jpg" width="1920" height="1080" decoding="async"></picture><img class="nacht-vorn" alt="" data-src="../studiolo/bilder/land-vorn.avif" decoding="async"></div></div>
 <section class="teil" data-lade>
   <div class="paar rechts-breit">
     <div class="auf" style="order:2">
@@ -230,6 +235,7 @@
     <div class="holz" style="--q:1.742"><img src="../images/Portrait1.png" alt="Mika Maria Schöberl – Portrait" width="1080" height="620" loading="lazy" decoding="async"></div>
   </div>
 </section>
+</div>
 
 <!-- Kolumnen -->
 <section class="teil kolumnen" id="kolumnen" data-lade>
@@ -258,6 +264,10 @@
 </footer>
 
 <script src="../studiolo/leistung.js"></script>
+<script>window.mondOrt='../studiolo/bilder/';window.mondBahnen=[
+ {o:'.n-liebe .nacht-halt',lauf:'.n-liebe',nach:'picture',quer:[[.06,.1,.72,.2,.8],[.5,.5,.2,.32,.1],[.96,.93,.5,.24,-.8]],hoch:[[.06,.05,.6,.3,.8],[.5,.5,.17,.5,.1],[.96,.98,.45,.34,-.8]]},
+ {o:'.n-gruen .nacht-halt',lauf:'.n-gruen',nach:'picture',quer:[[.06,.05,.16,.2,-.8],[.5,.36,.2,.34,-.1],[.96,.72,.5,.26,.7]],hoch:[[.06,.02,.12,.3,-.8],[.5,.4,.2,.5,-.1],[.96,.95,.45,.34,.7]]}];</script>
+<script src="../studiolo/mond.js"></script>
 <script src="../studiolo/unterseiten.js"></script>
 <script src="../studiolo/staub.js"></script>
 </body>

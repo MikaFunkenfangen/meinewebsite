@@ -1,7 +1,7 @@
 // Gemeinsames für „Bücher & Kolumnen“ und „Über mich“: Menü, Aufklappen, Videos, Buchbühnen mit Papierfiguren
 (()=>{const D=document,R=D.documentElement,$=(s,e=D)=>e.querySelector(s),$$=(s,e=D)=>[...e.querySelectorAll(s)],still=R.classList.contains('ruhig');
 const klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),glatt=x=>{x=klemm(x);return x*x*(3-2*x)},raus=x=>1-Math.pow(1-klemm(x),3);
-const U=window.unter={still,klemm,glatt,raus,bei:[],zx:0,zy:0};let zX=0,zY=0,wach=true;
+const U=window.unter={still,klemm,glatt,raus,bei:[],zx:0,zy:0};let zX=0,zY=0,wach=true,mY=-1,mZ=9;
 // Bilder: erst laden, wenn man in die Nähe kommt
 const lade=e=>{$$('[data-srcset]',e).forEach(s=>{s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')});$$('[data-src]',e).forEach(b=>{b.src=b.dataset.src;b.removeAttribute('data-src')})};U.lade=lade;
 const sieh=(L,f,rand)=>{if(!('IntersectionObserver'in window))return L.forEach(e=>f(e,true));const o=new IntersectionObserver(E=>E.forEach(e=>f(e.target,e.isIntersecting,o)),{rootMargin:rand});L.forEach(e=>o.observe(e))};
@@ -39,16 +39,16 @@ const lauf=t=>{if(!wach)return;requestAnimationFrame(lauf);const y=scrollY;U.zx+
  B.forEach(s=>{if(y+H>s.oben&&y<s.oben+s.hoch)buehne(s,t,y)});
  if(!still){schmuck.forEach(s=>{const m=(y+H/2-s.oben)/H;if(Math.abs(m)<1.3)s.e.style.transform=`translate3d(${px(U.zx*-14)},${px(m*H*-s.v)},0) rotate(${(m*s.d+Math.sin(t*.0008+s.v*40)*1.2).toFixed(2)}deg)`});
   if(doppel&&y+H>dO&&y<dO+dH){const o=(1-raus((y+H*.92-dO)/(H*.55)))*76;if(U.o!==o){U.o=o;seiten[0].style.transform=`rotateY(${(o+5).toFixed(2)}deg)`;seiten[1].style.transform=`rotateY(${(-o-5).toFixed(2)}deg)`}}}
- U.bei.forEach(f=>f.lauf(t,y,H))};
+ U.bei.forEach(f=>f.lauf(t,y,H));if(window.mond&&(y!==mY||Math.abs(U.zx-mZ)>.004)){mY=y;mZ=U.zx;window.zeigerY=U.zy;mond.bild(y)}};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still){zX=e.clientX/innerWidth*2-1;zY=e.clientY/innerHeight*2-1}},{passive:true});
 D.addEventListener('visibilitychange',()=>{const v=wach;wach=!D.hidden;if(wach&&!v)requestAnimationFrame(lauf)});
 U.los=()=>{leistung.vermessen(messen);requestAnimationFrame(lauf)};
 // Menü
 (()=>{const M=$('#menue'),K=D.createElement('button');K.type='button';K.className='siegel';K.setAttribute('aria-expanded','false');K.setAttribute('aria-controls','menue');K.innerHTML='<img src="../studiolo/bilder/siegel.jpg" alt=""><span>Menü</span>';D.body.prepend(K);M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','Menü');
- const L=$$('a',M),P=D.createElement('div');P.className='menue-bild';P.setAttribute('aria-hidden','true');P.innerHTML=L.map(a=>`<img data-gross="../studiolo/bilder/${a.dataset.bild}" alt="">`).join('');M.append(P);const I=$$('img',P);let offen=false;
- const zeig=i=>{L.forEach((a,j)=>a.classList.toggle('da',i===j));I.forEach((b,j)=>b.classList.toggle('da',i===j))},hier=Math.max(0,L.findIndex(a=>a.hasAttribute('aria-current')));
- const stell=(o,f)=>{offen=o;if(o)I.forEach(b=>{if(b.dataset.gross){b.src=b.dataset.gross;b.removeAttribute('data-gross')}});R.classList.toggle('menue-offen',o);K.setAttribute('aria-expanded',o);K.lastChild.innerHTML=o?'<svg viewBox="0 0 24 24" width="30" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>':'Menü';o?K.setAttribute('aria-label','Menü schließen'):K.removeAttribute('aria-label');K.classList.remove('weg-da');[$('main'),$('.fuss'),$('.zurueck'),$('.sprung')].forEach(e=>{if(e)e.inert=o});if(!o&&f)K.focus()};zeig(hier);
- K.addEventListener('click',()=>stell(!offen,true));L.forEach((a,i)=>{a.addEventListener('pointerenter',()=>zeig(i));a.addEventListener('focus',()=>zeig(i));a.addEventListener('click',()=>stell(false))});
+ const L=$$('a',M);let offen=false;
+ const zeig=i=>{L.forEach((a,j)=>a.classList.toggle('da',i===j))},hier=Math.max(0,L.findIndex(a=>a.hasAttribute('aria-current')));
+ const stell=(o,f)=>{offen=o;R.classList.toggle('menue-offen',o);K.setAttribute('aria-expanded',o);K.lastChild.innerHTML=o?'<svg viewBox="0 0 24 24" width="30" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>':'Menü';o?K.setAttribute('aria-label','Menü schließen'):K.removeAttribute('aria-label');K.classList.remove('weg-da');[$('main'),$('.fuss'),$('.zurueck'),$('.sprung')].forEach(e=>{if(e)e.inert=o});if(!o&&f)K.focus()};zeig(hier);
+ K.addEventListener('click',()=>stell(!offen,true));M.addEventListener('click',e=>{if(e.target===M)stell(false,true)});L.forEach((a,i)=>{a.addEventListener('pointerenter',()=>zeig(i));a.addEventListener('focus',()=>zeig(i));a.addEventListener('click',()=>stell(false))});
  addEventListener('keydown',e=>{if(!offen)return;if(e.key==='Escape')return stell(false,true);if(e.key!=='Tab')return;const F=[K,...L],i=F.indexOf(D.activeElement);e.preventDefault();F[(i+(e.shiftKey?-1:1)+F.length)%F.length].focus()});addEventListener('pageshow',e=>{if(e.persisted)stell(false)});
  let a=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-a)<14)return;K.classList.toggle('weg-da',!offen&&y>a&&y>innerHeight*.6);a=y},{passive:true})})();
 if(!R.classList.contains('hat-mehr'))U.los()})();
