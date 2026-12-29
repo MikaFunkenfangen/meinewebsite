@@ -148,11 +148,11 @@ html:not(.js) .legal-content{display:block}
 /* Menü */
 .siegel{position:fixed;z-index:81;top:max(14px,env(safe-area-inset-top));right:max(14px,min(2.4vw,44px));width:74px;height:74px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(240,211,160,.6),0 0 0 5px rgba(29,18,11,.92),0 0 0 6px rgba(240,211,160,.3),0 0 34px rgba(255,205,130,.25);transition:transform .5s var(--aus),box-shadow .3s;color:#fff3da;font-style:italic;font-size:18px;line-height:1}
 .siegel img{position:absolute;top:0;left:0;width:100%;height:100%;filter:brightness(.42)}.siegel span{position:relative;display:grid;place-items:center;text-shadow:0 0 6px #000}.siegel.weg-da{transform:translateY(-120px)}@media(hover:hover){.siegel:hover{box-shadow:0 0 0 1px var(--honig),0 0 0 5px rgba(29,18,11,.92),0 0 0 6px var(--honig),0 0 50px rgba(255,205,130,.5)}}
-.menue{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:#0d0a08;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:24px var(--pad);visibility:hidden;opacity:0;transition:opacity .28s,visibility 0s .28s;overflow-y:auto}
-.menue-offen .menue{visibility:visible;opacity:1;transition:opacity .28s}.menue-offen{overflow:hidden}
-.menue li a{display:inline-block;padding:.12em 0;font:400 min(6.4vw,calc(var(--svh)*11.5))/1.1 Hermis,serif;opacity:.62;transition:opacity .25s,transform .5s var(--aus)}.menue li a.da{opacity:1;transform:translateX(.16em);color:#ffe3b0}
-.menue-bild{position:relative;justify-self:center;width:min(36vw,calc(var(--svh)*66));height:min(36vw,calc(var(--svh)*66));border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(240,211,160,.5),0 0 0 14px #1d120b,0 0 0 15px rgba(240,211,160,.28),0 0 120px rgba(255,205,130,.16)}
-.menue-bild img{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transform:scale(1.12);transition:opacity .4s,transform .9s var(--aus)}.menue-bild img.da{opacity:1;transform:none}
+.menue{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:rgba(8,6,5,.55);display:flex;justify-content:flex-end;align-items:flex-start;padding:calc(max(14px,env(safe-area-inset-top)) + 92px) max(14px,min(2.4vw,44px)) 14px;visibility:hidden;opacity:0;transition:opacity .22s,visibility 0s .22s}
+.menue nav{max-height:100%;overflow-y:auto;min-width:min(270px,100%);padding:.5em 0;background:#15100c;border:1px solid rgba(240,211,160,.38);border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.6);transform:translateY(-10px);transition:transform .3s var(--aus);font-size:max(20px,calc(var(--fs)*1.05))}
+.menue-offen .menue{visibility:visible;opacity:1;transition:opacity .22s}.menue-offen .menue nav{transform:none}.menue-offen{overflow:hidden}
+.menue li a{display:block;padding:.6em 1.4em;line-height:1.2;transition:color .2s,background .2s}.menue li a.da,.menue li a:focus-visible{color:#ffe3b0;background:rgba(240,211,160,.1)}@media(hover:hover){.menue li a:hover{color:#ffe3b0;background:rgba(240,211,160,.1)}}
+.menue-bild{display:none}
 
 /* Tablet hoch und Handy */
 @media(max-width:860px),(orientation:portrait){
@@ -169,7 +169,7 @@ html:not(.js) .legal-content{display:block}
  .kreis{--kh:max(calc(var(--svh)*100),146vw);right:calc(50% - var(--kb)*.5);bottom:auto;top:0}.k-grund{-webkit-mask:none;mask:none}.kreis.vorn{--kh:min(calc(var(--svh)*66),148vw);right:auto;left:calc(var(--kb)*-.04);top:calc(var(--svh)*17)}.zwei{visibility:hidden}.r-hexe .rahmen{--b:min(37vw,calc(var(--svh)*25));left:auto;right:6vw;top:calc(var(--svh)*7)}.r-hexe::after{background:linear-gradient(0deg,#0c0b0a 40%,rgba(12,11,10,.75) 52%,rgba(12,11,10,0) 70%)}.r-hexe .k-text{z-index:6}
  .shorts-gallery{--k:min(62vw,calc(var(--svh)*48))}.shorts-arrow--prev{left:10px}.shorts-arrow--next{right:10px}
  .kontakt{align-items:flex-end;padding-bottom:calc(var(--svh)*5)}.kontakt .grund img{object-position:38% 50%}.kontakt::before{background:linear-gradient(180deg,var(--tinte),rgba(13,10,8,0) 22%),linear-gradient(0deg,var(--tinte) 8%,rgba(13,10,8,.86) 50%,rgba(13,10,8,.35) 80%,rgba(13,10,8,0))}.kontakt-innen{margin:auto}
- .menue{grid-template-columns:1fr}.menue-bild{display:none}.menue li a{font-size:min(12.4vw,calc(var(--svh)*10))}.siegel{width:64px;height:64px;font-size:17px}
+ .menue{padding-top:calc(max(14px,env(safe-area-inset-top)) + 80px)}.siegel{width:64px;height:64px;font-size:17px}
 }
 /* kleine Handys */
 @media(max-width:480px) and (max-height:640px){.buch{--h:36vh}.b-seelen{--h:30vh}.r-mich .rahmen{--b:36vh}.r-musik .rahmen{--b:32vh;top:7vh}.b-liebe{--h:33vh;top:14%}.kontakt-mail{font-size:min(24px,6.6vw)}}
@@ -183,7 +183,7 @@ html:not(.js) .legal-content{display:block}
  .r-mich{--kw:56vw}.r-mich .rahmen{--b:66vh;left:auto;right:14vw;margin:0;top:4vh}.korb{left:auto;right:-4vw;margin:0;bottom:-34%}.r-mich::after{height:30%}
  .himmelsscheibe,.r-musik .rahmen{left:70%}.himmelsscheibe{top:46%}.r-musik .rahmen{--b:66vh;top:14vh}.berge{width:106%;left:-3%;bottom:-40%}.baum-l{left:-14vw;height:120%}.baum-r{right:-6vw;height:120%}
  .kreis{--kh:150vh;right:0;left:auto;top:auto;bottom:-28vh}.k-grund{-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}.kreis.vorn{--kh:98vh;left:auto;right:3vh;top:-3vh}.zwei{visibility:visible}.r-hexe .rahmen{--b:46vh;right:auto;left:48vw;top:12vh}.r-hexe::after{background:none}
- .shorts-gallery{--k:42vh}.kontakt-innen{width:56%;margin:0 0 0 auto}.menue li a{font-size:13vh;padding:0}
+ .shorts-gallery{--k:42vh}.kontakt-innen{width:56%;margin:0 0 0 auto}.menue nav{font-size:18px}.menue li a{padding:.42em 1.3em}
 }
 .mond{position:absolute;top:0;left:0;pointer-events:none;max-width:none;will-change:transform}.shorts-lead{position:relative}.presse .bogen{position:relative}.fels{position:absolute;pointer-events:none}.fels{-webkit-clip-path:polygon(0.00% 10.00%,1.56% 4.00%,3.00% 4.44%,4.69% 10.56%,7.00% 19.44%,7.62% 26.11%,11.25% 27.22%,12.50% 16.67%,13.25% 14.22%,15.00% 14.44%,15.75% 22.22%,17.00% 29.11%,17.75% 36.11%,20.12% 38.89%,21.25% 36.89%,23.62% 40.22%,24.38% 47.22%,26.56% 50.89%,29.38% 52.22%,30.62% 56.11%,34.06% 59.44%,35.94% 65.56%,37.50% 67.22%,40.00% 67.33%,45.00% 71.11%,47.50% 100.00%,0.00% 100.00%);clip-path:polygon(0.00% 10.00%,1.56% 4.00%,3.00% 4.44%,4.69% 10.56%,7.00% 19.44%,7.62% 26.11%,11.25% 27.22%,12.50% 16.67%,13.25% 14.22%,15.00% 14.44%,15.75% 22.22%,17.00% 29.11%,17.75% 36.11%,20.12% 38.89%,21.25% 36.89%,23.62% 40.22%,24.38% 47.22%,26.56% 50.89%,29.38% 52.22%,30.62% 56.11%,34.06% 59.44%,35.94% 65.56%,37.50% 67.22%,40.00% 67.33%,45.00% 71.11%,47.50% 100.00%,0.00% 100.00%)}.fels img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none}.presse{overflow-x:clip}
 /* Weniger Bewegung oder kein JavaScript: alles steht untereinander */
