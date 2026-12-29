@@ -1,45 +1,53 @@
-/* „Über mich“: helles Papier, Pflanzenstudien nach Dürer, wenig Bewegung. Baut auf studiolo.css und unterseiten.css auf */
-.m-seite{--blatt:#f1e9d8;--braun:#2b1d13;background:var(--blatt);color:var(--braun);overflow-x:hidden;overflow-x:clip}
+/* „Über mich“: helles Papier, Pflanzenstudien nach Dürer, wachsende Ranken und ein gezeichneter Kompass (mich.js). Baut auf studiolo.css und unterseiten.css auf */
+html{background:#f1e9d8}
+.m-seite{--blatt:#f1e9d8;--braun:#2b1d13;color:var(--braun);overflow-x:hidden;overflow-x:clip}
 .m-seite main{position:relative;overflow:hidden;overflow:clip}
 .m-seite .gold,.m-seite .name-hell{color:var(--rost)}
-.m-seite h2{font-size:max(46px,min(6vw,150px));line-height:1}
+.m-seite h2{font-size:max(34px,min(3.3vw,84px));line-height:1.05}
+/* Hintergrund: Kompass und Pollen */
+.zirkel{position:fixed;z-index:-1;top:50%;left:50%;pointer-events:none;will-change:transform}.pollen{position:fixed;z-index:-1;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.ranke{position:absolute;pointer-events:none;max-width:none}
+/* Anfangsbuchstaben */
+.vorspann::first-letter,.about-p::first-letter,.etappe p::first-letter{font:400 1.75em/.6 Hermis,serif;color:var(--rost)}
+.wiese .vorspann:first-child::first-letter,.herkunft h2+.about-p::first-letter{float:left;font-size:4.1em;line-height:.8;padding:.06em .05em 0 0}
+/* Pflanzen wachsen beim Scrollen von unten nach oben */
+.wachs{mix-blend-mode:multiply;margin-top:-90px;padding-top:90px;-webkit-mask-image:linear-gradient(transparent,#000 90px);mask-image:linear-gradient(transparent,#000 90px)}
 /* Auftakt */
-.auftakt{position:relative;height:calc(var(--svh)*100);min-height:420px;color:#fff6e4}
-.auftakt picture{position:absolute;top:0;left:0;width:100%;height:100%}.auftakt img{width:100%;height:100%;object-fit:cover;object-position:30% 34%;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-.auftakt::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(270deg,rgba(12,16,12,.5),rgba(12,16,12,0) 55%);-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
-.mein-name{position:absolute;z-index:2;left:57%;right:var(--pad);top:50%;transform:translateY(-50%)}.mein-name h1{font-size:max(54px,min(7vw,24vh,300px));line-height:.92;text-shadow:0 0 26px rgba(8,12,8,.55)}.mein-name h1 span{display:block}.mein-name .hero-born{font-style:italic;font-size:calc(var(--fs)*1.4);margin-top:.7em;text-shadow:0 0 10px #000;color:#ffe3b0}
+.auftakt{--q:min(calc(var(--svh)*74),44vw,880px);position:relative;min-height:calc(var(--svh)*100);padding:calc(var(--svh)*6) max(var(--pad),calc((100vw - 2240px)/2));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7vw;align-items:center}
+.bildnis{position:relative;width:var(--q);height:var(--q);margin-right:max(70px,5vw)}.bildnis .holz{width:100%;height:100%;box-shadow:0 30px 60px -22px rgba(60,36,16,.6)}.bildnis picture{display:block;width:100%;height:100%}
+.mein-name{position:relative;z-index:2}.mein-name h1{font-size:max(46px,min(5.7vw,17vh,150px));line-height:.95;text-shadow:none}.mein-name h1 span{display:block}.mein-name .hero-born{font-style:italic;font-size:calc(var(--fs)*1.3);margin-top:.7em;color:var(--rost)}
 /* Einleitung, Zitat und Gräser */
 .wiese{position:relative;padding:calc(var(--svh)*15) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 5vw;align-items:end}
 .wiese-text{padding-bottom:calc(var(--svh)*14)}.vorspann{font-size:max(22px,min(1.95vw,50px));line-height:1.42;text-wrap:pretty}.vorspann+.vorspann{margin-top:1em}
 .spruch{margin-top:1.3em;font:400 max(24px,min(3vw,84px))/1.12 Hermis,serif;color:#3d4a26}.spruch span{display:block}
-.rasen,.iris,.akelei{display:block;mix-blend-mode:multiply;pointer-events:none}.rasen img,.iris img,.akelei img{display:block;width:100%;height:auto}
-.rasen{margin-right:calc(var(--pad)*-1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
+.rasen,.iris,.akelei{display:block;pointer-events:none}.rasen img,.iris img,.akelei img{display:block;width:100%;height:auto}
+.rasen{margin-right:calc(var(--pad)*-1)}.rasen picture{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
 .rasen img{-webkit-mask-image:linear-gradient(#000 80%,transparent 98%);mask-image:linear-gradient(#000 80%,transparent 98%)}
 /* Ursprung */
 .herkunft{padding:calc(var(--svh)*11) var(--pad);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:6vw;align-items:center}
+.blatt-papier{position:relative;padding:max(40px,min(4.6vw,120px)) max(30px,min(4.4vw,116px)) max(46px,min(5vw,130px)) max(44px,min(5.4vw,140px));color:#2a1a0e;will-change:transform}.blatt-papier::before{will-change:transform;filter:drop-shadow(0 16px 16px rgba(70,42,16,.3));content:'';position:absolute;z-index:-1;top:0;right:0;bottom:0;left:0;background:url(bilder/n-papier.png) 0 0/100% 100%;background:image-set(url(bilder/n-papier.avif) type('image/avif'),url(bilder/n-papier.png) type('image/png')) 0 0/100% 100%}
 .herkunft h2{margin-bottom:.5em}.herkunft .about-p{text-shadow:none;font-size:calc(var(--fs)*1.12)}.herkunft .about-p+.about-p{margin-top:.9em}.herkunft .holz{box-shadow:0 24px 50px -18px rgba(60,36,16,.5)}.herkunft .holz picture{display:block;width:100%;height:100%}
 /* Ausbildung */
-.lehre{position:relative;padding:calc(var(--svh)*9) var(--pad) calc(var(--svh)*12);display:grid;grid-template-columns:minmax(0,27vw) minmax(0,1fr);gap:6vw;align-items:center}
-.iris{margin-left:calc(var(--pad)*-1)}.lehre h2{margin-bottom:.55em}.etappe{padding:1.15em 0 1.25em;border-top:1px solid rgba(80,50,24,.28)}.etappe .station-titel{font-family:Hermis,serif;font-weight:400;text-wrap:balance;font-size:max(28px,min(2.7vw,74px));line-height:1.12;color:#3d4a26;text-shadow:none;margin-bottom:.35em}.etappe p{max-width:36em;line-height:1.48}
+.lehre{position:relative;padding:calc(var(--svh)*4) var(--pad) calc(var(--svh)*12);display:grid;grid-template-columns:minmax(0,27vw) minmax(0,1fr);gap:6vw;align-items:center}
+.iris{margin-left:calc(var(--pad)*-1)}.lehre h2{margin-bottom:.55em}.zeitweg{--rand:max(110px,min(8.5vw,220px));position:relative;padding-left:var(--rand)}.etappe{padding:.9em 0 1.5em}
+.js:not(.ruhig) .etappe{opacity:0;transform:translate3d(70px,0,0);transition:opacity .8s,transform 1.1s var(--aus)}.js:not(.ruhig) .etappe.an{opacity:1;transform:none}.etappe .station-titel{font-family:Hermis,serif;font-weight:400;text-wrap:balance;font-size:max(25px,min(2.05vw,56px));line-height:1.12;color:#3d4a26;text-shadow:none;margin-bottom:.35em}.etappe p{max-width:36em;line-height:1.48}
 /* Bücher */
 .m-seite .veroeff{background:none}.m-seite .veroeff,.m-seite .veroeff-text{min-height:calc(var(--svh)*84)}.m-seite .veroeff h2{line-height:1.3;margin-bottom:.9em;font-size:calc(var(--fs)*1.15);color:var(--rost)}.m-seite .veroeff .boden{opacity:.42}
 @media(hover:hover){.m-seite .veroeff:hover .veroeff-titel{color:var(--rost)}}
-/* Kontakt */
-.gruss{position:relative;padding:calc(var(--svh)*6) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36vw);align-items:center}
-.gruss h2 a{font-size:max(64px,min(11.5vw,300px));line-height:1.1;background:linear-gradient(var(--rost),var(--rost)) 0 80%/100% 2px no-repeat;transition:color .3s,background-size .6s var(--aus)}@media(hover:hover){.gruss h2 a:hover{color:var(--rost);background-size:38% 2px}}
+/* Schluss */
+.gruss{position:relative;padding:calc(var(--svh)*4) var(--pad) 0}.akelei{width:min(34vw,calc(var(--svh)*62));margin-left:auto;margin-right:auto}
 .akelei img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 90%,transparent)}
 .m-seite .fuss{background:none}.m-seite .fuss-spruch{color:var(--rost)}@media(hover:hover){.m-seite .fuss a:hover{color:var(--rost)}}
 .m-seite :focus-visible{outline-color:var(--rost)}
 @media(orientation:portrait),(max-width:600px){
  .m-seite .veroeff,.m-seite .veroeff-text{min-height:0}
- .auftakt img{object-position:50% 0}.auftakt::after{background:linear-gradient(0deg,rgba(12,16,12,.72) 14%,rgba(12,16,12,0) 54%)}
- .mein-name{left:var(--pad);top:auto;bottom:calc(var(--svh)*15);transform:none}.mein-name h1{font-size:min(15.5vw,11vh)}
- .wiese,.herkunft,.gruss{grid-template-columns:minmax(0,1fr)}.wiese{padding-top:calc(var(--svh)*9)}.wiese-text{padding-bottom:0}.vorspann{font-size:max(21px,min(3.3vw,34px))}.spruch{font-size:min(6.2vw,60px);margin-top:1.5em}
- .rasen{margin:-4vw calc(var(--pad)*-1) 0;-webkit-mask-image:none;mask-image:none}
- .herkunft{padding-top:calc(var(--svh)*7);gap:calc(var(--svh)*6)}.herkunft h2,.lehre h2{font-size:min(12.4vw,96px)}
- .lehre{display:block;padding-top:calc(var(--svh)*5)}.iris{width:46vw;max-width:360px;margin:0 0 calc(var(--svh)*5) calc(var(--pad)*-1)}.etappe .station-titel{font-size:min(8vw,52px)}
- .gruss{text-align:center;gap:calc(var(--svh)*3)}.gruss h2 a{font-size:min(19vw,150px)}.akelei{width:76%;margin:0 auto}
+ .auftakt{--q:min(74vw,calc(var(--svh)*56));grid-template-columns:minmax(0,1fr);gap:calc(var(--svh)*6);align-content:center;justify-items:center;padding-top:calc(max(14px,env(safe-area-inset-top)) + 84px);text-align:center}.bildnis{order:-1;margin:0}.mein-name h1{font-size:min(13.5vw,9vh)}.mein-name .hero-born{margin-top:.4em}
+ .wiese,.herkunft{grid-template-columns:minmax(0,1fr)}.wiese{padding-top:calc(var(--svh)*9)}.wiese-text{padding-bottom:0}.vorspann{font-size:max(21px,min(3.3vw,34px))}.spruch{font-size:min(6.2vw,60px);margin-top:1.5em}
+ .rasen{margin:-90px calc(var(--pad)*-1) 0}.rasen picture{-webkit-mask-image:none;mask-image:none}
+ .herkunft{padding-top:calc(var(--svh)*7);gap:calc(var(--svh)*6)}.herkunft h2,.lehre h2{font-size:min(9.4vw,64px)}.blatt-papier{margin:0 calc(var(--pad)*-.3)}
+ .lehre{display:block;padding-top:calc(var(--svh)*5)}.iris{width:46vw;max-width:360px;margin:-90px 0 calc(var(--svh)*5) calc(var(--pad)*-1)}.zeitweg{--rand:min(19vw,150px)}.etappe .station-titel{font-size:min(6.7vw,44px)}
+ .akelei{width:70%}
 }
-@media(max-height:520px) and (orientation:landscape){.mein-name h1{font-size:min(6.8vw,20vh)}}
-/* Menü und Zurück bleiben hell auf dunklem Grund */
-.m-seite .menue,.m-seite .zurueck{color:#f3e6cc}html:not(.js) .m-seite .menue{background:#17100b}
+@media(max-height:520px) and (orientation:landscape){.auftakt{--q:78vh}.mein-name h1{font-size:min(6.2vw,18vh)}}
+/* Menü bleibt hell auf dunklem Grund */
+.m-seite .menue{color:#f3e6cc}.m-seite .zurueck{color:var(--braun);text-shadow:none}.menue-offen .zurueck{visibility:hidden}html:not(.js) .m-seite .menue{background:#17100b}
