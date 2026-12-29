@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d0b14">
+<meta name="theme-color" content="#0d0a08">
 <title>Bücher & Kolumnen – Mika Maria Schöberl | Funkenfangen</title>
 <meta name="description" content="50 Wörter für Liebe, Grüne Seelen und die Kolumnen Seelenschau (Naturarzt) und Yoga Aktuell – Bücher und Texte von Mika Maria Schöberl.">
 <meta property="og:type" content="website">
@@ -17,1244 +17,63 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mika Maria Schöberl lächelt mit blauer Blockflöte in der Hand; daneben der Name in goldener Schrift vor nächtlich dunklem Grund">
 <meta name="twitter:card" content="summary_large_image">
-<link href="../assets/fonts/google/fonts.css?v=1" rel="stylesheet">
-<script>
-/* Übersprungene View Transitions werfen in Chromium einen unbehandelten
-   AbortError ("Transition was skipped") — benigne, gezielt schlucken.
-   Früh im head registriert, bevor die Transition abgebrochen werden kann. */
-window.addEventListener("unhandledrejection", function (e) {
-  if (e.reason && e.reason.name === "AbortError" && /skipped/i.test(e.reason.message || "")) e.preventDefault();
-});
-</script>
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --black: #080807;
-    --gold: #c9a96e;
-    --gold-dim: #7a6035;
-    --cream: #e8e2d4;
-    --cream-dim: #a8a090;
-    --mauve: #8b5e7d;
-    --mauve-light: #a87799;
-    --mauve-dark: #5c3a50;
-    --sand: #e8dfd0;
-    --font-heading: 'Cinzel', serif;
-    --font-display: 'CCSBjork', 'Cinzel', serif;
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Jost', sans-serif;
-  }
-
-  @font-face {
-    font-family: 'CCSBjork';
-    src: url('../assets/fonts/bjork-serif/CCSBjork-Light.otf') format('opentype');
-    font-weight: 300; font-style: normal; font-display: swap;
-  }
-  @font-face {
-    font-family: 'CCSBjork';
-    src: url('../assets/fonts/bjork-serif/CCSBjork.otf') format('opentype');
-    font-weight: 400; font-style: normal; font-display: swap;
-  }
-  @font-face {
-    font-family: 'CCSBjork';
-    src: url('../assets/fonts/bjork-serif/CCSBjork-Bold.otf') format('opentype');
-    font-weight: 700; font-style: normal; font-display: swap;
-  }
-
-  html { background: #0d0b14; scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
-
-  /* ══ Display-Font für große Überschriften — einheitlich CCSBjork ══ */
-  .book-hero h1,
-  .book-hero h2,
-  .audiobook h2,
-  .book-section h2,
-  .video-grid h3,
-  .poem-title,
-  .desc-section h2,
-  .gallery-section h2,
-  .inhalt-section h2,
-  .video-section h2,
-  .kolumnen-section h2,
-  .cta-section h3 {
-    font-family: var(--font-display) !important;
-    letter-spacing: 0.04em;
-  }
-
-  body {
-    position: relative;
-    background: #0b0a10;
-    color: var(--cream);
-    font-family: var(--font-sans);
-    font-weight: 300;
-    line-height: 1.8;
-    min-height: 100vh;
-    overflow-x: hidden; overflow-x: clip;
-    overscroll-behavior-x: none;
-    max-width: 100vw;
-  }
-
-  /* ══ SKY BACKGROUND — dynamic scroll-driven day cycle ══ */
-  /* Anker: dokumenthohe Spur für die Himmelsebenen */
-  .sky-anker {
-    position: absolute; inset: 0;
-    z-index: 0; pointer-events: none;
-  }
-  .sky-bg {
-    /* Auf das DOKUMENT gemalt statt an den Viewport geheftet:
-       scrollt mit dem Inhalt mit — wo Inhalt rendert, ist immer
-       Himmel darunter (iOS-Leisten-Zonen können nie durchscheinen) */
-    position: absolute; inset: 0;
-    z-index: 0;
-    /* Tagesverlauf im dunklen Register: Nacht -> Indigo -> warmes Ambre ->
-       dunkle Morgenröte. Alle Töne so dunkel, dass Creme-Text überall
-       sicher lesbar bleibt (keine Filter, keine hellen Leuchtflächen). */
-    background:
-      radial-gradient(ellipse 90% 26% at 50% 100%, rgba(200,120,70,0.26) 0%, transparent 62%),
-      radial-gradient(ellipse 70% 20% at 28% 93%, rgba(180,90,70,0.16) 0%, transparent 55%),
-      radial-gradient(ellipse 70% 18% at 72% 87%, rgba(150,80,90,0.13) 0%, transparent 55%),
-      radial-gradient(ellipse 80% 22% at 55% 46%, rgba(70,100,150,0.10) 0%, transparent 60%),
-      radial-gradient(ellipse 80% 24% at 40% 22%, rgba(120,130,185,0.08) 0%, transparent 60%),
-      linear-gradient(180deg,
-        #0a0c12 0%,
-        #0c0e16 20%,
-        #10121c 38%,
-        #14131e 54%,
-        #1a1520 68%,
-        #221820 82%,
-        #2a1c18 93%,
-        #31201a 100%);
-  }
-
-  /* ══ SUN (wandering soft glow) ══ */
-  .sun {
-    position: fixed; z-index: 1;
-    /* Gleiche Größe wie der Wandermond der Startseite */
-    width: clamp(270px, 48vw, 750px);
-    height: clamp(270px, 48vw, 750px);
-    top: 30vh; right: -5vw;
-    pointer-events: none;
-    opacity: 0.6;
-    transition: opacity 0.3s;
-    will-change: transform, opacity;
-  }
-  @media (max-width: 768px) {
-    .sun { width: clamp(215px, 40vw, 375px); height: clamp(215px, 40vw, 375px); }
-  }
-  .sun svg { width: 100%; height: 100%; overflow: visible; }
-  /* Schein als runder Gradient statt drop-shadow — iOS Safari rendert
-     drop-shadow auf transformierten Elementen als milchiges Rechteck. */
-  .sun img { display: block; width: 60%; height: 60%; margin: 20%; position: relative; z-index: 1; }
-  .sun::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(255,240,200,.32) 0%, rgba(255,240,200,.22) 58%, rgba(212,184,120,.12) 72%, rgba(212,184,120,0) 96%); }
-
-  /* ══ BACK NAV ══ */
-  .back-nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.2rem clamp(1.5rem, 4vw, 3rem);
-    background: linear-gradient(to bottom, rgba(10,12,18,0.85), transparent);
-    pointer-events: none;
-  }
-  .back-nav > * { pointer-events: auto; }
-
-  .back-link {
-    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 300;
-    letter-spacing: 0.1em; text-decoration: none;
-    color: var(--cream-dim); transition: color 0.3s;
-  }
-  .back-link:hover { color: var(--gold); }
-
-  /* ══ MONDMENÜ — fotografisch, wie auf der Startseite ══ */
-  .moon-menu {
-    position: relative; z-index: 2;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    display: flex; flex-wrap: wrap;
-    justify-content: center; align-items: flex-start;
-    gap: clamp(0.9rem, 2.6vw, 2rem);
-    padding: 0.5rem 1rem 0;
-  }
-  .moon-menu--top { padding-top: 5.5rem; }
-  .moon-orb {
-    display: flex; flex-direction: column; align-items: center;
-    gap: 0.65rem; padding: 0.4rem;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-    opacity: 0; transform: translateY(14px);
-    transition: opacity 0.9s ease var(--d, 0s), transform 0.9s ease var(--d, 0s);
-  }
-  .moon-orb.visible { opacity: 1; transform: translateY(0); }
-  .moon-disc {
-    display: block;
-    width: clamp(50px, 7vw, 86px);
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    filter: drop-shadow(0 0 12px rgba(201,169,110,0.28));
-    transition: filter 0.6s ease;
-    animation: moonDrift 11s ease-in-out infinite alternate;
-  }
-  .moon-disc svg { width: 100%; height: 100%; display: block; transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1); }
-  .moon-orb:hover .moon-disc svg, .moon-orb:focus-visible .moon-disc svg { transform: scale(1.08); }
-  .moon-orb:nth-child(2) .moon-disc { animation-duration: 13.5s; animation-delay: -3s; }
-  .moon-orb:nth-child(3) .moon-disc { animation-duration: 9.5s; animation-delay: -6s; }
-  .moon-orb:nth-child(4) .moon-disc { animation-duration: 15s; animation-delay: -1.5s; }
-  .moon-orb:nth-child(5) .moon-disc { animation-duration: 12s; animation-delay: -4.5s; }
-  .moon-orb:nth-child(6) .moon-disc { animation-duration: 14s; animation-delay: -7.5s; }
-  .moon-orb:nth-child(7) .moon-disc { animation-duration: 10.5s; animation-delay: -2.5s; }
-  @keyframes moonDrift { from { transform: translateY(5px); } to { transform: translateY(-11px); } }
-  .moon-name {
-    font-family: var(--font-serif);
-    font-size: clamp(0.72rem, 1.4vw, 0.9rem);
-    letter-spacing: 0.14em;
-    text-align: center;
-    color: rgba(232,226,212,0.62);
-    transition: color 0.4s ease;
-    max-width: 14ch;
-    line-height: 1.35;
-    text-wrap: balance;
-  }
-  .moon-orb:hover .moon-name, .moon-orb:focus-visible .moon-name { color: var(--gold); text-shadow: 0 0 14px rgba(201,169,110,0.4); }
-  .moon-orb:hover .moon-disc, .moon-orb:focus-visible .moon-disc { filter: drop-shadow(0 0 16px rgba(201,169,110,0.75)) drop-shadow(0 0 42px rgba(201,169,110,0.4)); }
-  .moon-orb[aria-current="page"] .moon-name { color: var(--cream); }
-  .moon-orb[aria-current="page"] .moon-disc { filter: drop-shadow(0 0 16px rgba(201,169,110,0.65)) drop-shadow(0 0 36px rgba(201,169,110,0.35)); }
-  .moon-orb:focus-visible { outline: 2px solid rgba(201,169,110,0.75); outline-offset: 4px; border-radius: 6px; }
-
-  /* ══ PAGE CONTENT ══ */
-  .page-content {
-    position: relative; z-index: 1;
-    /* Oben schlank: das Mondmenü (erstes Kind) bringt selbst 5.5rem mit */
-    max-width: 100%; padding-top: 0.5rem;
-  }
-
-  /* ══ BOOK HERO ══ */
-  .book-hero {
-    display: flex; align-items: center; justify-content: center;
-    gap: clamp(2rem, 6vw, 5rem);
-    padding: 4rem clamp(2rem, 8vw, 8rem) 3rem;
-    min-height: 70vh;
-    position: relative;
-  }
-
-  .book-covers {
-    display: flex;
-    align-items: flex-end;
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    flex-shrink: 0;
-  }
-  .book-cover-wrap {
-    position: relative;
-    text-align: center;
-  }
-  .book-cover-wrap a {
-    text-decoration: none;
-    display: block;
-  }
-  .book-cover-wrap img {
-    width: clamp(220px, 28vw, 380px);
-    height: auto;
-    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4)) drop-shadow(0 0 60px rgba(139,94,125,0.12));
-    transition: transform 0.5s ease, filter 0.5s ease;
-  }
-  .book-cover-wrap:hover img {
-    transform: translateY(-8px) scale(1.03);
-    filter: drop-shadow(0 30px 50px rgba(0,0,0,0.5)) drop-shadow(0 0 80px rgba(139,94,125,0.2));
-  }
-  .book-cover-wrap .cover-label {
-    display: block;
-    margin-top: 0.8rem;
-    font-family: var(--font-sans);
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--cream-dim);
-    opacity: 0.6;
-  }
-
-  .book-hero-text {
-    max-width: 500px;
-  }
-  .book-hero-text h1 {
-    font-family: var(--font-heading);
-    font-size: clamp(2.6rem, 6vw, 4.5rem);
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    color: var(--sand);
-    line-height: 1.25;
-    margin-bottom: 0.5rem;
-  }
-  .gold { color: var(--gold); }
-  .book-hero-text h1 .accent {
-    color: var(--mauve-light);
-  }
-  .book-hero-text .subtitle {
-    font-family: var(--font-serif);
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    font-style: italic;
-    color: var(--mauve);
-    letter-spacing: 0.06em;
-    margin-bottom: 0.5rem;
-  }
-  .book-hero-text .author {
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--cream-dim);
-    margin-bottom: 1.5rem;
-  }
-  .book-hero-text .tagline {
-    font-family: var(--font-serif);
-    font-size: clamp(1rem, 1.5vw, 1.15rem);
-    font-weight: 300;
-    color: var(--cream);
-    opacity: 0.8;
-    line-height: 1.9;
-  }
-
-  .cta-btn {
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 0.8rem 2.5rem;
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    font-weight: 400;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--sand);
-    border: 1px solid var(--mauve);
-    border-radius: 2px;
-    background: transparent;
-    transition: all 0.4s ease;
-  }
-  .cta-btn:hover {
-    background: var(--mauve);
-    color: #fff;
-    box-shadow: 0 0 30px rgba(139,94,125,0.3);
-  }
-
-  @media (max-width: 768px) {
-    .book-hero {
-      flex-direction: column;
-      text-align: center;
-      padding: 3rem 2rem 2rem;
-      min-height: auto;
-    }
-    .book-covers { justify-content: center; }
-    .book-cover-wrap img { width: 180px; }
-  }
-
-  /* ══ QUOTE SECTION — cinematic ══ */
-  .quote-section {
-    position: relative; z-index: 1;
-    padding: 5rem clamp(2rem, 8vw, 8rem);
-    text-align: center;
-    overflow: hidden;
-  }
-  .quote-section::before {
-    content: '\201E';
-    position: absolute;
-    top: 1.5rem; left: 50%; transform: translateX(-50%);
-    font-family: var(--font-serif);
-    font-size: 8rem;
-    color: var(--mauve);
-    opacity: 0.08;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .quote-text {
-    font-family: var(--font-serif);
-    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    font-weight: 300;
-    font-style: italic;
-    color: var(--cream);
-    max-width: 700px;
-    margin: 0 auto 1.5rem;
-    line-height: 1.8;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 1s ease, transform 1s ease;
-  }
-  .quote-text.visible { opacity: 1; transform: translateY(0); }
-
-  .quote-author {
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--mauve);
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
-  }
-  .quote-author.visible { opacity: 0.85; transform: translateY(0); }
-
-  /* ══ POEM STAGE — cinematic featured poem ══ */
-  .poem-section {
-    position: relative; z-index: 1;
-    padding: 3rem clamp(2rem, 8vw, 8rem);
-    text-align: center;
-  }
-
-  .poem-block {
-    max-width: 650px;
-    margin: 0 auto;
-    opacity: 0; transform: translateY(30px);
-    transition: opacity 1.2s ease, transform 1.2s ease;
-  }
-  .poem-block.visible { opacity: 1; transform: translateY(0); }
-
-  .poem-block .poem-verse {
-    font-family: var(--font-serif);
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    font-weight: 300;
-    line-height: 2;
-    color: var(--cream);
-    margin-bottom: 0.2rem;
-  }
-  .poem-block .poem-verse .pw {
-    color: var(--mauve-light);
-    transition: color 0.4s ease;
-  }
-  .poem-block .poem-verse .pg {
-    color: var(--gold);
-    transition: color 0.4s ease;
-  }
-
-  .poem-title {
-    font-family: var(--font-heading);
-    font-size: clamp(0.85rem, 1.5vw, 1.1rem);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    opacity: 0.7;
-    margin-bottom: 2rem;
-  }
-
-  /* ══ DESCRIPTION SECTION ══ */
-  .desc-section {
-    position: relative; z-index: 1;
-    padding: 2.5rem clamp(2rem, 8vw, 8rem);
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .desc-section h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-  .desc-section p {
-    font-family: var(--font-serif);
-    font-size: clamp(1rem, 1.5vw, 1.15rem);
-    font-weight: 300;
-    color: var(--cream);
-    opacity: 0.85;
-    line-height: 2;
-    margin-bottom: 1.5rem;
-    text-align: center;
-  }
-  .desc-section.expandable,
-  .desc-section .expandable {
-    text-align: center;
-  }
-  /* Wie eine Buchseite gesetzt: linksbündig mit Initiale (Drop Cap) */
-  .desc-section--buchseite p { text-align: left; hyphens: auto; }
-  .desc-section--buchseite p:first-of-type::first-letter {
-    font-family: var(--font-display);
-    font-size: 3.3em;
-    line-height: 0.78;
-    float: left;
-    padding: 0.1em 0.14em 0 0;
-    color: var(--gold);
-  }
-
-  /* ══ PHOTO GALLERY ══ */
-  .photo-section {
-    position: relative; z-index: 1;
-    padding: 3rem clamp(2rem, 6vw, 6rem);
-  }
-  .photo-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .photo-grid .photo-item {
-    overflow: hidden;
-    border-radius: 4px;
-    position: relative;
-  }
-  .photo-grid .photo-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.8s ease;
-  }
-  .photo-grid .photo-item:hover img {
-    transform: scale(1.05);
-  }
-  .photo-item.wide {
-    grid-column: span 2;
-    max-height: 400px;
-  }
-  .photo-item.tall {
-    max-height: 350px;
-  }
-
-  @media (max-width: 600px) {
-    .photo-grid { grid-template-columns: 1fr; }
-    .photo-item.wide { grid-column: span 1; max-height: 250px; }
-  }
-
-
-  /* ══ SCROLLABLE GALLERY ══ */
-  .gallery-section {
-    position: relative; z-index: 1;
-    padding: 3rem 0;
-  }
-  .gallery-section h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-  .gallery-scroll {
-    display: flex;
-    gap: 0.8rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding: 0.5rem clamp(2rem, 6vw, 6rem);
-    scrollbar-width: thin;
-    scrollbar-color: rgba(201,169,110,0.3) transparent;
-  }
-  .gallery-scroll::-webkit-scrollbar { height: 4px; }
-  .gallery-scroll::-webkit-scrollbar-track { background: transparent; }
-  .gallery-scroll::-webkit-scrollbar-thumb {
-    background: rgba(201,169,110,0.3);
-    border-radius: 2px;
-  }
-  /* Zentriert die Reihe, wenn sie in den Bildschirm passt; sobald sie
-     überläuft, greifen die Auto-Margins nicht mehr und es scrollt normal
-     (justify-content:center würde beim Überlauf links abschneiden) */
-  .gallery-item:first-child { margin-left: auto; }
-  .gallery-item:last-child { margin-right: auto; }
-  .gallery-item {
-    flex: 0 0 auto;
-    scroll-snap-align: center;
-    height: clamp(280px, 40vw, 420px);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .gallery-item img {
-    height: 100%;
-    width: auto;
-    object-fit: cover;
-    transition: transform 0.8s ease;
-  }
-  .gallery-item:hover img {
-    transform: scale(1.04);
-  }
-  .gallery-item.landscape {
-    height: clamp(260px, 35vw, 380px);
-  }
-
-  /* ══ BOOK TRANSITION — green zone ══ */
-  .book-transition {
-    position: relative; z-index: 1;
-    height: 120px;
-    /* Grünlicher Verlauf entfernt — er stand als sichtbarer Streifen auf
-       dem Nachthimmel; der Rubrikwechsel lebt von den grünen Akzentfarben */
-  }
-
-  /* ══ BOOK 2 — Grüne Seelen ══ */
-  .book2-zone {
-    position: relative; z-index: 1;
-  }
-  .book2-zone .book-hero {
-    --accent-color: #5a8a3c;
-    --accent-light: #7ab356;
-    --accent-dim: #3d6228;
-  }
-  .book2-zone .book-hero-text h1 .accent { color: #7ab356; }
-  .book2-zone .book-hero-text .subtitle { color: #5a8a3c; }
-  .book2-zone .cta-btn {
-    border-color: #5a8a3c;
-  }
-  .book2-zone .cta-btn:hover {
-    background: #5a8a3c;
-    box-shadow: 0 0 30px rgba(90,138,60,0.3);
-  }
-  .book2-zone .quote-section::before { color: #5a8a3c; }
-  .book2-zone .quote-author { color: #5a8a3c; }
-  .book2-zone .desc-section h2 { color: #7ab356; }
-  .book2-zone .expand-btn {
-    color: #7ab356;
-    border-bottom-color: rgba(122,179,86,0.3);
-  }
-
-  /* ══ CTA FINAL ══ */
-  .cta-section {
-    position: relative; z-index: 1;
-    text-align: center;
-    padding: 2.5rem 2rem 2rem;
-  }
-  .cta-section h3 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.4rem, 2.8vw, 2rem);
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    color: var(--sand);
-    margin-bottom: 0.5rem;
-  }
-  .cta-section p {
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    font-style: italic;
-    color: var(--cream-dim);
-    margin-bottom: 1.5rem;
-  }
-
-  /* ══ FOOTER ══ */
-  .page-footer {
-    position: relative; z-index: 3;
-    text-align: center; padding: 3rem 2rem 4rem; margin-top: 2rem;
-  }
-  .footer-brand {
-    font-family: var(--font-heading); font-size: 1rem;
-    letter-spacing: 0.2em; color: var(--gold);
-    opacity: 0.4; margin-bottom: 0.5rem;
-  }
-  .footer-copy {
-    font-family: var(--font-sans); font-size: 0.7rem;
-    color: var(--cream-dim); opacity: 0.4; letter-spacing: 0.05em;
-  }
-  .footer-copy a { color: var(--cream-dim); text-decoration: none; transition: color 0.3s; }
-  .footer-copy a:hover { color: var(--gold); }
-
-  /* ══ INHALTSVERZEICHNIS ══ */
-  .inhalt-section {
-    position: relative; z-index: 1;
-    padding: 2.5rem clamp(2rem, 6vw, 6rem);
-    text-align: center;
-  }
-  .inhalt-section h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    margin-bottom: 2.5rem;
-  }
-  .inhalt-img-wrap {
-    max-width: 820px;
-    margin: 0 auto;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow:
-      0 15px 50px rgba(0,0,0,0.35),
-      0 0 80px rgba(139,94,125,0.08);
-  }
-  .inhalt-img-wrap img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* ══ VIDEO SECTION ══ */
-  .video-section {
-    position: relative; z-index: 1;
-    padding: 2.5rem clamp(2rem, 6vw, 6rem);
-  }
-  .video-section h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-  .video-item {
-    position: relative;
-    border-radius: 6px;
-    overflow: hidden;
-    background: rgba(0,0,0,0.3);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-  }
-  .video-item.landscape {
-    aspect-ratio: 16/9;
-  }
-  .video-item.portrait {
-    aspect-ratio: 9/16;
-    max-width: 220px;
-    margin: 0 auto;
-  }
-  .video-item iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  /* Klick-zum-Laden: Video verbindet erst nach Zustimmung mit YouTube */
-  .video-consent {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-    position: relative;
-  }
-  .video-consent img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .video-consent::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 42%;
-    background: linear-gradient(to top, rgba(8,8,14,0.78), transparent);
-    pointer-events: none;
-  }
-  .video-consent-play {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: clamp(52px, 8vw, 68px);
-    height: clamp(52px, 8vw, 68px);
-    transform: translate(-50%, -50%);
-    transition: transform 0.25s ease;
-  }
-  .video-consent-play svg { width: 100%; height: 100%; display: block; }
-  .video-consent:hover .video-consent-play,
-  .video-consent:focus-visible .video-consent-play {
-    transform: translate(-50%, -50%) scale(1.08);
-  }
-  .video-consent-hint {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.7rem;
-    z-index: 1;
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-    color: rgba(240, 235, 224, 0.92);
-    text-align: center;
-  }
-
-  @media (max-width: 600px) {
-    .video-grid { grid-template-columns: 1fr; }
-    .video-item.portrait { max-width: 180px; }
-  }
-
-  /* ══ MOBILE HEADING FIX ══ */
-  @media (max-width: 480px) {
-    .desc-section h2,
-    .gallery-section h2,
-    .inhalt-section h2,
-    .video-section h2,
-    .kolumnen-section h2 {
-      font-size: clamp(1.3rem, 5vw, 1.8rem);
-      letter-spacing: 0.08em;
-    }
-  }
-
-  /* ══ SCROLL ARROW INDICATOR ══ */
-  .scroll-hint-wrap {
-    position: relative;
-  }
-  .scroll-hint-wrap::after {
-    content: '›';
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 2.5rem;
-    line-height: 3rem;
-    text-align: center;
-    width: 2.5rem;
-    height: 3rem;
-    color: var(--gold);
-    animation: scrollPulse 2s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 10;
-    background: rgba(8,8,7,0.55);
-    border-radius: 4px 0 0 4px;
-    text-shadow: 0 0 8px rgba(201,169,110,0.6);
-    will-change: transform, opacity;
-  }
-  .scroll-hint-wrap.scrolled::after {
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-  @keyframes scrollPulse {
-    0%, 100% { transform: translateY(-50%) translateX(0); opacity: 0.7; }
-    50% { transform: translateY(-50%) translateX(4px); opacity: 1; }
-  }
-
-  /* ══ YOGA COVER FREIGESTELLT ══ */
-  .yoga-cover-item {
-    background: none !important;
-    box-shadow: none !important;
-    overflow: visible;
-    border-radius: 0;
-  }
-  .yoga-cover-item img {
-    filter: drop-shadow(0 8px 25px rgba(0,0,0,0.4));
-    border-radius: 4px;
-  }
-
-  /* ══ WEITERLESEN EXPAND ══ */
-  .expandable { position: relative; }
-  .expandable .expand-hidden {
-    display: none;
-  }
-  .expandable.expanded .expand-hidden {
-    display: block;
-  }
-  .expandable.expanded .expand-hidden-inline {
-    display: inline;
-  }
-  .expand-hidden-inline { display: none; }
-  .expand-btn {
-    display: inline-block;
-    margin-top: 1.5rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    opacity: 0.85;
-    cursor: pointer;
-    background: none;
-    border: none;
-    border-bottom: 1px solid rgba(201,169,110,0.4);
-    padding: 0.15rem 0.3rem 0.25rem;
-    transition: opacity 0.3s, border-color 0.3s;
-  }
-  .expand-btn:hover { opacity: 1; border-color: var(--gold); }
-  .expandable.expanded .expand-btn .btn-more { display: none; }
-  .expandable .expand-btn .btn-less { display: none; }
-  .expandable.expanded .expand-btn .btn-less { display: inline; }
-
-  /* ══ SECTION NAV (Bücher / Kolumnen) ══ */
-  .section-nav {
-    position: relative; z-index: 2;
-    text-align: center;
-    padding: 2rem 1rem 1rem;
-  }
-  .section-nav-inner {
-    display: inline-flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .section-nav-btn {
-    display: inline-block;
-    padding: 0.6rem 2rem;
-    font-family: var(--font-heading);
-    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--gold);
-    border: 1px solid rgba(201,169,110,0.25);
-    border-radius: 2px;
-    background: rgba(201,169,110,0.05);
-    transition: all 0.4s ease;
-  }
-  .section-nav-btn:hover {
-    background: rgba(201,169,110,0.15);
-    border-color: var(--gold);
-  }
-  .section-nav-btn.active-gold {
-    background: rgba(201,169,110,0.2);
-    border-color: var(--gold);
-    box-shadow: 0 0 18px rgba(201,169,110,0.25);
-    color: var(--gold);
-  }
-  .section-nav-btn.active-green {
-    background: rgba(90,138,60,0.2);
-    border-color: #7ab356;
-    box-shadow: 0 0 18px rgba(122,179,86,0.25);
-    color: #7ab356;
-  }
-
-  /* ══ KOLUMNEN SECTION ══ */
-  .kolumnen-section {
-    position: relative; z-index: 1;
-    padding: 3rem clamp(2rem, 8vw, 8rem);
-    text-align: center;
-  }
-  .kolumnen-section h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-  .kolumnen-section .kolumnen-sub {
-    font-family: var(--font-serif);
-    font-size: clamp(1rem, 1.5vw, 1.15rem);
-    font-style: italic;
-    color: var(--cream-dim);
-    margin-bottom: 2.5rem;
-  }
-  /* Kolumnen als Registerzeilen — Hairlines statt Karten */
-  .kolumnen-register {
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: left;
-    border-top: 1px solid rgba(201,169,110,0.14);
-  }
-  .kolumne {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: baseline;
-    gap: 1.5rem;
-    padding: 1.4rem 0.2rem;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(201,169,110,0.14);
-  }
-  .kolumne-mag {
-    font-family: var(--font-heading);
-    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cream);
-    text-align: right;
-    transition: color 0.5s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  .kolumne:hover .kolumne-mag { color: var(--gold); }
-  .kolumne-name {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: clamp(1.15rem, 2vw, 1.4rem);
-    color: var(--gold);
-  }
-  .kolumne-desc {
-    font-family: var(--font-sans);
-    font-weight: 300;
-    font-size: 1rem;
-    letter-spacing: 0.06em;
-    color: var(--cream-dim);
-    text-align: left;
-  }
-  @media (max-width: 620px) {
-    .kolumne { grid-template-columns: 1fr; gap: 0.25rem; text-align: center; }
-    .kolumne-mag, .kolumne-desc { text-align: center; }
-  }
-  /* Text-Verweis mit Hairline statt Pillen-Button */
-  .cta-line {
-    display: inline-block;
-    font-family: var(--font-sans);
-    font-weight: 300;
-    font-size: 0.85rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    text-decoration: none;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid rgba(201,169,110,0.35);
-    transition: letter-spacing 0.5s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.5s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  .cta-line:hover { letter-spacing: 0.42em; border-color: var(--gold); }
-
-  /* ══ NATURARZT DETAIL ══ */
-  .naturarzt-detail {
-    max-width: 900px;
-    margin: 3rem auto 0;
-    text-align: center;
-  }
-  .naturarzt-detail h3 {
-    font-family: var(--font-serif);
-    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-    font-weight: 400;
-    color: var(--gold);
-    margin-bottom: 0.3rem;
-  }
-  .naturarzt-detail h3 .accent-blue {
-    color: #4a6a8a;
-  }
-  .naturarzt-detail .na-sub {
-    font-family: var(--font-serif);
-    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-    font-style: italic;
-    color: var(--cream-dim);
-    margin-bottom: 2rem;
-  }
-  .naturarzt-covers {
-    display: flex;
-    gap: 0.8rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding: 0.5rem 1rem;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(201,169,110,0.3) transparent;
-  }
-  .naturarzt-covers::-webkit-scrollbar { height: 4px; }
-  .naturarzt-covers::-webkit-scrollbar-track { background: transparent; }
-  .naturarzt-covers::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.3); border-radius: 2px; }
-  .na-cover-item {
-    flex: 0 0 auto;
-    scroll-snap-align: center;
-    height: clamp(220px, 32vw, 340px);
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  }
-  .na-cover-item img {
-    height: 100%;
-    width: auto;
-    object-fit: cover;
-  }
-
-  /* ══ ATMOSPHERIC EFFECTS ══ */
-
-  /* Pulsing glow on main headings */
-  @keyframes headingGlow {
-    0%, 100% { text-shadow: 0 0 0 transparent; }
-    50% { text-shadow: 0 0 30px rgba(201,169,110,0.15), 0 0 60px rgba(201,169,110,0.05); }
-  }
-  .book-hero-text h1 {
-    animation: headingGlow 6s ease-in-out infinite;
-    will-change: text-shadow;
-  }
-  .book2-zone .book-hero-text h1 {
-    animation: headingGlowGreen 6s ease-in-out infinite;
-    will-change: text-shadow;
-  }
-  @keyframes headingGlowGreen {
-    0%, 100% { text-shadow: 0 0 0 transparent; }
-    50% { text-shadow: 0 0 30px rgba(122,179,86,0.15), 0 0 60px rgba(122,179,86,0.05); }
-  }
-
-  /* Glowing quote marks */
-  .quote-section::before {
-    animation: quoteGlow 5s ease-in-out infinite;
-    will-change: text-shadow, opacity;
-  }
-  @keyframes quoteGlow {
-    0%, 100% { text-shadow: 0 0 0 transparent; opacity: 0.15; }
-    50% { text-shadow: 0 0 40px rgba(201,169,110,0.2); opacity: 0.25; }
-  }
-
-  /* Floating dust particles */
-  .dust-canvas {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.6;
-  }
-
-
-  /* Betonung besonderer Passagen — Goldton statt Hintergrundbox */
-  .glow-line { color: var(--gold); }
-
-  /* Section divider — subtle light line */
-  .light-divider {
-    width: 60px;
-    height: 1px;
-    margin: 0 auto;
-    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent);
-    animation: dividerPulse 4s ease-in-out infinite;
-    will-change: opacity, width;
-  }
-  @keyframes dividerPulse {
-    0%, 100% { opacity: 0.3; width: 60px; }
-    50% { opacity: 0.7; width: 100px; }
-  }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  [data-reveal] {
-    opacity: 0; transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    will-change: opacity, transform;
-  }
-  [data-reveal].visible { opacity: 1; transform: translateY(0); }
-
-  /* Cross-browser compatibility */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-  /* ══ Unsichtbare Details ══ */
-  ::selection { background: rgba(201,169,110,0.4); color: #0b0d12; }
-  .moon-orb:active .moon-disc svg { transform: scale(0.94); }
-  .cta-btn:active, .expand-btn:active, .section-nav-btn:active { transform: scale(0.97); }
-
-
-
-  /* ══ HIMMELSZEILEN — reservierte Deko-Bühnen zwischen den Sektionen.
-     Jedes Motiv besitzt seine eigene Zeile im Seitenfluss: Text kann
-     konstruktionsbedingt nie kollidieren, egal wie stark die Bewegung
-     (js/himmelsdeko.js) ausfällt. ══ */
-  .deko-zeile {
-    position: relative;
-    height: clamp(190px, 26vw, 340px);
-    margin: clamp(8px, 1.5vw, 24px) 0;
-    pointer-events: none;
-  }
-  .deko {
-    position: absolute;
-    top: 0;
-    pointer-events: none;
-  }
-  .poem-section, .quote-section, .kolumnen-section, .desc-section, .inhalt-section, .photo-section, .video-section, .gallery-section { position: relative; }
-
-  /* ══ VIEW TRANSITIONS — das Mondmenü bleibt beim Seitenwechsel stehen ══ */
-  @view-transition { navigation: auto; }
-  .moon-menu--top, nav.moon-menu:not(.moon-menu--bottom) { view-transition-name: mondmenue; }
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  }
-
-  /* ══ FILMKORN — nimmt der Seite die digitale Glätte ══ */
-  body::after {
-    content: "";
-    /* absolut (dokumenthoch) statt fixed: die bildschirmgeheftete Version
-       lief auf iOS als sichtbarer Schleier mit Kanten dem Scrollen nach */
-    position: absolute; inset: 0;
-    z-index: 500;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix type=%27saturate%27 values=%270%27/%3E%3C/filter%3E%3Crect width=%27180%27 height=%27180%27 filter=%27url(%23n)%27 opacity=%270.6%27/%3E%3C/svg%3E");
-    background-size: 180px 180px;
-  }
-  body.low-end::after { display: none; }
-</style>
+<link rel="preload" href="../studiolo/schrift/Hermissoul-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../studiolo/studiolo.css">
+<link rel="stylesheet" href="../studiolo/unterseiten.css">
+<script>(d=>{d.add('js');if(matchMedia('(prefers-reduced-motion:reduce)').matches)d.add('ruhig');})(document.documentElement.classList)</script>
 </head>
-<body>
-
-<div class="sky-anker">
-  <div class="sky-bg"></div>
-</div>
-
-<!-- Floating dust particles -->
-<canvas class="dust-canvas" id="dustCanvas"></canvas>
-
-<!-- Sun (warm morning glow) -->
-<div class="sun" id="sun">
-  <img src="../images/mond-echt.webp" alt="" aria-hidden="true">
-</div>
-
-<nav class="back-nav">
-  <a href="../" class="back-link">&larr; Zurück</a>
+<body class="b-seite">
+<canvas class="staub" aria-hidden="true"></canvas>
+<div class="menue" id="menue"><nav aria-label="Bereiche"><ul>
+  <li><a href="../">Startseite</a></li>
+  <li><a href="../buecher/" aria-current="page">Bücher &amp; Kolumnen</a></li>
+  <li><a href="../ueber-mich/">Über mich</a></li>
+  <li><a href="../#presse">Presse</a></li>
+  <li><a href="../#kontakt">Kontakt</a></li>
+  <li><a href="https://www.hexenwerk-forschung.com" target="_blank" rel="noopener">Forschung</a></li>
+  <li><a href="https://mikamariamausshammer.com/musik/" target="_blank" rel="noopener">Musik</a></li>
+</ul></nav></div>
+<a class="zurueck" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Zurück</a>
+<nav class="sprung" aria-label="Auf dieser Seite">
+  <a href="#buch-50woerter">50 Wörter für Liebe</a>
+  <a href="#buch-gruene-seelen">Grüne Seelen</a>
+  <a href="#kolumnen">Kolumnen</a>
 </nav>
 
-<div class="page-content">
-
-  <nav class="moon-menu moon-menu--top" aria-label="Bereiche">
-    <a class="moon-orb" href="../" data-reveal style="--d:0.00s">
-      <span class="moon-disc"><svg viewBox="0 0 100 100" aria-hidden="true"><image href="../images/mond-echt.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg></span>
-      <span class="moon-name">Startseite</span>
-    </a>
-    <a class="moon-orb" href="../buecher/" aria-current="page" data-reveal style="--d:0.07s">
-      <span class="moon-disc"><svg viewBox="0 0 100 100" aria-hidden="true"><image href="../images/mond-echt.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/><path d="M 50 0 A 50 50 0 0 1 50 100 A 26 50 0 0 0 50 0 Z" fill="#0a0912"/></svg></span>
-      <span class="moon-name">Bücher &amp; Kolumnen</span>
-    </a>
-    <a class="moon-orb" href="../ueber-mich/" data-reveal style="--d:0.14s">
-      <span class="moon-disc"><svg viewBox="0 0 100 100" aria-hidden="true"><image href="../images/mond-echt.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/><path d="M 50 0 A 50 50 0 0 1 50 100 L 50 0 Z" fill="#0a0912"/></svg></span>
-      <span class="moon-name">Über mich</span>
-    </a>
-    <a class="moon-orb" href="../#presse" data-reveal style="--d:0.21s">
-      <span class="moon-disc"><svg viewBox="0 0 100 100" aria-hidden="true"><image href="../images/mond-echt.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/><path d="M 50 0 A 50 50 0 0 1 50 100 A 10 50 0 0 1 50 0 Z" fill="#0a0912"/></svg></span>
-      <span class="moon-name">Presse</span>
-    </a>
-    <a class="moon-orb" href="../#kontakt" data-reveal style="--d:0.28s">
-      <span class="moon-disc"><svg viewBox="0 0 100 100" aria-hidden="true"><image href="../images/mond-echt.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/><path d="M 50 0 A 50 50 0 0 1 50 100 A 16 50 0 0 1 50 0 Z" fill="#0a0912"/></svg></span>
-      <span class="moon-name">Kontakt</span>
-    </a>
-    <a class="moon-orb" href="https://www.hexenwerk-forschung.com" target="_blank" rel="noopener" data-reveal style="--d:0.35s">
-      <span class="moon-disc"><svg viewBox="0 0 100 100" aria-hidden="true"><image href="../images/mond-echt.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/><path d="M 50 0 A 50 50 0 0 1 50 100 A 23 50 0 0 1 50 0 Z" fill="#0a0912"/></svg></span>
-      <span class="moon-name">Forschung</span>
-    </a>
-    <a class="moon-orb" href="https://mikamariamausshammer.com/musik/" target="_blank" rel="noopener" data-reveal style="--d:0.42s">
-      <span class="moon-disc"><svg viewBox="0 0 100 100" aria-hidden="true"><image href="../images/mond-echt.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/><path d="M 50 0 A 50 50 0 0 1 50 100 A 30 50 0 0 1 50 0 Z" fill="#0a0912"/></svg></span>
-      <span class="moon-name">Musik</span>
-    </a>
-  </nav>
-
-  <!-- ══ SECTION NAV ══ -->
-  <div class="section-nav" data-reveal>
-    <div class="section-nav-inner">
-      <a href="#buch-50woerter" class="section-nav-btn">50 Wörter für Liebe</a>
-      <a href="#buch-gruene-seelen" class="section-nav-btn">Grüne Seelen</a>
-      <a href="#kolumnen" class="section-nav-btn">Kolumnen</a>
-    </div>
+<main class="lila">
+<!-- 50 Wörter für Liebe: das Buch, umgeben von den Figuren seines Umschlags -->
+<section class="werk w-lila" id="buch-50woerter">
+  <div class="regal" aria-hidden="true"><picture><source type="image/avif" srcset="../studiolo/bilder/u-regal-klein.avif 1100w, ../studiolo/bilder/u-regal.avif 2000w" sizes="(orientation:portrait) 170vh, 100vw"><img alt="" src="../studiolo/bilder/u-regal.jpg" width="2000" height="1250" decoding="async"></picture></div>
+  <div class="szene"><div class="mitte">
+    <a class="buch b-liebe" data-grund="-20" href="https://www.amazon.de/50-W%C3%B6rter-f%C3%BCr-Liebe-Inspirationen-ebook/dp/B0DP9T7X2T/" target="_blank" rel="noopener"><span class="koerper"><span class="s hinten"></span><span class="s seiten-r"></span><span class="s seiten-o"></span><span class="s seiten-u"></span><span class="s blatt"></span><span class="s ruecken"><picture><source type="image/avif" srcset="../studiolo/bilder/liebe-ruecken.avif"><img alt="" src="../studiolo/bilder/liebe-ruecken.jpg" width="120" height="1200" decoding="async"></picture></span><span class="s deckel"><span class="innen"></span><picture><source type="image/avif" srcset="../studiolo/bilder/liebe-vorn.avif"><img alt="50 Wörter für Liebe – Buch" src="../studiolo/bilder/liebe-vorn.jpg" width="800" height="1200" decoding="async"></picture><i class="glanz"></i></span></span><i class="boden"></i></a>
+    <span class="cover-label l-buch">Buch</span>
+    <a class="hoer" href="https://www.amazon.de/50-W%C3%B6rter-f%C3%BCr-Liebe-Inspirationen-ebook/dp/B0DP9T7X2T/" target="_blank" rel="noopener"><img src="../images/50woerter-hoerbuch.webp" alt="50 Wörter für Liebe – Hörbuch" width="1080" height="1350" decoding="async"></a>
+    <span class="cover-label l-hoer">Hörbuch</span>
+  </div></div>
+  <div class="werk-text">
+    <h1>50 Wörter<br>für <span class="accent">Liebe</span></h1>
+    <p class="subtitle">Inspirationen, die das Herz berühren</p>
+    <p class="author">Mika Maria Schöberl</p>
+    <p class="tagline">Von Abschied über Outing bis Zärtlichkeit: Eine Reise ins Herz des Lebens. Mit berührenden Anekdoten, tiefgründigen Essays, poetischen Gedichten, fesselnden Geschichten und praktischen Übungen.</p>
+    <a href="https://www.amazon.de/50-W%C3%B6rter-f%C3%BCr-Liebe-Inspirationen-ebook/dp/B0DP9T7X2T/" class="knopf" target="_blank" rel="noopener">Jetzt bestellen</a>
   </div>
+</section>
 
-  <!-- ══ BOOK 1 — 50 Wörter für Liebe ══ -->
-  <section id="buch-50woerter" class="book-hero" data-reveal>
-    <div class="book-covers">
-      <div class="book-cover-wrap">
-        <a href="https://www.amazon.de/50-W%C3%B6rter-f%C3%BCr-Liebe-Inspirationen-ebook/dp/B0DP9T7X2T/" target="_blank" rel="noopener">
-          <img src="../images/50woerter-cover.webp" alt="50 Wörter für Liebe – Buch" loading="lazy" decoding="async">
-        </a>
-        <span class="cover-label">Buch</span>
-      </div>
-      <div class="book-cover-wrap">
-        <a href="https://www.amazon.de/50-W%C3%B6rter-f%C3%BCr-Liebe-Inspirationen-ebook/dp/B0DP9T7X2T/" target="_blank" rel="noopener">
-          <img src="../images/50woerter-hoerbuch.webp" alt="50 Wörter für Liebe – Hörbuch" loading="lazy" decoding="async">
-        </a>
-        <span class="cover-label">Hörbuch</span>
-      </div>
-    </div>
-    <div class="book-hero-text">
-      <h1><span class="gold">50 Wörter<br>für</span> <span class="accent">Liebe</span></h1>
-      <p class="subtitle">Inspirationen, die das Herz berühren</p>
-      <p class="author">Mika Maria Schöberl</p>
-      <p class="tagline">Von Abschied über Outing bis Zärtlichkeit: Eine Reise ins Herz des Lebens. Mit berührenden Anekdoten, tiefgründigen Essays, poetischen Gedichten, fesselnden Geschichten und praktischen Übungen.</p>
-      <a href="https://www.amazon.de/50-W%C3%B6rter-f%C3%BCr-Liebe-Inspirationen-ebook/dp/B0DP9T7X2T/" class="cta-btn" target="_blank" rel="noopener">Jetzt bestellen</a>
-    </div>
-  </section>
+<div class="nacht n-liebe" data-lade>
+<div class="nacht-grund" aria-hidden="true"><div class="nacht-halt"><picture><source type="image/avif" data-srcset="../studiolo/bilder/u-abend-klein.avif 1400w, ../studiolo/bilder/u-abend.avif 2560w" sizes="(orientation:portrait) 180vh, 110vw"><img alt="" data-src="../studiolo/bilder/u-abend.jpg" width="2560" height="1584" decoding="async"></picture></div></div>
+<section class="teil gross">
+  <div class="auf"><p class="quote-text">Dies ist kein Buch zum schnellen Durchlesen. Es ist ein <span class="glow-line">wunder-volles Werk</span>, welches – wie die Liebe – erforscht werden möchte und zur eigenen Entdeckung anregt. Danke.</p>
+    
+    <p class="quote-author">Sabrina Fox · Bestsellerautorin &amp; Moderatorin</p>
+  </div>
+</section>
 
-
-  <!-- ══ ZITAT SABRINA FOX ══ -->
-  <section class="quote-section">
-    <p class="quote-text" data-reveal>Dies ist kein Buch zum schnellen Durchlesen. Es ist ein <span class="glow-line">wunder-volles Werk</span>, welches – wie die Liebe – erforscht werden möchte und zur eigenen Entdeckung anregt. Danke.</p>
-    <p class="quote-author" data-reveal>Sabrina Fox · Bestsellerautorin &amp; Moderatorin</p>
-  </section>
-
-
-  <!-- ══ GEDICHT 1 — "Ich kann nicht anders" ══ -->
-<div class="deko-zeile" aria-hidden="true">
-  <img class="deko" data-dx="20" data-bob="1.5" style="left: -8vw; width:clamp(280px,46vw,640px);" src="../images/deko-wolke-rosa.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-</div>
-    <section class="poem-section">
-    <p class="poem-title" data-reveal>Aus dem Buch</p>
-    <div class="poem-block expandable" data-reveal>
-      <p class="poem-verse">Ich kann nicht anders.</p>
+<section class="teil">
+  <div class="paar rechts-breit">
+    <div class="bogen auf">
+      <h2>Aus dem Buch</h2>
+      <div class="gedicht expandable">
+        <p class="poem-verse">Ich kann nicht anders.</p>
       <p class="poem-verse">Ich muss schreiben.</p>
       <p class="poem-verse">Mich an <span class="pw">Worten</span>, <span class="pw">Versen</span> reiben.</p>
       <p class="poem-verse">Was oft bleibt stumm – in <span class="pw">Reimen</span> laut,</p>
@@ -1273,415 +92,168 @@ window.addEventListener("unhandledrejection", function (e) {
         <p class="poem-verse">Und weil Du's liest, so teil'n wir doch –</p>
         <p class="poem-verse">Ein kleines Stück vom <span class="pg">Dichterjoch</span>.</p>
       </div>
-      <button class="expand-btn" onclick="this.closest('.expandable').classList.toggle('expanded')"><span class="btn-more">Weiterlesen</span><span class="btn-less">Weniger</span></button>
-    </div>
-  </section>
-
-
-  <!-- ══ PHOTO — Verliebtheit ══ -->
-  <section class="photo-section" data-reveal>
-    <div class="photo-grid">
-      <div class="photo-item wide">
-        <img src="../images/verliebtheit.webp" alt="Mika Maria Schöberl – 50 Wörter für Liebe" loading="lazy" decoding="async">
+      <button class="expand-btn" type="button"><span class="btn-more">Weiterlesen</span><span class="btn-less">Weniger</span></button>
       </div>
     </div>
-  </section>
+    <div class="holz auf"><img src="../images/verliebtheit.webp" alt="Mika Maria Schöberl – 50 Wörter für Liebe" width="1600" height="900" loading="lazy" decoding="async"></div>
+  </div>
+</section>
 
-
-  <!-- ══ BESCHREIBUNG ══ -->
-<div class="deko-zeile" aria-hidden="true">
-  <img class="deko" data-dx="24" data-dy="-4" style="left: 2vw; width:clamp(190px,30vw,420px);" src="../images/deko-flieger-warm.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-</div>
-    <section class="desc-section desc-section--buchseite" data-reveal>
-    <h2>Über das Buch</h2>
-    <p>Liebe ist mehr als nur ein Gefühl – sie ist eine Lebenshaltung, ein fortwährendes Abenteuer, ein erhabener Pfad. Sie besitzt die wundervolle Kraft, Menschen zu formen, zu heilen und zu vereinen.</p>
+<section class="teil" data-lade>
+  <div class="paar rechts-breit">
+    <div class="buch-text auf">
+      <h2>Über das Buch</h2>
+      <p>Liebe ist mehr als nur ein Gefühl – sie ist eine Lebenshaltung, ein fortwährendes Abenteuer, ein erhabener Pfad. Sie besitzt die wundervolle Kraft, Menschen zu formen, zu heilen und zu vereinen.</p>
     <p>In Mika Maria Schöberls Werk entfaltet sich die Liebe in all ihren Ausdrucksformen – unerwartet, anders, zart. Jeder der 50 sorgfältig ausgewählten Begriffe öffnet ein Tor zu neuen Perspektiven und Erfahrungen: niemals als Zufall, immer als zauberhafte Möglichkeit.</p>
     <p>In einer Zeit, in der Konflikte, Kriege und Zwietracht Gesellschaft, Freundschaften und Beziehungen teilen, ist dieses Buch ein Bollwerk der Liebe inmitten der Polarisierung, der digitalen Vereinsamung und der erstarkenden Gleichgültigkeit – ein zeitgemäßer Kompass für alle, die nach Verbindung suchen.</p>
     <p><span class="glow-line">Ein kostbares Geschenk für die Seele</span> – zum Selbstlesen und zum Verschenken.</p>
-  </section>
-
-
-  <!-- ══ INHALTSVERZEICHNIS ══ -->
-  <section class="inhalt-section" data-reveal>
-    <h2>Inhaltsverzeichnis</h2>
-    <div class="inhalt-img-wrap">
-      <img src="../images/inhaltsverzeichnis.webp" alt="Inhaltsverzeichnis – 50 Wörter für Liebe" loading="lazy" decoding="async">
     </div>
-  </section>
+    <div>
+      <h2 class="auf">Inhaltsverzeichnis</h2>
+      <div class="doppel"><div class="seite"><img src="../images/inhaltsverzeichnis.webp" alt="Inhaltsverzeichnis – 50 Wörter für Liebe" width="2048" height="1401" loading="lazy" decoding="async"></div><div class="seite"><img src="../images/inhaltsverzeichnis.webp" alt="" width="2048" height="1401" loading="lazy" decoding="async"></div></div>
+    </div>
+  </div>
+</section>
 
-
-  <!-- ══ VIDEOS ══ -->
-  <section class="video-section" data-reveal>
-    <h2>Videos zum Buch</h2>
-    <div class="video-grid">
-      <div class="video-item landscape">
-        <button class="video-consent" type="button" data-video="-nbXBGrf3vA" data-titel="50 Wörter für Liebe – Hörbuch">
-          <img src="../images/yt-50woerter-hoerbuch.webp" alt="Videovorschau: 50 Wörter für Liebe – Hörbuch" loading="lazy" decoding="async">
-          <span class="video-consent-play" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(10,10,16,0.55)" stroke="rgba(245,241,232,0.9)" stroke-width="1"/><path d="M10 8.2 16 12l-6 3.8z" fill="rgba(245,241,232,0.95)"/></svg></span>
-          <span class="video-consent-hint">Abspielen – verbindet mit YouTube</span>
-        </button>
+<section class="teil">
+  <div class="paar links-breit">
+    <div class="auf">
+      <h2>Videos zum Buch</h2>
+      <button class="video" type="button" data-video="-nbXBGrf3vA" data-titel="50 Wörter für Liebe – Hörbuch">
+        <img src="../images/yt-50woerter-hoerbuch.webp" alt="Videovorschau: 50 Wörter für Liebe – Hörbuch" width="960" height="540" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
+        <span class="video-hinweis">Abspielen – verbindet mit YouTube</span>
+      </button>
+    </div>
+    <div class="auf">
+      <div class="expandable">
+        <p class="quote-text visible">„Die Liebe ist eine Wunde", so schreibt der junge, hoffnungstragende Poet, doch die Heilung bietet er gleich mit an: In der schier unglaublichen Kraft des Wortes! Wenn die Natur dichten könnte und wollte, so würde sie schreiben wie Mika Maria Schöberl. Hier wird dem staunenden Leser bewusst: Am Anfang, oder im Anfang, war das Wort – das wohlwollende, lebensbejahende Wort, und wir haben die Verpflichtung, diese Worte heilend und schaffend einzusetzen.<span class="expand-hidden-inline"> So geschieht es hier, Zeile für Zeile. Ein „Hinter-dem-Spiegel"-Autor ist dieser Wortmaler mit heilenden Gedanken; die Sätze fließen ihm leicht von der Hand hinein in die 50 Texte eines ansprechend gestalteten Buches. Da kommen Champagnerperlen der Lebenskraft mitten aus dem Herzen. Nichts ist zu sehr intellektualisiert; das empfindende Gemüt führt die Feder. Könnte man dem Wort-Schatz „Wörter für die Liebe" eine Farbe zuordnen, wäre es wohl das tiefe Blau der Transzendenz. Nicht nur lesenswert, sondern eine Textsammlung zum Verinnerlichen!</span></p>
+      <button class="expand-btn" type="button"><span class="btn-more">Weiterlesen</span><span class="btn-less">Weniger</span></button>
       </div>
+      <p class="quote-author">Fritz Fenzl · Bestsellerautor &amp; Theologe</p>
     </div>
-  </section>
+  </div>
+</section>
 
+<section class="teil">
+  <h2 class="auf">Pressefotos</h2>
+  <div class="fotos auf">
+    <div class="holz" style="--q:1.501"><img src="../images/brieftaube.webp" alt="Mika Maria Schöberl – Brieftaube" width="1400" height="933" loading="lazy" decoding="async"></div>
+    <div class="holz" style="--q:1.501"><img src="../images/schmetterling.webp" alt="Mika Maria Schöberl – Schmetterling" width="1400" height="933" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+</div>
 
-  <div class="light-divider" data-reveal></div>
+<!-- Grüne Seelen -->
+<section class="werk w-gruen" id="buch-gruene-seelen" data-lade>
+  <div class="regal" aria-hidden="true"><picture><source type="image/avif" data-srcset="../studiolo/bilder/u-regal-klein.avif 1100w, ../studiolo/bilder/u-regal.avif 2000w" sizes="(orientation:portrait) 170vh, 100vw"><img alt="" data-src="../studiolo/bilder/u-regal.jpg" width="2000" height="1250" decoding="async"></picture></div>
+  <div class="szene"><div class="mitte">
+    <a class="buch b-seelen" data-grund="22" href="https://www.amazon.de/Gr%C3%BCne-Seelen-%C3%9Cber-Weisheit-Natur/dp/3863745981/" target="_blank" rel="noopener"><span class="koerper"><span class="s hinten"></span><span class="s seiten-r"></span><span class="s seiten-o"></span><span class="s seiten-u"></span><span class="s blatt"></span><span class="s ruecken"><picture><source type="image/avif" data-srcset="../studiolo/bilder/seelen-ruecken.avif"><img alt="" data-src="../studiolo/bilder/seelen-ruecken.jpg" width="120" height="1200" decoding="async"></picture></span><span class="s deckel"><span class="innen"></span><picture><source type="image/avif" data-srcset="../studiolo/bilder/seelen-vorn.avif"><img alt="Grüne Seelen – Buch" data-src="../studiolo/bilder/seelen-vorn.jpg" width="800" height="1200" decoding="async"></picture><i class="glanz"></i></span></span><i class="boden"></i></a>
+    <span class="cover-label l-buch">Buch</span>
+    <a class="hoer" href="https://www.amazon.de/Gr%C3%BCne-Seelen-%C3%9Cber-Weisheit-Natur/dp/3863745981/" target="_blank" rel="noopener"><img src="../images/gruene-seelen-hoerbuch.webp" alt="Grüne Seelen – Hörbuch" width="1080" height="1350" loading="lazy" decoding="async"></a>
+    <span class="cover-label l-hoer">Hörbuch</span>
+  </div></div>
+  <div class="werk-text">
+    <h1>Grüne <span class="accent">Seelen</span></h1>
+    <p class="subtitle">Über die Weisheit der Natur</p>
+    <p class="author">Mika Maria Schöberl</p>
+    <p class="tagline">Aus der Lebens-Praxis eines Heilpraktikers. Zurück in den Schoß der Natur – ein herausragendes Buch, das gleichermaßen berührt wie inspiriert.</p>
+    <a href="https://www.amazon.de/Gr%C3%BCne-Seelen-%C3%9Cber-Weisheit-Natur/dp/3863745981/" class="knopf" target="_blank" rel="noopener">Jetzt bestellen</a>
+  </div>
+</section>
 
-  <!-- ══ ZITAT FRITZ FENZL ══ -->
-  <section class="quote-section">
-    <div class="expandable" data-reveal>
-      <p class="quote-text visible">„Die Liebe ist eine Wunde", so schreibt der junge, hoffnungstragende Poet, doch die Heilung bietet er gleich mit an: In der schier unglaublichen Kraft des Wortes! Wenn die Natur dichten könnte und wollte, so würde sie schreiben wie Mika Maria Schöberl. Hier wird dem staunenden Leser bewusst: Am Anfang, oder im Anfang, war das Wort – das wohlwollende, lebensbejahende Wort, und wir haben die Verpflichtung, diese Worte heilend und schaffend einzusetzen.<span class="expand-hidden-inline"> So geschieht es hier, Zeile für Zeile. Ein „Hinter-dem-Spiegel"-Autor ist dieser Wortmaler mit heilenden Gedanken; die Sätze fließen ihm leicht von der Hand hinein in die 50 Texte eines ansprechend gestalteten Buches. Da kommen Champagnerperlen der Lebenskraft mitten aus dem Herzen. Nichts ist zu sehr intellektualisiert; das empfindende Gemüt führt die Feder. Könnte man dem Wort-Schatz „Wörter für die Liebe" eine Farbe zuordnen, wäre es wohl das tiefe Blau der Transzendenz. Nicht nur lesenswert, sondern eine Textsammlung zum Verinnerlichen!</span></p>
-      <button class="expand-btn" onclick="this.closest('.expandable').classList.toggle('expanded')"><span class="btn-more">Weiterlesen</span><span class="btn-less">Weniger</span></button>
-    </div>
-    <p class="quote-author" data-reveal>Fritz Fenzl · Bestsellerautor &amp; Theologe</p>
-  </section>
-
-
-  <!-- ══ FOTO-GALERIE (scrollbar) ══ -->
-  <section class="gallery-section" data-reveal>
-    <h2>Pressefotos</h2>
-    <div class="scroll-hint-wrap">
-      <div class="gallery-scroll">
-        <div class="gallery-item">
-          <img src="../images/brieftaube.webp" alt="Mika Maria Schöberl – Brieftaube" loading="lazy" decoding="async">
-        </div>
-        <div class="gallery-item">
-          <img src="../images/schmetterling.webp" alt="Mika Maria Schöberl – Schmetterling" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══ TRANSITION TO GRÜNE SEELEN ══ -->
-  <div class="book-transition"></div>
-
-  <!-- ══════════════════════════════════════════ -->
-  <!-- ══ BOOK 2 — GRÜNE SEELEN ══ -->
-  <!-- ══════════════════════════════════════════ -->
-  <div class="book2-zone">
-
-  <section id="buch-gruene-seelen" class="book-hero" data-reveal>
-    <div class="book-covers">
-      <div class="book-cover-wrap">
-        <a href="https://www.amazon.de/Gr%C3%BCne-Seelen-%C3%9Cber-Weisheit-Natur/dp/3863745981/" target="_blank" rel="noopener">
-          <img src="../images/gruene-seelen-cover.webp" alt="Grüne Seelen – Buch" loading="lazy" decoding="async">
-        </a>
-        <span class="cover-label">Buch</span>
-      </div>
-      <div class="book-cover-wrap">
-        <a href="https://www.amazon.de/Gr%C3%BCne-Seelen-%C3%9Cber-Weisheit-Natur/dp/3863745981/" target="_blank" rel="noopener">
-          <img src="../images/gruene-seelen-hoerbuch.webp" alt="Grüne Seelen – Hörbuch" loading="lazy" decoding="async">
-        </a>
-        <span class="cover-label">Hörbuch</span>
-      </div>
-    </div>
-    <div class="book-hero-text">
-      <h1><span class="gold">Grüne</span> <span class="accent">Seelen</span></h1>
-      <p class="subtitle">Über die Weisheit der Natur</p>
-      <p class="author">Mika Maria Schöberl</p>
-      <p class="tagline">Aus der Lebens-Praxis eines Heilpraktikers. Zurück in den Schoß der Natur – ein herausragendes Buch, das gleichermaßen berührt wie inspiriert.</p>
-      <a href="https://www.amazon.de/Gr%C3%BCne-Seelen-%C3%9Cber-Weisheit-Natur/dp/3863745981/" class="cta-btn" target="_blank" rel="noopener">Jetzt bestellen</a>
-    </div>
-  </section>
-
-
-  <section class="desc-section expandable" data-reveal>
-    <h2>Über das Buch</h2>
-    <p>In unserer Leistungsgesellschaft hat sich der moderne Mensch weit von seinen Wurzeln entfernt. Chronische Erkrankungen und psychosomatische Beschwerden haben sich mehr und mehr zu Volksleiden entwickelt. Ist das wirklich unser Schicksal?</p>
+<div class="nacht n-gruen" data-lade>
+<div class="nacht-grund" aria-hidden="true"><div class="nacht-halt"><picture><source type="image/avif" data-srcset="../studiolo/bilder/land-klein.avif 1100w, ../studiolo/bilder/land.avif 1920w" sizes="(orientation:portrait) 180vh, 110vw"><img alt="" data-src="../studiolo/bilder/land.jpg" width="1920" height="1080" decoding="async"></picture><img class="nacht-vorn" alt="" data-src="../studiolo/bilder/land-vorn.avif" decoding="async"></div></div>
+<section class="teil" data-lade>
+  <div class="paar rechts-breit">
+    <div class="auf" style="order:2">
+      <div class="bogen">
+        <div class="buch-text expandable">
+          <h2>Über das Buch</h2>
+          <p>In unserer Leistungsgesellschaft hat sich der moderne Mensch weit von seinen Wurzeln entfernt. Chronische Erkrankungen und psychosomatische Beschwerden haben sich mehr und mehr zu Volksleiden entwickelt. Ist das wirklich unser Schicksal?</p>
     <p>Mika Maria Schöberl kennt einen anderen Weg: Um nachhaltig und mit neuer Kreativität Herausforderungen unserer Zeit anpacken zu können, empfiehlt Mika, den Wundern der Natur und der ganzheitlichen Betrachtung der Welt und des Menschen wieder Raum zu geben und uns ihrer Bedeutung für Körper, Geist und Seele bewusst zu werden.</p>
     <div class="expand-hidden">
       <p>Viele Menschen spüren immer deutlicher die Sehnsucht nach der Natur, nach mehr Ursprünglichkeit in ihrem Leben und einer neuen Definition des Lebenssinns. Auf poetische und doch ganz unmittelbare Weise erzählt der Autor von seinem eigenen Weg der Genesung und dem Prozess seiner Persönlichkeitsentwicklung.</p>
       <p>Als Heilpraktiker, Musiker und Kunstwissenschaftler entführt er uns einfühlsam in eine längst vergessene Bildsprache, die uns den immateriellen Reichtum und die unzähligen Perspektiven eines ganzheitlichen Weltbildes aufzeigt.</p>
-      <p style="font-style:italic;color:var(--cream);opacity:0.9;">„Ja, wir sind wie Bäume mit starken Wurzeln, wir sind die Melodien eines kosmischen Reigens und die Gebete einer fortwährenden Schöpfung. Diesen Wurzeln, diesen inneren Gesängen, <span class="glow-line">diesen kraftvollen Funken der Hoffnung</span> sollten wir folgen – auch ins Ungewisse, in die tiefe Erde … bis in unsere Seelen."</p>
+      <p class="kursiv"><em>„Ja, wir sind wie Bäume mit starken Wurzeln, wir sind die Melodien eines kosmischen Reigens und die Gebete einer fortwährenden Schöpfung. Diesen Wurzeln, diesen inneren Gesängen, <span class="glow-line">diesen kraftvollen Funken der Hoffnung</span> sollten wir folgen – auch ins Ungewisse, in die tiefe Erde … bis in unsere Seelen."</em></p>
     </div>
-    <button class="expand-btn" onclick="this.closest('.expandable').classList.toggle('expanded')"><span class="btn-more">Weiterlesen</span><span class="btn-less">Weniger</span></button>
-  </section>
-
-
-<div class="deko-zeile" aria-hidden="true">
-  <img class="deko" data-dx="-20" data-bob="1.5" style="right: -8vw; width:clamp(280px,46vw,640px);" src="../images/deko-wolke-blau.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-</div>
-    <section class="quote-section">
-    <div class="expandable" data-reveal>
-      <p class="quote-text visible">Mit dem Titel „Grüne Seelen" legt Mika Maria Schöberl ein herausragendes Buch vor, das gleichermaßen berührt wie inspiriert. Er packt die Ursache jeglichen psychosomatischen Leidens, ergo die Tatsache, dass der Mensch den Kontakt zu sich selbst und zur Natur verloren hat, verbal trefflich an der Wurzel, lässt seine Leser mit dieser Erkenntnis aber nicht im Regen stehen.<span class="expand-hidden-inline"> Vielmehr zeigt der Autor vielfältige Wege zurück in ein naturgemäßes Leben und verhilft dem längst inflationär gebrauchten Begriff der Ganzheitlichkeit zu neuen Würden. Lesenswert, bereichernd und zukunftsweisend.</span></p>
-      <button class="expand-btn" onclick="this.closest('.expandable').classList.toggle('expanded')"><span class="btn-more">Weiterlesen</span><span class="btn-less">Weniger</span></button>
-    </div>
-    <p class="quote-author" data-reveal>Verena Grein · Redaktionsleitung Naturarzt</p>
-  </section>
-
-  <!-- ══ VIDEOS Grüne Seelen ══ -->
-  <section class="video-section" data-reveal>
-    <h2>Videos zum Buch</h2>
-    <div class="video-grid">
-      <div class="video-item landscape">
-        <button class="video-consent" type="button" data-video="evYhS81obhY" data-titel="Grüne Seelen">
-          <img src="../images/yt-gruene-seelen.webp" alt="Videovorschau: Grüne Seelen" loading="lazy" decoding="async">
-          <span class="video-consent-play" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(10,10,16,0.55)" stroke="rgba(245,241,232,0.9)" stroke-width="1"/><path d="M10 8.2 16 12l-6 3.8z" fill="rgba(245,241,232,0.95)"/></svg></span>
-          <span class="video-consent-hint">Abspielen – verbindet mit YouTube</span>
-        </button>
-      </div>
-      <div class="video-item landscape">
-        <button class="video-consent" type="button" data-video="MA_qOVJkfiI" data-titel="Grüne Seelen – Hörbuch">
-          <img src="../images/yt-gruene-seelen-hoerbuch.webp" alt="Videovorschau: Grüne Seelen – Hörbuch" loading="lazy" decoding="async">
-          <span class="video-consent-play" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(10,10,16,0.55)" stroke="rgba(245,241,232,0.9)" stroke-width="1"/><path d="M10 8.2 16 12l-6 3.8z" fill="rgba(245,241,232,0.95)"/></svg></span>
-          <span class="video-consent-hint">Abspielen – verbindet mit YouTube</span>
-        </button>
-      </div>
-      <div class="video-item landscape">
-        <button class="video-consent" type="button" data-video="v4ft8X9GnwA" data-titel="Grüne Seelen – Video">
-          <img src="../images/yt-gruene-seelen-video.webp" alt="Videovorschau: Grüne Seelen – Video" loading="lazy" decoding="async">
-          <span class="video-consent-play" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(10,10,16,0.55)" stroke="rgba(245,241,232,0.9)" stroke-width="1"/><path d="M10 8.2 16 12l-6 3.8z" fill="rgba(245,241,232,0.95)"/></svg></span>
-          <span class="video-consent-hint">Abspielen – verbindet mit YouTube</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ FOTO-GALERIE Grüne Seelen (scrollbar) ══ -->
-  <section class="gallery-section" data-reveal>
-    <h2>Pressefotos</h2>
-    <div class="scroll-hint-wrap">
-      <div class="gallery-scroll">
-        <div class="gallery-item">
-          <img src="../images/impark.webp" alt="Mika Maria Schöberl – Im Park" loading="lazy" decoding="async">
-        </div>
-        <div class="gallery-item">
-          <img src="../images/nyktophilist.webp" alt="Mika Maria Schöberl – Nyktophilist" loading="lazy" decoding="async">
-        </div>
-        <div class="gallery-item">
-          <img src="../images/portrait1.png" alt="Mika Maria Schöberl – Portrait" loading="lazy" decoding="async">
+    <button class="expand-btn" type="button"><span class="btn-more">Weiterlesen</span><span class="btn-less">Weniger</span></button>
         </div>
       </div>
     </div>
-  </section>
-
+    <div class="auf">
+      <div class="expandable">
+        <p class="quote-text visible">Mit dem Titel „Grüne Seelen" legt Mika Maria Schöberl ein herausragendes Buch vor, das gleichermaßen berührt wie inspiriert. Er packt die Ursache jeglichen psychosomatischen Leidens, ergo die Tatsache, dass der Mensch den Kontakt zu sich selbst und zur Natur verloren hat, verbal trefflich an der Wurzel, lässt seine Leser mit dieser Erkenntnis aber nicht im Regen stehen.<span class="expand-hidden-inline"> Vielmehr zeigt der Autor vielfältige Wege zurück in ein naturgemäßes Leben und verhilft dem längst inflationär gebrauchten Begriff der Ganzheitlichkeit zu neuen Würden. Lesenswert, bereichernd und zukunftsweisend.</span></p>
+      <button class="expand-btn" type="button"><span class="btn-more">Weiterlesen</span><span class="btn-less">Weniger</span></button>
+      </div>
+      <p class="quote-author">Verena Grein · Redaktionsleitung Naturarzt</p>
+    </div>
   </div>
-  <!-- ══ END BOOK 2 ══ -->
+</section>
 
+<section class="teil">
+  <h2 class="auf">Videos zum Buch</h2>
+  <div class="drei auf">
+      <button class="video" type="button" data-video="evYhS81obhY" data-titel="Grüne Seelen">
+        <img src="../images/yt-gruene-seelen.webp" alt="Videovorschau: Grüne Seelen" width="960" height="540" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
+        <span class="video-hinweis">Abspielen – verbindet mit YouTube</span>
+      </button>
+      <button class="video" type="button" data-video="MA_qOVJkfiI" data-titel="Grüne Seelen – Hörbuch">
+        <img src="../images/yt-gruene-seelen-hoerbuch.webp" alt="Videovorschau: Grüne Seelen – Hörbuch" width="960" height="540" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
+        <span class="video-hinweis">Abspielen – verbindet mit YouTube</span>
+      </button>
+      <button class="video" type="button" data-video="v4ft8X9GnwA" data-titel="Grüne Seelen – Video">
+        <img src="../images/yt-gruene-seelen-video.webp" alt="Videovorschau: Grüne Seelen – Video" width="960" height="540" loading="lazy" decoding="async">
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
+        <span class="video-hinweis">Abspielen – verbindet mit YouTube</span>
+      </button>
+  </div>
+</section>
 
-  <!-- ══ KOLUMNEN ══ -->
-<div class="deko-zeile" aria-hidden="true">
-  <img class="deko" data-bob="5.5" style="right: 10vw; width:clamp(200px,30vw,430px);" src="../images/deko-buch-blau.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-</div>
-    <section id="kolumnen" class="kolumnen-section" data-reveal>
-    <h2>Kolumnen</h2>
-    <p class="kolumnen-sub">Regelmäßige Beiträge in Fachmagazinen</p>
-    <div class="kolumnen-register">
-      <a href="https://www.naturarzt-access.de/" class="kolumne" target="_blank" rel="noopener">
-        <span class="kolumne-mag">Naturarzt</span>
-        <span class="kolumne-name">„Seelenschau"</span>
-        <span class="kolumne-desc">monatlich, seit sechs Jahren</span>
-      </a>
-      <a href="https://www.yoga-aktuell.de/author/mschoeberl/" class="kolumne" target="_blank" rel="noopener">
-        <span class="kolumne-mag">Yoga Aktuell</span>
-        <span class="kolumne-name">Kolumne</span>
-        <span class="kolumne-desc">regelmäßig</span>
-      </a>
-    </div>
-
-    <div class="naturarzt-detail" data-reveal>
-      <div class="scroll-hint-wrap">
-        <div class="naturarzt-covers">
-          <div class="na-cover-item"><img src="../images/na-1-2026.webp" alt="Naturarzt Januar 2026" loading="lazy" decoding="async"></div>
-          <div class="na-cover-item"><img src="../images/na-11-2025.webp" alt="Naturarzt November 2025" loading="lazy" decoding="async"></div>
-          <div class="na-cover-item"><img src="../images/na-5-2025.webp" alt="Naturarzt Mai 2025" loading="lazy" decoding="async"></div>
-          <div class="na-cover-item"><img src="../images/na-4-2025.webp" alt="Naturarzt April 2025" loading="lazy" decoding="async"></div>
-          <div class="na-cover-item"><img src="../images/na-img-0658.webp" alt="Naturarzt Kolumne" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-      <a href="https://thomaslambert-schoeberl.com" class="cta-line" target="_blank" rel="noopener" style="margin-top: 2.2rem;">Leseproben alter Ausgaben</a>
-    </div>
-
-  </section>
-
-  <footer class="page-footer">
-    <div class="footer-brand">Funkenfangen</div>
-    <p class="footer-copy" style="font-family:var(--font-serif);font-style:italic;font-size:0.8rem;opacity:0.35;margin-bottom:0.8rem;letter-spacing:0.15em;">A Softer Kind of Knowing</p>
-    <p class="footer-copy">© 2026 Mika Maria Schöberl · München<br><a href="../?tab=impressum#legal">Impressum</a> · <a href="../?tab=datenschutz#legal">Datenschutz</a></p>
-  </footer>
-
+<section class="teil">
+  <h2 class="auf">Pressefotos</h2>
+  <div class="fotos auf">
+    <div class="holz" style="--q:1.501"><img src="../images/impark.webp" alt="Mika Maria Schöberl – Im Park" width="1600" height="1066" loading="lazy" decoding="async"></div>
+    <div class="holz" style="--q:1.501"><img src="../images/nyktophilist.webp" alt="Mika Maria Schöberl – Nyktophilist" width="1400" height="933" loading="lazy" decoding="async"></div>
+    <div class="holz" style="--q:1.742"><img src="../images/Portrait1.png" alt="Mika Maria Schöberl – Portrait" width="1080" height="620" loading="lazy" decoding="async"></div>
+  </div>
+</section>
 </div>
 
-<!-- ══ SCROLL REVEAL + SUN MOVEMENT ══ -->
-<script>
-// Sparmodus: schwache Geräte bekommen die low-end-Klasse (Animationen ruhen)
-(function(){
-  var isAndroid = /Android/i.test(navigator.userAgent);
-  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  var isLowEnd = isAndroid || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-  if (isLowEnd && !isIOS) document.body.classList.add('low-end');
-})();
+<!-- Kolumnen -->
+<section class="teil kolumnen" id="kolumnen" data-lade>
+  <div class="regal" aria-hidden="true"><picture><source type="image/avif" data-srcset="../studiolo/bilder/u-regal-klein.avif 1100w, ../studiolo/bilder/u-regal.avif 2000w" sizes="(orientation:portrait) 170vh, 100vw"><img alt="" data-src="../studiolo/bilder/u-regal.jpg" width="2000" height="1250" decoding="async"></picture></div>
+  <h2 class="auf">Kolumnen</h2>
+  <p class="kolumnen-sub">Regelmäßige Beiträge in Fachmagazinen</p>
+  <div class="register">
+    <a href="https://www.naturarzt-access.de/" class="kolumne" target="_blank" rel="noopener"><span class="kolumne-mag">Naturarzt</span> <span class="kolumne-name">„Seelenschau"</span> <span class="kolumne-desc">monatlich, seit sechs Jahren</span></a>
+    <a href="https://www.yoga-aktuell.de/author/mschoeberl/" class="kolumne" target="_blank" rel="noopener"><span class="kolumne-mag">Yoga Aktuell</span> <span class="kolumne-name">Kolumne</span> <span class="kolumne-desc">regelmäßig</span></a>
+  </div>
+  <div class="hefte auf">
+      <div class="heft" style="--ry:24deg"><img src="../images/na-1-2026.webp" alt="Naturarzt Januar 2026" width="595" height="842" loading="lazy" decoding="async"></div>
+      <div class="heft" style="--ry:14deg"><img src="../images/na-11-2025.webp" alt="Naturarzt November 2025" width="595" height="842" loading="lazy" decoding="async"></div>
+      <div class="heft" style="--ry:0deg"><img src="../images/na-5-2025.webp" alt="Naturarzt Mai 2025" width="595" height="842" loading="lazy" decoding="async"></div>
+      <div class="heft" style="--ry:-14deg"><img src="../images/na-4-2025.webp" alt="Naturarzt April 2025" width="595" height="842" loading="lazy" decoding="async"></div>
+      <div class="heft" style="--ry:-24deg"><img src="../images/na-img-0658.webp" alt="Naturarzt Kolumne" width="595" height="842" loading="lazy" decoding="async"></div>
+  </div>
+  <p class="leseproben"><a href="https://thomaslambert-schoeberl.com" class="knopf" target="_blank" rel="noopener">Leseproben alter Ausgaben</a></p>
+</section>
+</main>
 
-// Fix: iOS Safari external links — ensure target="_blank" works reliably on touch
-if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768) {
-  document.querySelectorAll('a.moon-orb[target="_blank"]').forEach(function(a) {
-    /* Nur echte Tipps auslösen — Scrollen über dem Link darf nicht navigieren */
-    var startX = 0, startY = 0, startT = 0;
-    a.addEventListener('touchstart', function (e) {
-      var t = e.touches[0];
-      startX = t.clientX; startY = t.clientY; startT = Date.now();
-    }, { passive: true });
-    a.addEventListener('touchend', function (e) {
-      var t = e.changedTouches[0];
-      if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10 || Date.now() - startT > 600) return;
-      e.preventDefault();
-      window.open(a.href, '_blank', 'noopener');
-    }, { passive: false });
-  });
-}
-(function(){
-  var rAF = window.requestAnimationFrame || window.webkitRequestAnimationFrame || function(cb) { setTimeout(cb, 16); };
+<footer class="fuss">
+  <div class="fuss-marke">Funkenfangen</div>
+  <p class="fuss-spruch">A Softer Kind of Knowing</p>
+  <p>© 2026 Mika Maria Schöberl · München<br><a href="../?tab=impressum#legal">Impressum</a> · <a href="../?tab=datenschutz#legal">Datenschutz</a></p>
+</footer>
 
-  /* Hide scroll arrow after user scrolls a carousel */
-  document.querySelectorAll('.scroll-hint-wrap').forEach(function(wrap) {
-    var scroller = wrap.querySelector('.gallery-scroll, .naturarzt-covers');
-    if (scroller) {
-      scroller.addEventListener('scroll', function() {
-        if (scroller.scrollLeft > 20) wrap.classList.add('scrolled');
-      }, { passive: true });
-    }
-  });
-
-  /* Scroll reveal */
-  var els = document.querySelectorAll('[data-reveal]');
-  if(els.length){
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          e.target.classList.add('visible');
-          obs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
-    els.forEach(function(el){ obs.observe(el); });
-  }
-
-  /* Section nav — highlight active button based on scroll */
-  var navBtns = document.querySelectorAll('.section-nav-btn');
-  var sections = [
-    { id: 'buch-50woerter', cls: 'active-gold' },
-    { id: 'buch-gruene-seelen', cls: 'active-green' },
-    { id: 'kolumnen', cls: 'active-gold' }
-  ];
-  function updateNavActive() {
-    var trigger = window.innerHeight / 3;
-    var activeIdx = 0;
-    sections.forEach(function(s, i) {
-      var el = document.getElementById(s.id);
-      if (el) {
-        var rect = el.getBoundingClientRect();
-        if (rect.top <= trigger) activeIdx = i;
-      }
-    });
-    navBtns.forEach(function(btn, i) {
-      btn.classList.remove('active-gold', 'active-green');
-      if (i === activeIdx) btn.classList.add(sections[i].cls);
-    });
-  }
-  window.addEventListener('scroll', updateNavActive, {passive: true});
-  updateNavActive();
-
-  /* Wandering sun — gentle S-curve across the page */
-  var sun = document.getElementById('sun');
-  if(!sun) return;
-
-  var ticking = false;
-  window.addEventListener('scroll', function(){
-    if(!ticking){
-      ticking = true;
-      rAF(function(){
-        var scrollH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-        /* Math.max fängt negatives scrollY beim iOS-Überscrollen ab */
-        var pct = Math.min(Math.max(window.scrollY, 0) / scrollH, 1);
-
-        /* Drei Bögen quer über den Bildschirm statt einem — die Kurve führt
-           immer nach links INS Bild; leichte Vertikalwelle für verschiedene Höhen */
-        var top = 3 + 75 * pct + Math.sin(pct * Math.PI * 3) * 5;
-        var sweep = (1 - Math.cos(pct * Math.PI * 6)) / 2; /* 0→1→0, drei Mal */
-        var topOffset = top - 5;
-        var rightOffset = sweep * 70;
-        sun.style.transform = 'translate(' + (-rightOffset) + 'vw,' + topOffset + 'vh) translateZ(0)';
-
-        /* Fade: bright at start, softens toward end */
-        var opacity = 0.5 * (1 - pct * 0.6);
-        if(opacity < 0.08) opacity = 0.08;
-        sun.style.opacity = opacity.toFixed(2);
-
-        ticking = false;
-      });
-    }
-  }, {passive: true});
-  /* ══ FLOATING DUST PARTICLES ══ */
-  var canvas = document.getElementById('dustCanvas');
-  if (canvas) {
-    var ctx = canvas.getContext('2d');
-    var particles = [];
-    var particleCount = window.innerWidth <= 768 ? 20 : (document.body.classList.contains('low-end') ? 25 : 60);
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    for (var i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 2.5 + 0.3,
-        speedX: (Math.random() - 0.5) * 0.4,
-        speedY: (Math.random() - 0.5) * 0.25 - 0.05,
-        opacity: Math.random() * 0.5 + 0.1,
-        flickerSpeed: Math.random() * 0.02 + 0.005,
-        flickerPhase: Math.random() * Math.PI * 2
-      });
-    }
-
-    function animateDust() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      var time = Date.now() * 0.001;
-      particles.forEach(function(p) {
-        p.x += p.speedX + Math.sin(time + p.flickerPhase) * 0.15;
-        p.y += p.speedY;
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-
-        var flicker = (Math.sin(time * p.flickerSpeed * 60 + p.flickerPhase) + 1) * 0.5;
-        var alpha = p.opacity * (0.5 + flicker * 0.5);
-        var goldR = 201, goldG = 169, goldB = 110;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + goldR + ',' + goldG + ',' + goldB + ',' + alpha.toFixed(2) + ')';
-        ctx.fill();
-      });
-      rAF(animateDust);
-    }
-    animateDust();
-  }
-
-})();
-</script>
-
-<script src="../js/himmelsdeko.js?v=3" defer></script>
-<script>
-/* Klick-zum-Laden fuer YouTube: erst nach Klick wird eine Verbindung
-   zu YouTube (erweiterter Datenschutzmodus) aufgebaut. */
-(function () {
-  document.querySelectorAll('.video-consent').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.video + '?autoplay=1&rel=0';
-      f.title = btn.dataset.titel || 'Video';
-      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
-      f.setAttribute('allowfullscreen', '');
-      btn.replaceWith(f);
-    });
-  });
-})();
-</script>
+<script src="../studiolo/leistung.js"></script>
+<script>window.mondOrt='../studiolo/bilder/';window.mondBahnen=[
+ {o:'.n-liebe .nacht-halt',lauf:'.n-liebe',nach:'picture',quer:[[.06,.1,.72,.2,.8],[.5,.5,.2,.32,.1],[.96,.93,.5,.24,-.8]],hoch:[[.06,.05,.6,.3,.8],[.5,.5,.17,.5,.1],[.96,.98,.45,.34,-.8]]},
+ {o:'.n-gruen .nacht-halt',lauf:'.n-gruen',nach:'picture',quer:[[.06,.05,.16,.2,-.8],[.5,.36,.2,.34,-.1],[.96,.72,.5,.26,.7]],hoch:[[.06,.02,.12,.3,-.8],[.5,.4,.2,.5,-.1],[.96,.95,.45,.34,.7]]}];</script>
+<script src="../studiolo/mond.js"></script>
+<script src="../studiolo/unterseiten.js"></script>
+<script src="../studiolo/staub.js"></script>
 </body>
 </html>
