@@ -1,0 +1,65 @@
+/* „Bücher & Kolumnen“: warmes, helleres Bücherregal, gemalte Landschaften bei Tag, Kolumnen auf blauem Papier. Baut auf unterseiten.css auf */
+.b-seite{--grund:#38271b;--himmel:#c2d8dc;--tuerkis:#17353c;background:var(--grund)}
+/* Bücherregal: mehr Licht */
+.b-seite .regal img{filter:brightness(1.75) saturate(.92)}
+.b-seite .regal::after{background:linear-gradient(90deg,rgba(50,34,23,.93) 4%,rgba(50,34,23,.74) 38%,rgba(50,34,23,.16) 72%,rgba(50,34,23,.3)),linear-gradient(0deg,var(--grund) 1%,rgba(56,39,27,0) 34%)}
+.b-seite .w-gruen .regal::after{background:linear-gradient(270deg,rgba(42,46,25,.93) 4%,rgba(42,46,25,.76) 38%,rgba(42,46,25,.2) 72%,rgba(42,46,25,.36)),linear-gradient(0deg,var(--grund) 1%,rgba(56,39,27,0) 34%),linear-gradient(180deg,var(--grund) 1%,rgba(56,39,27,0) 34%)}
+.b-seite .werk h1{text-shadow:0 3px 30px rgba(30,19,12,.7)}
+.b-seite .hoer img{filter:drop-shadow(0 22px 18px rgba(20,12,7,.5))}
+
+/* Gemalte Landschaften: stehen hinter den Blättern und wandern beim Scrollen langsam weiter */
+.land{position:relative;padding:calc(var(--svh)*26) 0 calc(var(--svh)*14)}.land>.teil{z-index:1}
+.land-grund{position:absolute;top:0;right:0;bottom:0;left:0}.land-halt{position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}
+.land-halt img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;object-position:60% 30%;will-change:transform}
+.land-grund::before,.land-grund::after{content:'';position:absolute;z-index:1;left:0;right:0;height:calc(var(--svh)*34);pointer-events:none}
+.land-grund::before{top:0;background:linear-gradient(var(--grund),rgba(56,39,27,.74) 26%,rgba(56,39,27,.3) 60%,rgba(56,39,27,0));height:calc(var(--svh)*26)}.land-grund::after{bottom:0;background:linear-gradient(rgba(56,39,27,0),rgba(56,39,27,.3) 40%,rgba(56,39,27,.74) 74%,var(--grund))}
+.land .teil{padding-top:0}.land .bogen{background-color:#f4eddd;box-shadow:0 26px 60px -22px rgba(30,24,16,.65)}
+.land .gross .bogen{max-width:min(78vw,1700px)}.land .gross .quote-text{max-width:none}
+.land .bogen .quote-author{color:var(--rost)}
+.land .holz,.land .video,.land .seite{box-shadow:0 26px 56px -20px rgba(30,24,16,.75)}
+.zettel{display:table;padding:.26em .55em .32em;background:#f4eddd;color:#1f1510;box-shadow:0 16px 34px -14px rgba(30,24,16,.6)}.teil .zettel{font-size:max(34px,min(3.7vw,94px));margin-bottom:.6em}
+.l-gruen{padding-bottom:calc(var(--svh)*112)}.l-gruen .land-grund::after{display:none}
+
+/* Kolumnen: ein Blatt blaues Papier schiebt sich über die Landschaft, die Hefte fächern sich beim Scrollen auf */
+.kolumnen{position:relative;z-index:2;margin-top:calc(var(--svh)*-100);height:calc(var(--svh)*150);color:var(--tuerkis)}
+.kol-halt{position:sticky;top:0;height:calc(var(--svh)*100);min-height:560px;overflow:hidden;isolation:isolate;-webkit-clip-path:inset(0);clip-path:inset(0);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--svh)*8) var(--pad) calc(var(--svh)*4)}
+.kol-halt>*{position:relative}
+.kol-blatt{overflow:hidden;contain:paint;position:absolute!important;top:0;right:0;bottom:0;left:0;background:var(--himmel) radial-gradient(90% 80% at 50% 46%,rgba(255,255,255,.6),rgba(255,255,255,0));}
+.kol-pflanze{position:absolute!important;pointer-events:none}.kol-pflanze img{width:100%;height:auto}
+.p-akelei{width:min(27vw,calc(var(--svh)*54));left:-6vw;bottom:-8%}.p-iris{width:min(25vw,calc(var(--svh)*46));right:1vw;top:8%}
+.kol-kopf{width:min(74%,1900px);margin:0 auto}
+.kolumnen h2{font:400 max(64px,min(12.6vw,20.5vh,400px))/.9 Hermis,serif;text-align:center;letter-spacing:-.01em;will-change:transform}
+.kolumnen .kolumnen-sub{text-align:center;margin-top:.5em;font-size:calc(var(--fs)*1.2)}
+.kolumnen .register{margin-top:calc(var(--svh)*3)}.kolumnen .kolumne{border-color:rgba(23,53,60,.45);padding:.75em 0}.kolumnen .kolumne-mag{font-size:max(32px,min(3.2vw,76px))}.kolumnen .kolumne-name{color:var(--rost)}
+@media(hover:hover){.kolumnen .kolumne:hover{border-color:var(--rost)}.kolumnen .kolumne:hover .kolumne-mag{color:var(--rost)}}
+.kolumnen .hefte{--hb:min(13.5vw,calc(var(--svh)*21.5));display:block;height:calc(var(--hb)*1.5);}
+.kolumnen .heft{position:absolute;left:50%;top:0;width:var(--hb);margin-left:calc(var(--hb)*-.5);transform-origin:50% 100%;transform:translate3d(calc(var(--i)*var(--hb)*(.05 + 1.02*var(--o,1))),calc(var(--i)*var(--i)*var(--hb)*.028*var(--o,1)),0) rotate(calc(var(--i)*(1.2deg + 3.4deg*var(--o,1))))}
+.kolumnen .heft:hover{z-index:2;transform:translate3d(calc(var(--i)*var(--hb)*(.05 + 1.02*var(--o,1))),calc(var(--i)*var(--i)*var(--hb)*.028*var(--o,1)),0) rotate(calc(var(--i)*(1.2deg + 3.4deg*var(--o,1))))}
+.kolumnen .heft img{width:100%;box-shadow:0 18px 34px -12px rgba(15,38,44,.6);transition:transform .5s var(--aus)}@media(hover:hover){.kolumnen .heft:hover img{transform:translateY(-4%) scale(1.06)}}
+.kolumnen .leseproben{margin:0}.kolumnen .knopf{color:#f6fbfa;background:var(--tuerkis);border-color:var(--tuerkis);box-shadow:0 10px 26px -10px rgba(15,38,44,.6)}@media(hover:hover){.kolumnen .knopf:hover{background:var(--rost);border-color:var(--rost);color:#fff}}
+.kolumnen :focus-visible{outline-color:var(--rost)}
+.b-seite .fuss{background:var(--grund)}
+/* Goldstaub nur vor dem Bücherregal, auf hellem Papier sähe er wie Flecken aus */
+.b-seite .staub{transition:opacity .5s}.b-seite .staub.weg{opacity:0}
+
+@media(max-width:860px) and (min-height:521px),(max-width:600px),(orientation:portrait){
+ .b-seite .regal::after,.b-seite .w-gruen .regal::after{background:linear-gradient(0deg,var(--grund) 24%,rgba(56,39,27,.5) 56%,rgba(56,39,27,.12)),linear-gradient(180deg,rgba(56,39,27,.85),rgba(56,39,27,0) 24%)}
+ .b-seite .w-gruen .regal::after{background:linear-gradient(0deg,var(--grund) 24%,rgba(50,46,26,.5) 56%,rgba(50,46,26,.2)),linear-gradient(180deg,var(--grund),rgba(56,39,27,0) 26%)}
+ .land{padding-top:calc(var(--svh)*24)}.land .gross .bogen{max-width:none}.teil .zettel{font-size:min(9.4vw,68px)}.land-halt img{object-position:50% 40%}
+ /* Handy und Hochformat: die Hefte ziehen beim Scrollen groß vorbei */
+ .kolumnen{height:calc(var(--svh)*180)}.kol-halt{padding-top:max(26px,calc(var(--svh)*7))}.kol-kopf{width:auto;margin:0;padding:0}.kolumnen h2{font-size:min(18.6vw,14vh);text-align:left}.kolumnen .kolumnen-sub{text-align:left;font-size:min(5vw,calc(var(--fs)*1.5));margin-top:.4em}
+ .kolumnen .register{margin-top:calc(var(--svh)*2.4)}.kolumnen .kolumne{padding:.6em 0;gap:.12em}.kolumnen .kolumne-mag{font-size:min(9.4vw,64px)}
+ .kolumnen .hefte{--hb:min(52vw,calc(var(--svh)*22));--weg:calc(5*var(--hb) + 4*5vw + 2*var(--pad) - 100vw);display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:5vw;width:max-content;height:auto;transform:translate3d(calc(var(--weg)*-1*var(--z,0)),0,0);will-change:transform}
+ .kolumnen .heft,.kolumnen .heft:hover{position:relative;left:auto;margin:0;flex:none;transform:rotate(calc(var(--i)*-.9deg))}
+ .p-akelei{width:58vw;left:auto;right:-22vw;bottom:auto;top:20%;opacity:.55}.p-iris{display:none}
+}
+/* flache Bildschirme und reduzierte Bewegung: alles steht ruhig im normalen Lauf */
+@media(max-height:560px),(orientation:portrait) and (max-height:700px){.kolumnen{height:auto}.kol-halt{position:relative;height:auto;min-height:calc(var(--svh)*100);gap:22px;padding-top:34px;padding-bottom:30px}}
+@media(max-height:560px) and (orientation:landscape){.kolumnen h2{font-size:min(11vw,110px)}.kolumnen .hefte{--hb:14vw}}
+@media(orientation:portrait) and (max-height:700px){.kolumnen .hefte{--hb:46vw}}
+.ruhig .kolumnen,html:not(.js) .kolumnen{height:auto}.ruhig .kol-halt,html:not(.js) .kol-halt{position:relative;height:auto;min-height:calc(var(--svh)*100);gap:28px}
+@media(orientation:portrait){.ruhig .kolumnen .hefte,html:not(.js) .kolumnen .hefte{width:auto;flex-wrap:wrap;gap:16px 12px;--hb:calc(33.3vw - var(--pad)*.67 - 9px)}}
+
+/* ohne Skripte: verzögert geladene Bilder direkt zeigen */
+html:not(.js) img[data-src$="l-winter.jpg"]{content:url(bilder/l-winter.jpg)}html:not(.js) img[data-src$="l-gruen.jpg"]{content:url(bilder/l-gruen.jpg)}
+html:not(.js) img[data-src$="k-akelei.png"]{content:url(bilder/k-akelei.png)}html:not(.js) img[data-src$="k-iris.png"]{content:url(bilder/k-iris.png)}

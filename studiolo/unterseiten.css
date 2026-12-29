@@ -58,13 +58,10 @@ h1,h2{font-family:Hermis,serif;font-weight:400}
 .fotos{display:flex;gap:max(18px,2.6vw)}.fotos .holz{flex:var(--q) 1 0;min-width:0;height:auto}.fotos .holz img{aspect-ratio:var(--q)}
 /* Zweites Buch: Text rechts, Bühne links */
 .w-gruen{justify-content:flex-end}.w-gruen .szene{right:auto;left:0}.w-gruen .regal::after{background:linear-gradient(270deg,rgba(11,14,8,.95) 6%,rgba(11,14,8,.8) 40%,rgba(11,14,8,.34) 72%,rgba(11,14,8,.6)),linear-gradient(0deg,#0d0a08 1%,rgba(13,10,8,0) 40%),linear-gradient(180deg,#0d0a08 1%,rgba(13,10,8,0) 40%)}.w-gruen .regal img{object-position:50% 100%}
-/* Kolumnen: Hefte im Regal */
-.kolumnen{overflow:hidden;padding-bottom:calc(var(--svh)*10)}.kolumnen .regal img{object-position:50% 40%}.kolumnen .regal::after{background:linear-gradient(180deg,#0d0a08 2%,rgba(13,10,8,.62) 40%,rgba(13,10,8,.7) 70%,#0d0a08)}.kolumnen>*:not(.regal){position:relative}
+/* Kolumnen: Einträge (die Gestaltung des Abschnitts steht in buecher.css) */
 .kolumnen-sub{font-style:italic;font-size:calc(var(--fs)*1.15);margin-top:-.6em}
 .register{display:grid;grid-template-columns:1fr 1fr;gap:0 max(28px,6vw);margin:1.8em 0 0}.kolumne{display:grid;gap:.3em;padding:1.1em 0;border-top:1px solid rgba(240,211,160,.45);transition:border-color .3s,padding .5s var(--aus)}.kolumne-mag{font:400 max(32px,min(3.5vw,84px))/1.05 Bjork,serif}.kolumne-name{font-style:italic;font-size:calc(var(--fs)*1.2);color:var(--honig)}@media(hover:hover){.kolumne:hover{border-color:var(--honig);padding-left:.6em}.kolumne:hover .kolumne-mag{color:#ffe3b0}}
-.hefte{display:flex;justify-content:center;align-items:flex-end;gap:max(10px,2vw);margin:calc(var(--svh)*5) 0 0;padding:0 2vw;perspective:1500px;border-bottom:max(12px,1.5vw) solid #3a2415;border-image:linear-gradient(180deg,#a8703f,#6b4325 22%,#3d2413) 1}
-.heft{flex:1 1 0;max-width:min(17vw,calc(var(--svh)*36));transform:rotateY(var(--ry,-18deg));transform-origin:50% 100%;transition:transform .7s var(--aus);box-shadow:0 -6px 40px rgba(0,0,0,.4),14px 0 26px -8px rgba(0,0,0,.7)}.heft img{width:100%}@media(hover:hover){.heft:hover{transform:rotateY(0) translate3d(0,-10px,60px) scale(1.04)}}
-.leseproben{text-align:center;margin-top:2.4em}
+.leseproben{text-align:center}
 
 /* ---------- Über mich ---------- */
 .voll{position:absolute;top:0;left:0;width:100%;height:100%}.voll picture,.kuppel picture{display:block;width:100%;height:100%}.voll img{width:100%;height:100%;object-fit:cover}
@@ -79,7 +76,7 @@ h1,h2{font-family:Hermis,serif;font-weight:400}
  .regal::after,.w-gruen .regal::after{background:linear-gradient(0deg,#0d0a08 30%,rgba(13,10,8,.55) 62%,rgba(13,10,8,.42)),linear-gradient(180deg,#0d0a08,rgba(13,10,8,0) 22%)}.werk .regal{bottom:auto;height:calc(var(--svh)*84)}
  .ecke{width:min(52vw,38vh)}.paar,.paar.links-breit,.paar.rechts-breit{grid-template-columns:minmax(0,1fr);gap:calc(var(--svh)*6)}.teil h2{font-size:min(11.6vw,84px)}.gross .quote-text{font-size:max(23px,min(3.7vw,38px))}
  .bogen{margin:0 calc(var(--pad)*-.45)}.drei{grid-template-columns:minmax(0,1fr);gap:22px}.fotos{flex-direction:column}.fotos .holz{flex:none}
- .register{grid-template-columns:1fr}.kolumne-mag{font-size:min(11.5vw,72px)}.hefte{flex-wrap:wrap;gap:16px 12px;border:0;padding:0;border-image:none}.heft{flex:0 0 calc(33.3% - 10px);max-width:none}.kolumnen .hefte{margin-top:28px}
+ .register{grid-template-columns:1fr}.kolumne-mag{font-size:min(11.5vw,72px)}
  .veroeff-text{width:auto;padding:0 var(--pad) calc(var(--svh)*8);min-height:0}.veroeff .szene{height:calc(var(--svh)*54);--hh:min(calc(var(--svh)*34),51vw);margin:0}.veroeff .mitte{left:48%;top:54%}.veroeff-titel{font-size:min(15vw,100px)}.veroeff-link{position:absolute}
 }
 @media(max-width:560px){.doppel{grid-template-columns:1fr;gap:14px}.seite{transform:none!important}}
@@ -92,16 +89,8 @@ h1,h2{font-family:Hermis,serif;font-weight:400}
 
 /* ohne Skripte: verzögert geladene Bilder direkt zeigen */
 html:not(.js) img[data-src$="u-regal.jpg"]{content:url(bilder/u-regal.jpg)}
-html:not(.js) img[data-src$="u-abend.jpg"]{content:url(bilder/u-abend.jpg)}
-html:not(.js) img[data-src$="land.jpg"]{content:url(bilder/land.jpg)}html:not(.js) .nacht-vorn{display:none}
 html:not(.js) img[data-src$="seelen-ruecken.jpg"]{content:url(bilder/seelen-ruecken.jpg)}
 html:not(.js) img[data-src$="seelen-vorn.jpg"]{content:url(bilder/seelen-vorn.jpg)}
 html:not(.js) img[data-src$="liebe-ruecken.jpg"]{content:url(bilder/liebe-ruecken.jpg)}
 html:not(.js) img[data-src$="liebe-vorn.jpg"]{content:url(bilder/liebe-vorn.jpg)}
 
-/* Gemalte Landschaften hinter den Texten der Bücherseite, davor zieht der Mond */
-.nacht{position:relative;padding-top:var(--luft)}.nacht>.teil{z-index:1}.nacht>.teil:nth-child(2){padding-top:0}.nacht-grund{position:absolute;top:0;right:0;bottom:0;left:0}.nacht-halt{position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}
-.nacht-halt picture{display:block;position:absolute;top:0;left:0;width:100%;height:100%}.nacht-halt img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.nacht-halt::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(13,10,8,.6)}
-.nacht-grund::before,.nacht-grund::after{content:'';position:absolute;z-index:1;left:0;right:0;height:calc(var(--svh)*45);pointer-events:none}.nacht-grund::before{top:0;background:linear-gradient(#0d0a08,rgba(13,10,8,0))}.nacht-grund::after{bottom:0;background:linear-gradient(rgba(13,10,8,0),#0d0a08)}
-.nacht .teil{text-shadow:0 0 3px rgba(13,10,8,.9),0 0 12px rgba(13,10,8,.85)}.nacht .bogen,.nacht .video{text-shadow:none}
-.n-liebe .mond{opacity:.72}.n-gruen .mond{filter:brightness(1.45)}
