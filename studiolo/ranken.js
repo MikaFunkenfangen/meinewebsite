@@ -74,17 +74,20 @@ let lw=0,lh=0;const pruef=()=>{const r=satz.offsetHeight;if(halt.clientWidth!==l
 pruef();addEventListener('resize',pruef);if(window.ResizeObserver){const ro=new ResizeObserver(pruef);ro.observe(halt);ro.observe(satz)} // auch wenn Bilder oder Schrift erst später Platz brauchen
 D.fonts&&D.fonts.ready.then(()=>bau());window.leistung&&leistung.bei.push(bau);
 // Innehalten: beim ersten Mal bleibt die Seite beim Satz stehen, bis alles gewachsen ist. Zurück nach oben, Menü und Sprünge gehen immer.
-if(!still){const R=D.documentElement,einzug=D.querySelector('.einzug');let fertig=false,haelt=false,rollt=false,altY=scrollY,ty=0,uhr=0,notaus=0;
+if(!still){const R=D.documentElement,einzug=D.querySelector('.einzug');let fertig=false,haelt=false,rollt=false,altY=scrollY,ty=0,uhr=0,notaus=0,ab=0;
  const punkt=()=>einzug.getBoundingClientRect().top+scrollY+(einzug.offsetHeight-halt.offsetHeight)*.56;
- const los=ganz=>{clearInterval(uhr);if(ganz)fertig=true;if(!haelt)return;haelt=false;R.style.overflow='';R.style.scrollbarGutter=''};
- const stopp=()=>{haelt=true;if(innerWidth>R.clientWidth)R.style.scrollbarGutter='stable';R.style.overflow='hidden';scrollTo({top:punkt(),behavior:'instant'});notaus=performance.now()+(ENDE+2)*1000;
-  uhr=setInterval(()=>{if(ENDE&&t>=ENDE||performance.now()>notaus)los(true)},60)};
+ const los=ganz=>{clearInterval(uhr);if(ganz)fertig=true;if(!haelt)return;haelt=false;window.haltY=null;R.style.overflow='';R.style.scrollbarGutter=''};
+ // Am iPhone rollt die Seite mit Schwung weiter: so lange zurückholen, bis sie steht. Gelingt das nicht, sofort freigeben, damit sie nie an falscher Stelle festhängt
+ const zurueck=()=>{const h=punkt();if(Math.abs(scrollY-h)<2){ab=0;return}const n=performance.now();if(!ab)ab=n;if(n-ab>900)los(true);else scrollTo({top:h,behavior:'instant'})};
+ const stopp=()=>{haelt=true;ab=0;window.haltY=punkt(); // das Bild steht sofort still, auch wenn der Schwung noch nachzittert
+  if(innerWidth>R.clientWidth)R.style.scrollbarGutter='stable';R.style.overflow='hidden';scrollTo({top:punkt(),behavior:'instant'});notaus=performance.now()+(ENDE+2)*1000;
+  uhr=setInterval(()=>{if(ENDE&&t>=ENDE||performance.now()>notaus)los(true);else zurueck()},60)};
  const hoch=()=>{if(haelt)los(false)};
  addEventListener('wheel',e=>{if(e.deltaY)rollt=e.deltaY>0;if(e.deltaY<0&&haelt){hoch();scrollBy({top:e.deltaY,behavior:'instant'})}},{passive:true});
  addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
  addEventListener('touchmove',e=>{const y=e.touches[0].clientY;if(Math.abs(y-ty)<3)return;rollt=y<ty;if(y-ty>8)hoch();ty=y},{passive:true});
  addEventListener('keydown',e=>{if(['ArrowDown','PageDown'].includes(e.key)||e.key===' '&&!e.shiftKey)rollt=true;else{rollt=false;if(['ArrowUp','PageUp','Home','End','Tab',' '].includes(e.key))hoch()}});
  addEventListener('click',e=>{if(e.target.closest('a')){rollt=false;hoch()}},true);
- addEventListener('hashchange',()=>{rollt=false;hoch()});addEventListener('resize',()=>{if(haelt)scrollTo({top:punkt(),behavior:'instant'})});
- addEventListener('scroll',()=>{const y=scrollY,v=altY;altY=y;if(fertig||haelt||!rollt||y<=v||R.classList.contains('menue-offen'))return;const h=punkt();if(v<=h&&y>=h&&t<ENDE)stopp()},{passive:true})}
+ addEventListener('hashchange',()=>{rollt=false;hoch()});addEventListener('resize',()=>{if(haelt)window.haltY=punkt();if(haelt)scrollTo({top:punkt(),behavior:'instant'})});
+ addEventListener('scroll',()=>{const y=scrollY,v=altY;altY=y;if(haelt)return zurueck();if(fertig||!rollt||y<=v||R.classList.contains('menue-offen'))return;const h=punkt();if(v<=h&&y>=h&&t<ENDE)stopp()},{passive:true})}
 })();

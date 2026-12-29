@@ -20,6 +20,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--honig);outline-offs
 /* Einzug */
 .einzug{height:calc(var(--svh)*360);position:relative}
 .einzug-halt{position:sticky;top:0;z-index:0;height:calc(var(--svh)*100);overflow:hidden;background:var(--tinte)}
+/* am Handy läuft das Bild unten weich ins Dunkle, wenn die Adressleiste einklappt */
+@media(hover:none){.einzug-halt::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--svh)*4);background:linear-gradient(0deg,#0d0a08,rgba(13,10,8,0));pointer-events:none}}
 /* Standbild des Raums (Türen zu), deckungsgleich mit dem lebendigen Raum, der sich darüberlegt */
 .anfang{position:absolute;top:0;left:0;width:100%;height:calc(var(--svh)*100);overflow:hidden;z-index:-1}.anfang img{position:absolute;top:0;left:50%;height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;transform:translateX(-50%)}
 .einzug-halt,.siegel,.staub{transition:opacity .7s ease-out}.laedt .einzug-halt,.laedt .siegel,.laedt .staub{opacity:0}
@@ -204,3 +206,5 @@ html:not(.js) .legal-content{display:block}
 .ruhig .raeume,html:not(.js) .raeume{height:auto;margin:0;pointer-events:auto}.ruhig .raeume-halt,html:not(.js) .raeume-halt{position:static;height:auto}.ruhig .raum,html:not(.js) .raum{position:relative;height:calc(var(--svh)*100);visibility:visible;opacity:1!important;pointer-events:auto}
 .ruhig .satz{position:relative;top:auto;transform:none;padding:calc(var(--svh)*16) 0}.ruhig .einzug{height:auto}.ruhig .einzug-halt{position:relative;height:auto;overflow:visible;background:var(--tinte)}.ruhig .zimmer,.ruhig .titel,.ruhig .schleier{bottom:auto}.ruhig .zimmer{height:calc(var(--svh)*100)}.ruhig .titel{position:relative;padding-top:calc(var(--svh)*46)}.ruhig .schleier{top:calc(var(--svh)*38);height:calc(var(--svh)*62)}
 .ruhig .satz{left:0;right:0;max-width:none;padding:calc(var(--svh)*26) var(--pad);background:url(bilder/land.jpg) 50% 45%/cover}.ruhig .ersatz{height:calc(var(--svh)*100)}
+/* ohne JavaScript: keine leere Fläche unter dem Einzug, keine Zeichen für fehlende Bilder */
+html:not(.js) .einzug{height:calc(var(--svh)*100)}html:not(.js) .buch img:not([src]){visibility:hidden}
