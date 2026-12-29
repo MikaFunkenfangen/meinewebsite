@@ -1,5 +1,6 @@
 // Der Mond: die Mondkarte des Johannes Hevelius von 1647, auf eine Kugel gelegt und von der Seite beleuchtet.
-// Er zieht durch die ganze Seite, hinter Büchern, Rahmen, Bergen und Figuren vorbei, und nimmt dabei zu und wieder ab.
+// Er zieht hinter Rahmen, Bergen und Figuren vorbei und nimmt dabei zu und wieder ab.
+// Bei den Büchern, den Kurzvideos und „Bekannt aus“ erscheint er bewusst nicht.
 // Hinter der Tür zeichnet ihn zimmer.js mit derselben Formel. Gerechnet wird nur beim Scrollen.
 window.mondFormel=`
 vec4 mondbild(sampler2D bild,vec2 p,vec2 dreh,vec3 L,float px){float r=length(p);vec3 n=vec3(p,sqrt(max(0.,1.-r*r)));
@@ -15,12 +16,9 @@ window.mondLicht=g=>[Math.sin(g)*.97,.24*Math.sin(Math.abs(g)),Math.cos(g)];
 (()=>{const D=document,still=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>D.querySelector(s),klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),weich=x=>x*x*(3-2*x),L=window.leistung||{};
 // Bahnen: [q, x, y, Durchmesser, Lichtwinkel]. x und y in Anteilen des Raums, Durchmesser in Höhen (quer) oder Breiten (hoch)
 const O=[
- {o:'.r-buecher',nach:'.grund',quer:[[0,.47,.98,.12,1.05],[.55,.735,.3,.44,.8],[1.3,1.06,-.12,.8,.6]],hoch:[[0,.1,.6,.14,1.05],[.55,.5,.13,.42,.8],[1.3,1.1,-.02,.7,.6]]},
  {o:'.r-mich',quer:[[0,.33,-.2,.18,.7],[.55,.5,.25,.36,.5],[1.3,.66,.5,.22,.35]],hoch:[[0,-.15,-.05,.2,.7],[.55,.13,.1,.34,.5],[1.3,.5,.26,.2,.35]]},
  {o:'.r-musik',nach:'.himmelsscheibe',quer:[[0,.22,1.05,.3,.45],[.55,.435,.3,.3,.25],[1.3,.7,.02,.5,.12]],hoch:[[0,.1,.75,.24,.45],[.55,.82,.1,.32,.25],[1.3,1.05,-.05,.5,.12]]},
  {o:'.r-hexe',nach:'.kreis',quer:[[0,1.02,.8,.24,.12],[.55,.79,.29,.62,0],[1.3,.66,.12,.82,-.12]],hoch:[[0,1.1,.7,.3,.12],[.55,.36,.36,.66,0],[1.3,.1,.12,.9,-.12]]},
- {o:'.shorts',quer:[[0,.06,.75,.2,-.3],[.5,.24,.2,.44,-.5],[1,.62,.02,.62,-.65]],hoch:[[0,-.1,.6,.26,-.3],[.5,.93,.3,.4,-.45],[1,.8,.2,.5,-.6]]},
- {o:'.presse',quer:[[0,.97,.32,.3,-.55],[.5,.86,.04,.34,-.6],[1,.74,-.1,.36,-.65]],hoch:[[0,.95,.24,.34,-.55],[.5,.78,.03,.38,-.6],[1,.6,-.05,.38,-.65]]},
  {o:'.kontakt',nach:'.grund',quer:[[0,.22,-.04,.2,-.5],[.46,.27,.2,.32,-.62],[.86,.32,.74,.28,-.75]],hoch:[[0,.95,-.05,.26,-.6],[.5,.8,.1,.36,-.72],[1,.88,.17,.32,-.85]]}
 ].map(p=>{p.e=$(p.o);if(!p.e)return null;const c=p.c=D.createElement('canvas');c.className='mond';c.setAttribute('aria-hidden','true');const v=p.nach&&p.e.querySelector(p.nach);v?v.after(c):p.e.prepend(c);p.x=c.getContext('2d');return p}).filter(Boolean);
 // Kontakt: die Berge liegen noch einmal vor dem Mond, damit er dahinter untergehen kann
@@ -39,11 +37,11 @@ const male=(p,w,dx,dy)=>{const n=p.c.width,l=window.mondLicht(w);if(n<2)return;i
  x.save();x.beginPath();x.arc(m,m,r,0,7);x.clip();x.drawImage(b,m-r*1.09,m-r*1.09,r*2.18,r*2.18);x.globalCompositeOperation='multiply';x.fillStyle='#ffedc8';x.fillRect(0,0,n,n);f=x.createRadialGradient(m+l[0]*r*1.1,m-l[1]*r,r*.3,m+l[0]*r*.75,m-l[1]*r,r*(1.05+l[2]*.75));f.addColorStop(0,'#fff');f.addColorStop(.66,'#f0e2c6');f.addColorStop(1,'#1b130c');x.fillStyle=f;x.fillRect(0,0,n,n);x.restore()};
 const stelle=(B,q)=>{let i=0;while(i<B.length-2&&q>B[i+1][0])i++;const a=B[i],c=B[i+1],t=klemm((q-a[0])/(c[0]-a[0])),s=i?1-(1-t)*(1-t*.35):t*(2-t);return a.map((v,j)=>v+(c[j]-v)*(j===4?t:s*.6+weich(t)*.4))};
 const mess=()=>{H=innerHeight;hoch=innerWidth<861&&innerHeight>innerWidth||innerHeight>innerWidth*1.05;if(raeume){ro=raeume.getBoundingClientRect().top+scrollY;rh=raeume.offsetHeight-$('.raeume-halt').offsetHeight}
- const d=Math.min(devicePixelRatio||1,L.stufe?1:1.75);O.forEach((p,i)=>{const e=p.e;p.B=hoch?p.hoch:p.quer;p.w=e.clientWidth;p.h=Math.min(e.clientHeight,innerHeight*1.12);p.oben=e.getBoundingClientRect().top+scrollY;p.hh=e.offsetHeight;p.raum=i<4&&!still;
+ const d=Math.min(devicePixelRatio||1,L.stufe?1:1.75);O.forEach(p=>{const e=p.e;p.B=hoch?p.hoch:p.quer;p.w=e.clientWidth;p.h=Math.min(e.clientHeight,innerHeight*1.12);p.oben=e.getBoundingClientRect().top+scrollY;p.hh=e.offsetHeight;p.nr=raeume?[...raeume.querySelectorAll('.raum')].indexOf(e):-1;p.raum=p.nr>=0&&!still;
   p.u=hoch?Math.min(p.w,p.h*.62):p.h;p.max=Math.max(...p.B.map(b=>b[3]))*p.u;const s=Math.round(p.max*2);p.s=s;p.c.style.width=p.c.style.height=s+'px';const n=Math.min(einfach()?420:1200,Math.round(s*d));if(p.c.width!==n){p.c.width=p.c.height=n}p.key=''});
  if(fels){const s=Math.max(K.e.clientWidth/16,K.e.clientHeight/9),w=16*s,h=9*s;fels.style.width=w+'px';fels.style.left=(K.e.clientWidth-w)*.3+'px';fels.style.height=h+'px';fels.style.top=(K.e.clientHeight-h)*.5+'px'}
  bild(alt===null?scrollY:alt)};
-const bild=y=>{alt=y;if(!da)return;O.forEach((p,i)=>{let q;if(p.raum){q=(y-ro)/rh*4-i;if(q<-.02||q>1.32&&i<3)return;q=klemm(q,0,1.3)}else if(still)q=.55;else{q=(y+H-p.oben)/(p.hh+H);if(q<-.05||q>1.05)return;q=klemm(q)}
+const bild=y=>{alt=y;if(!da)return;O.forEach(p=>{let q;if(p.raum){q=(y-ro)/rh*4-p.nr;if(q<-.02||q>1.32&&p.nr<3)return;q=klemm(q,0,1.3)}else if(still)q=.55;else{q=(y+H-p.oben)/(p.hh+H);if(q<-.05||q>1.05)return;q=klemm(q)}
  const s=stelle(p.B,q),d=s[3]*p.u,zx=(window.zeiger||0)*-18*s[3],zy=(window.zeigerY||0)*-10*s[3],f=d/p.max;p.c.style.transform=`translate3d(${(s[1]*p.w+zx-p.s/2).toFixed(1)}px,${(s[2]*p.h+zy-p.s/2).toFixed(1)}px,0) scale(${f.toFixed(4)})`;
  const dx=einfach()?0:(q-.5)*-.75,dy=einfach()?0:(q-.5)*.22,w=einfach()?p.B[1][4]:s[4],k=w.toFixed(2)+dx.toFixed(2);if(k!==p.key){p.key=k;male(p,w,dx,dy)}})};
 let alter=false;b.onload=()=>{da=true;bau();mess()};b.onerror=()=>{if(!alter){alter=true;b.src='studiolo/bilder/mond.jpg'}};
