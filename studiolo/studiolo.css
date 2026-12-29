@@ -73,8 +73,8 @@ h1{font:400 min(8.9vw,24vh)/.95 Hermis,serif;letter-spacing:-.01em;white-space:n
 .deckel picture{position:absolute;top:0;left:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}.innen{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;background:linear-gradient(270deg,#cfc4ae,#f0e8d8 12%)}
 .glanz{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(105deg,rgba(255,240,210,0) 30%,rgba(255,240,210,.34) 48%,rgba(255,240,210,0) 64%);background-size:260% 100%;background-position:var(--gx,50%) 0;-webkit-backface-visibility:hidden;backface-visibility:hidden;pointer-events:none}
 .b-liebe{--k:#cfc0b3}.b-seelen{--k:#f4f6ee}.b-liebe .hinten{background:url(bilder/liebe-hinten.jpg) 0 0/100% 100%}.b-seelen .hinten{background:url(bilder/seelen-hinten.jpg) 0 0/100% 100%}
-.buch.offen{--auf:-24deg}
-@media(hover:hover){.buch:not(.zu):hover{--auf:-36deg}}
+.buch.offen{--auf:-24deg}.b-liebe.offen{--auf:-32deg}
+@media(hover:hover){.buch:not(.zu):hover{--auf:-40deg}}
 .boden{position:absolute;left:-12%;width:128%;top:97%;height:16%;border-radius:50%;transform:translateZ(-160px);background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0))}
 
 /* Über mich */

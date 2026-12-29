@@ -19,7 +19,7 @@ buecher.forEach(b=>{b.e.addEventListener('pointerdown',e=>{if(e.button)return;b.
 raum.forEach(r=>{r.draggable=false;r.addEventListener('dragstart',e=>e.preventDefault());r.addEventListener('click',e=>{if(performance.now()-zug<350){e.preventDefault();e.stopPropagation()}},true)});
 // Nie weiter als bis zum Buchrücken oder Seitenschnitt: eine Rückseite gibt es nicht zu sehen
 const buchbild=(t,q)=>buecher.forEach((b,i)=>{if(!b.zieht){b.dreh=klemm(b.dreh+b.v,-95,95);b.v*=.94;if(Math.abs(b.v)<.15){b.dreh*=.955;if(Math.abs(b.dreh)<.02)b.dreh=0}}
- const an=still?1:raus((q-.02-i*.09)/.5),wiege=still?0:Math.sin(t*.0007+i*2.1)*2.6,roh=b.grund+b.dreh+wiege+(1-an)*(i?-62:60)+(still?0:(q-.6)*(i?-22:20))+zx*9,w=i?klemm(roh,-84,62):klemm(roh,-62,84),nk=b.neig-zy*5+(1-an)*16;
+ const an=still?1:raus((q-.02-i*.09)/.5),wiege=still?0:Math.sin(t*.0007+i*2.1)*2.6,roh=b.grund+b.dreh+wiege+(1-an)*(i?62:-60)-(i&&!still?glatt((q-.4)/.25)*38:0)+(still?0:(q-.6)*(i?-22:20))+zx*9,w=i?klemm(roh,-62,84):klemm(roh,-84,62),nk=b.neig-zy*5+(1-an)*16;
  b.k.style.transform=`translate3d(${px((1-an)*(i?60:-90))},${px((1-an)*H*.16+(still?0:Math.sin(t*.0009+i*1.7)*5))},${px((1-an)*-1500)}) rotateX(${nk.toFixed(2)}deg) rotateY(${w.toFixed(2)}deg)`;b.k.style.setProperty('--gx',(50+Math.sin(w*Math.PI/180)*70).toFixed(1)+'%');b.k.style.opacity=klemm(an*3).toFixed(2);const zu=Math.abs(w)>52;b.e.classList.toggle('zu',zu);b.e.classList.toggle('offen',!still&&!zu&&q>.5)});
 // q: 0 beim Betreten eines Raums, 1 beim Verlassen
 const bild=(i,q)=>{const t=teile[i],z=1+q*.09,x=zx,y=zy;
