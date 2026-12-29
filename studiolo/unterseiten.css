@@ -35,16 +35,6 @@ h1,h2{font-family:Hermis,serif;font-weight:400}
 .cover-label{position:absolute;display:block;white-space:nowrap;font-style:italic;font-size:max(18px,calc(var(--fs)*.95));line-height:1;color:#ffe9c4;text-shadow:0 0 8px #000,0 0 16px #000;pointer-events:none}
 .l-buch{left:0;top:calc(var(--hh)*.565);transform:translateX(-50%)}
 .hoer{position:absolute;display:block;pointer-events:auto;width:calc(var(--hh)*.43);left:calc(var(--hh)*.37);top:calc(var(--hh)*.03);transition:transform .7s var(--aus)}.hoer img{width:100%;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6))}.l-hoer{left:calc(var(--hh)*.585);top:calc(var(--hh)*.565);transform:translateX(-50%)}@media(hover:hover){.hoer:hover img{transform:translateY(-6px)}}.hoer img{transition:transform .6s var(--aus)}
-.fig{position:absolute;display:block;pointer-events:none;will-change:transform;left:calc(var(--hh)*var(--x));top:calc(var(--hh)*var(--y));width:calc(var(--hh)*var(--b))}.fig img{width:100%;height:auto}
-.js:not(.ruhig) .szene .fig{opacity:0}
-.f-schwan img{-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
-/* Falter: zwei Flügelhälften klappen um die Körperachse */
-.falter i{position:absolute;display:block;top:0;left:0;width:100%;height:100%;background-size:100% 100%;animation:fluegel .9s ease-in-out infinite alternate paused}.sichtbar .falter i,.sichtbar.falter i{animation-play-state:running}.falter::before{content:'';display:block;padding-top:var(--v)}
-.f1{--v:120%}.f1 i{background-image:url(bilder/u-falter1.png);transform-origin:38.5% 62.6%;--ax:55;--ay:-20}.f1 i:first-child{-webkit-clip-path:polygon(0 0,100% 0,100% 44%,0 74.4%);clip-path:polygon(0 0,100% 0,100% 44%,0 74.4%)}.f1 i+i{-webkit-clip-path:polygon(0 74%,100% 43.6%,100% 100%,0 100%);clip-path:polygon(0 74%,100% 43.6%,100% 100%,0 100%)}
-.f2{--v:113.3%}.f2 i{background-image:url(bilder/u-falter2.png);transform-origin:38% 49.4%;--ax:30;--ay:-45;animation-duration:.7s}.f2 i:first-child{-webkit-clip-path:polygon(0 0,76.2% 0,0 100%);clip-path:polygon(0 0,76.2% 0,0 100%)}.f2 i+i{-webkit-clip-path:polygon(75.8% 0,100% 0,100% 100%,0 100%);clip-path:polygon(75.8% 0,100% 0,100% 100%,0 100%)}
-.f3{--v:100%}.f3 i{background-image:url(bilder/u-falter3.png);transform-origin:44% 58.5%;--ax:-10;--ay:8;animation-duration:1.2s}.f3 i:first-child{-webkit-clip-path:polygon(0 0,100% 0,100% 14%,0 94%);clip-path:polygon(0 0,100% 0,100% 14%,0 94%)}.f3 i+i{-webkit-clip-path:polygon(0 93.4%,100% 13.4%,100% 100%,0 100%);clip-path:polygon(0 93.4%,100% 13.4%,100% 100%,0 100%)}
-@supports(background-image:image-set(url(a.avif) type('image/avif'))){.f1 i{background-image:image-set(url(bilder/u-falter1.avif) type('image/avif'),url(bilder/u-falter1.png) type('image/png'))}.f2 i{background-image:image-set(url(bilder/u-falter2.avif) type('image/avif'),url(bilder/u-falter2.png) type('image/png'))}.f3 i{background-image:image-set(url(bilder/u-falter3.avif) type('image/avif'),url(bilder/u-falter3.png) type('image/png'))}}
-@keyframes fluegel{from{transform:rotate3d(var(--ax),var(--ay),0,calc(var(--r,1)*8deg))}to{transform:rotate3d(var(--ax),var(--ay),0,calc(var(--r,1)*58deg))}}.falter i+i{--r:-1}
 .ecke{position:absolute;z-index:3;top:-2%;right:-2%;width:min(33vw,calc(var(--svh)*52));will-change:transform}.ecke img{width:100%}.ecke-gr{position:absolute;top:58%;left:10%;width:30%}
 /* Bögen und Paare */
 .teil{position:relative;padding:var(--luft) var(--pad)}.teil+.teil{padding-top:0}
@@ -68,7 +58,6 @@ h1,h2{font-family:Hermis,serif;font-weight:400}
 .fotos{display:flex;gap:max(18px,2.6vw)}.fotos .holz{flex:var(--q) 1 0;min-width:0;height:auto}.fotos .holz img{aspect-ratio:var(--q)}
 /* Zweites Buch: Text rechts, Bühne links */
 .w-gruen{justify-content:flex-end}.w-gruen .szene{right:auto;left:0}.w-gruen .regal::after{background:linear-gradient(270deg,rgba(11,14,8,.95) 6%,rgba(11,14,8,.8) 40%,rgba(11,14,8,.34) 72%,rgba(11,14,8,.6)),linear-gradient(0deg,#0d0a08 1%,rgba(13,10,8,0) 40%),linear-gradient(180deg,#0d0a08 1%,rgba(13,10,8,0) 40%)}.w-gruen .regal img{object-position:50% 100%}
-.w-gruen .fig img{filter:brightness(var(--hell,.8))}
 /* Kolumnen: Hefte im Regal */
 .kolumnen{overflow:hidden;padding-bottom:calc(var(--svh)*10)}.kolumnen .regal img{object-position:50% 40%}.kolumnen .regal::after{background:linear-gradient(180deg,#0d0a08 2%,rgba(13,10,8,.62) 40%,rgba(13,10,8,.7) 70%,#0d0a08)}.kolumnen>*:not(.regal){position:relative}
 .kolumnen-sub{font-style:italic;font-size:calc(var(--fs)*1.15);margin-top:-.6em}
@@ -78,78 +67,33 @@ h1,h2{font-family:Hermis,serif;font-weight:400}
 .leseproben{text-align:center;margin-top:2.4em}
 
 /* ---------- Über mich ---------- */
-.m-seite{background:#0b0807}
 .voll{position:absolute;top:0;left:0;width:100%;height:100%}.voll picture,.kuppel picture{display:block;width:100%;height:100%}.voll img{width:100%;height:100%;object-fit:cover}
-.aufstieg,.wald,.ursprung{position:relative}.js:not(.ruhig) .aufstieg{height:calc(var(--svh)*470)}.js:not(.ruhig) .wald{height:calc(var(--svh)*430)}
-.halt{position:relative;overflow:hidden}.js:not(.ruhig) .halt{position:sticky;top:0;height:calc(var(--svh)*100)}
-.himmel{will-change:transform;transform-origin:50% 100%}.himmel img{object-position:50% 100%}
-.kuppel{position:absolute;top:0;left:0;--kw:max(100vw,calc(var(--svh)*112));width:var(--kw);height:calc(var(--kw)*1.285);transform-origin:0 0;will-change:transform;-webkit-mask-image:radial-gradient(ellipse 9.9% 3.86% at 52.45% 11.62%,transparent 97%,#000 100%);mask-image:radial-gradient(ellipse 9.9% 3.86% at 52.45% 11.62%,transparent 97%,#000 100%)}.kuppel img{width:100%;height:100%}
-.dunkel{background:#0b0807;opacity:0;pointer-events:none}
-.kerze{will-change:transform,opacity;transform-origin:31% 60%}.kerze img{object-position:22% 50%}.kerze::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(270deg,rgba(11,8,7,.55),rgba(11,8,7,0) 62%),linear-gradient(0deg,rgba(11,8,7,.85),rgba(11,8,7,0) 34%)}
-.name{position:absolute;z-index:3;right:var(--pad);left:43%;top:50%;transform:translateY(-50%);will-change:transform}.name h1{font-size:max(60px,min(10vw,24vh,330px));line-height:.9;white-space:normal}.name h1 span{display:block}.hero-born{font-style:italic;font-size:calc(var(--fs)*1.4);color:var(--honig);margin-top:.7em;text-shadow:0 0 10px #000}
-.einleitung{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:50%;max-width:21em;margin:auto;transform:translateY(-50%);text-align:center;font-size:max(25px,min(2.7vw,68px));line-height:1.34;text-wrap:pretty;text-shadow:0 0 6px rgba(11,8,7,.8),0 2px 26px #0b0807}.einleitung .gold,.about-p .gold,.einleitung .name-hell{color:#ffdf9f}
-.zitat{position:absolute;z-index:5;left:var(--pad);right:var(--pad);top:57%;transform:translateY(-50%);text-align:center;font:400 max(38px,min(6.1vw,13.5vh,170px))/1.1 Hermis,serif;text-shadow:0 0 4px rgba(11,8,7,.9),0 1px 14px rgba(11,8,7,.9),0 2px 34px #0b0807}.zitat span{display:block;will-change:transform,opacity}.zitat .z2{color:#fff0c9}
-.blueten{position:absolute;z-index:4;top:0;left:0;width:100%;height:100%;pointer-events:none}.blueten img{position:absolute;left:0;top:0;width:max(90px,min(11vw,22vh));will-change:transform;opacity:0}
-/* Ursprung im Kreuzgang */
-.ursprung{padding-bottom:0}.kreuzgang{position:absolute;top:0;left:0;right:0;bottom:0}.kreuzgang-halt{position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}.kreuzgang-halt picture{position:absolute;top:-4%;left:-6%;width:112%;height:108%;will-change:transform}.kreuzgang-halt img{width:100%;height:100%;object-fit:cover;object-position:40% 60%}
-.kreuzgang-halt::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(270deg,rgba(11,8,7,.93) 10%,rgba(11,8,7,.8) 42%,rgba(11,8,7,.16) 76%),linear-gradient(180deg,#0b0807,rgba(11,8,7,0) 20%,rgba(11,8,7,0) 78%,#0b0807)}
-.ursprung-inhalt{position:relative;z-index:2;padding:calc(var(--svh)*16) var(--pad) calc(var(--svh)*14)}.ursprung-text{width:46%;margin-left:auto;min-height:calc(var(--svh)*76);display:flex;flex-direction:column;justify-content:center}.ursprung-text h2{font-size:max(50px,min(7.4vw,180px));line-height:1;margin-bottom:.45em}.about-p{font-size:calc(var(--fs)*1.16);line-height:1.5;text-shadow:0 0 8px rgba(11,8,7,.9)}.about-p+.about-p{margin-top:.9em}
-.lesen{width:46%;margin:calc(var(--svh)*4) 0 0 auto}
-/* Werdegang: der Weg durch den Wald */
-.wald .halt>picture{position:absolute;top:0;left:0;--kw:max(100vw,calc(var(--svh)*112));width:var(--kw);height:calc(var(--kw)*1.203);transform-origin:0 0;will-change:transform}.wald .halt>picture img{width:100%;height:100%}
-.wald-dunkel{background:radial-gradient(75% 70% at 50% 52%,rgba(11,8,7,.66),rgba(11,8,7,.2) 72%,rgba(11,8,7,.28)),linear-gradient(180deg,#0b0807,rgba(11,8,7,0) 26%,rgba(11,8,7,0) 76%,#0b0807)}
-.wald h2{position:relative;z-index:3;text-align:center;font-size:max(38px,min(4.6vw,118px));line-height:1;padding:calc(var(--svh)*10) var(--pad) 0;text-shadow:0 0 20px #0b0807}
-.station{position:relative;z-index:3;padding:1.6em var(--pad);max-width:46em;margin:auto;text-align:center}.station-titel{font:400 max(38px,min(5.7vw,12vh,150px))/1.02 Hermis,serif;color:#ffe9c4;text-wrap:balance;margin-bottom:.45em;text-shadow:0 2px 24px #0b0807}.station p{font-size:calc(var(--fs)*1.16);line-height:1.5;max-width:31em;margin:auto;text-shadow:0 0 8px #0b0807,0 0 2px #0b0807}
-.js:not(.ruhig) .station{position:absolute;left:0;right:0;top:55%;padding:0 var(--pad);max-width:none;opacity:0;will-change:transform,opacity}.station>div{max-width:min(76vw,1500px);margin:auto}
 /* Veröffentlichungen */
 .veroeff{position:relative;display:block;min-height:calc(var(--svh)*96);overflow:hidden;background:#0d0a08}.veroeff .regal img{filter:brightness(.42)}.veroeff-text{position:relative;z-index:6;width:42%;padding:0 0 0 var(--pad);min-height:calc(var(--svh)*96);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.veroeff h2{font:italic 400 calc(var(--fs)*1.15)/1.2 'EB Garamond',Georgia,serif;color:var(--honig);margin-bottom:.7em}.veroeff-titel{display:block;font:400 max(50px,min(7.4vw,180px))/.95 Hermis,serif;transition:color .3s}.veroeff-zeile{display:block;font-size:calc(var(--fs)*1.14);margin-top:1em;max-width:20em}
 .veroeff-link{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;display:block}.veroeff .mitte{left:47%}.veroeff .szene{--hh:min(calc(var(--svh)*52),29vw)}.veroeff .b-seelen{left:calc(var(--hh)*.18);top:calc(var(--hh)*-.62)}.veroeff .b-liebe{left:calc(var(--hh)*-.72);top:calc(var(--hh)*-.38)}@media(hover:hover){.veroeff:hover .veroeff-titel{color:#ffe3b0}}
-/* Kontakt */
-.m-kontakt{min-height:calc(var(--svh)*116)}.m-kontakt::before{background:linear-gradient(180deg,#0d0a08,rgba(13,10,8,0) 24%,rgba(13,10,8,0) 74%,var(--tinte)),linear-gradient(270deg,rgba(13,10,8,.88),rgba(13,10,8,.62) 46%,rgba(13,10,8,.1) 86%)}.m-kontakt .grund img{object-position:50% 80%}
-.m-kontakt .paar{position:relative;z-index:2;width:100%}.m-kontakt .kontakt-innen{width:auto;margin:0}.m-kontakt h2{font-size:max(46px,min(5.9vw,150px))}.m-kontakt .contact-label{font-style:italic;color:var(--honig);font-size:calc(var(--fs)*1.15);margin-bottom:.7em}.m-kontakt .holz{aspect-ratio:1;width:min(100%,calc(var(--svh)*82));justify-self:center}
 
 @media(max-width:860px) and (min-height:521px),(max-width:600px),(orientation:portrait){
  .sprung{top:auto;position:absolute;top:max(66px,calc(env(safe-area-inset-top) + 52px));justify-content:flex-start;padding-left:max(20px,calc(var(--pad)*.8));gap:20px}.sprung a{font-size:max(17px,min(2.7vw,25px))}.zurueck{font-size:max(18px,min(2.8vw,26px))}
  .werk,.w-gruen{display:block;padding:0 var(--pad) calc(var(--svh)*7)}.szene,.w-gruen .szene{position:relative;left:auto;right:auto;width:auto;margin:0 calc(var(--pad)*-1);height:calc(var(--svh)*66);--hh:min(calc(var(--svh)*41),70vw)}.werk .mitte{left:43%;top:56%}.w-gruen .szene{height:calc(var(--svh)*62)}.w-gruen .mitte{left:42%;top:50%}
- .werk-text{width:auto}.werk h1{font-size:min(16vw,9.6vh)}.f-schwan{--x:-.62!important;--b:.42!important;--y:.12!important}.subtitle{margin-top:.55em}
+ .werk-text{width:auto}.werk h1{font-size:min(16vw,9.6vh)}.subtitle{margin-top:.55em}
  .regal::after,.w-gruen .regal::after{background:linear-gradient(0deg,#0d0a08 30%,rgba(13,10,8,.55) 62%,rgba(13,10,8,.42)),linear-gradient(180deg,#0d0a08,rgba(13,10,8,0) 22%)}.werk .regal{bottom:auto;height:calc(var(--svh)*84)}
  .ecke{width:min(52vw,38vh)}.paar,.paar.links-breit,.paar.rechts-breit{grid-template-columns:minmax(0,1fr);gap:calc(var(--svh)*6)}.teil h2{font-size:min(11.6vw,84px)}.gross .quote-text{font-size:max(23px,min(3.7vw,38px))}
  .bogen{margin:0 calc(var(--pad)*-.45)}.drei{grid-template-columns:minmax(0,1fr);gap:22px}.fotos{flex-direction:column}.fotos .holz{flex:none}
  .register{grid-template-columns:1fr}.kolumne-mag{font-size:min(11.5vw,72px)}.hefte{flex-wrap:wrap;gap:16px 12px;border:0;padding:0;border-image:none}.heft{flex:0 0 calc(33.3% - 10px);max-width:none}.kolumnen .hefte{margin-top:28px}
- .kerze img{object-position:18% 50%}.kerze::after{background:linear-gradient(0deg,#0b0807 12%,rgba(11,8,7,.75) 34%,rgba(11,8,7,0) 60%)}.name{left:var(--pad);top:auto;bottom:calc(var(--svh)*7);transform:none}.name h1{font-size:min(17.4vw,12vh)}
- .einleitung{font-size:max(23px,min(3.9vw,40px))}.zitat{font-size:min(8.8vw,7vh);line-height:1.06;text-wrap:balance}.zitat span+span{margin-top:.22em}.blueten img{width:max(84px,18vw)}
- .kreuzgang-halt::after{background:linear-gradient(0deg,#0b0807,rgba(11,8,7,.68) 40%,rgba(11,8,7,.6) 74%,rgba(11,8,7,.3) 90%,#0b0807)}.ursprung-text{width:auto;min-height:0}.ursprung-text h2{font-size:min(15vw,100px)}.lesen{width:auto}
- .station>div{max-width:none}.station-titel{font-size:min(10.4vw,76px)}.wald h2{font-size:min(9.4vw,68px)}
  .veroeff-text{width:auto;padding:0 var(--pad) calc(var(--svh)*8);min-height:0}.veroeff .szene{height:calc(var(--svh)*54);--hh:min(calc(var(--svh)*34),51vw);margin:0}.veroeff .mitte{left:48%;top:54%}.veroeff-titel{font-size:min(15vw,100px)}.veroeff-link{position:absolute}
- .m-kontakt{padding-top:calc(var(--svh)*12)}.m-kontakt h2{font-size:min(13vw,104px)}.m-kontakt::before{background:linear-gradient(180deg,#0d0a08,rgba(13,10,8,.2) 30%,rgba(13,10,8,.82) 52%,var(--tinte))}
 }
 @media(max-width:560px){.doppel{grid-template-columns:1fr;gap:14px}.seite{transform:none!important}}
-@media(max-height:520px) and (orientation:landscape){.werk h1{font-size:min(6.6vw,17vh)}.subtitle{margin-top:.4em}.tagline{margin:.5em 0 .9em;font-size:18px;line-height:1.32}.werk-text{width:43%}.sprung{left:20%}.name h1{font-size:min(10vw,24vh)}.einleitung{font-size:22px;max-width:27em}.station p{font-size:18px;line-height:1.36}.station-titel{font-size:9.4vh}.wald h2{padding-top:5vh;font-size:8vh}.szene{--hh:58vh}.werk{padding-top:52px}}
-@media(prefers-reduced-motion:reduce){.falter i{transform:none}}
-/* Ohne Bewegung: alles steht untereinander */
-.ruhig .aufstieg .halt,html:not(.js) .aufstieg .halt{padding-bottom:calc(var(--svh)*10)}
-.ruhig .kerze,html:not(.js) .kerze{position:absolute;height:calc(var(--svh)*100)}.ruhig .name,html:not(.js) .name{position:relative;transform:none;left:auto;right:auto;top:auto;bottom:auto;height:calc(var(--svh)*100);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) calc(var(--svh)*8)}
-.ruhig .aufstieg .himmel,.ruhig .blueten,html:not(.js) .kuppel,html:not(.js) .blueten,html:not(.js) .aufstieg .himmel{display:none}.ruhig .einleitung,html:not(.js) .einleitung,.ruhig .zitat,html:not(.js) .zitat{position:relative;top:auto;left:auto;right:auto;transform:none;padding:calc(var(--svh)*7) var(--pad) 0}
-.ruhig .wald .halt{padding-bottom:calc(var(--svh)*8)}.ruhig .wald .halt>picture,html:not(.js) .wald .halt>picture{width:100%;height:100%}.ruhig .wald .halt>picture img,html:not(.js) .wald .halt>picture img{object-fit:cover}
+@media(max-height:520px) and (orientation:landscape){.werk h1{font-size:min(6.6vw,17vh)}.subtitle{margin-top:.4em}.tagline{margin:.5em 0 .9em;font-size:18px;line-height:1.32}.werk-text{width:43%}.sprung{left:20%}.szene{--hh:58vh}.werk{padding-top:52px}}
 .siegel:focus-visible{transform:none!important}
 
-/* ohne Bewegung: die Kuppel steht ruhig hinter der Einleitung */
-.ruhig .kuppel{top:calc(var(--svh)*100);left:0;width:100%;height:auto;bottom:0;transform:none;opacity:.55;visibility:visible;-webkit-mask:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask:linear-gradient(transparent,#000 14%,#000 82%,transparent)}.ruhig .kuppel img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-@media(min-width:861px) and (orientation:landscape){.ruhig .name,html:not(.js) .name{padding-left:43%;justify-content:center;padding-bottom:0}}
 @media(max-width:360px){.sprung{gap:11px}.sprung a{font-size:16px;white-space:nowrap}}
-@media(max-height:700px) and (orientation:portrait){.wald h2{padding-top:calc(var(--svh)*5);font-size:min(8.4vw,40px)}.js:not(.ruhig) .station{top:57%}.station-titel{font-size:min(8.8vw,44px)}.station p{font-size:17px;line-height:1.36}}
-@media(max-height:520px) and (orientation:landscape){.sprung{left:0}.wald h2{padding-top:4vh}.js:not(.ruhig) .station{top:58%}}
+@media(max-height:520px) and (orientation:landscape){.sprung{left:0}}
 @media(max-width:360px){.sprung{margin-top:9px}.w-lila .szene{margin-top:18px}}
 
 /* ohne Skripte: verzögert geladene Bilder direkt zeigen */
 html:not(.js) img[data-src$="u-regal.jpg"]{content:url(bilder/u-regal.jpg)}
-html:not(.js) img[data-src$="u-kreuzgang.jpg"]{content:url(bilder/u-kreuzgang.jpg)}
-html:not(.js) img[data-src$="u-wald.jpg"]{content:url(bilder/u-wald.jpg)}
 html:not(.js) img[data-src$="u-abend.jpg"]{content:url(bilder/u-abend.jpg)}
 html:not(.js) img[data-src$="land.jpg"]{content:url(bilder/land.jpg)}html:not(.js) .nacht-vorn{display:none}
-html:not(.js) img[data-src$="u-gruen1.png"]{content:url(bilder/u-gruen1.png)}
-html:not(.js) img[data-src$="u-gruen2.png"]{content:url(bilder/u-gruen2.png)}
-html:not(.js) img[data-src$="u-ranke2.png"]{content:url(bilder/u-ranke2.png)}
 html:not(.js) img[data-src$="seelen-ruecken.jpg"]{content:url(bilder/seelen-ruecken.jpg)}
 html:not(.js) img[data-src$="seelen-vorn.jpg"]{content:url(bilder/seelen-vorn.jpg)}
 html:not(.js) img[data-src$="liebe-ruecken.jpg"]{content:url(bilder/liebe-ruecken.jpg)}
@@ -160,5 +104,4 @@ html:not(.js) img[data-src$="liebe-vorn.jpg"]{content:url(bilder/liebe-vorn.jpg)
 .nacht-halt picture{display:block;position:absolute;top:0;left:0;width:100%;height:100%}.nacht-halt img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.nacht-halt::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(13,10,8,.6)}
 .nacht-grund::before,.nacht-grund::after{content:'';position:absolute;z-index:1;left:0;right:0;height:calc(var(--svh)*45);pointer-events:none}.nacht-grund::before{top:0;background:linear-gradient(#0d0a08,rgba(13,10,8,0))}.nacht-grund::after{bottom:0;background:linear-gradient(rgba(13,10,8,0),#0d0a08)}
 .nacht .teil{text-shadow:0 0 3px rgba(13,10,8,.9),0 0 12px rgba(13,10,8,.85)}.nacht .bogen,.nacht .video{text-shadow:none}
-.m-kontakt .mond,.himmel .mond{z-index:0}
 .n-liebe .mond{opacity:.72}.n-gruen .mond{filter:brightness(1.45)}

@@ -12,10 +12,9 @@ sieh($$('.szene,.schmuck'),(e,da)=>e.classList.toggle('sichtbar',da),'8% 0px');
 $$('.expand-btn').forEach(b=>{const K=b.closest('.expandable');b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{const o=K.classList.toggle('expanded');b.setAttribute('aria-expanded',o);if(!o){const r=K.getBoundingClientRect();if(r.top<0)K.scrollIntoView({block:'start',behavior:still?'instant':'smooth'})}})});
 // Videos: erst nach dem Tippen verbindet sich die Seite mit YouTube
 $$('.video[data-video]').forEach(b=>b.addEventListener('click',()=>{const v=D.createElement('div');v.className='video';v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.video+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';v.firstChild.title=b.dataset.titel;b.replaceWith(v);v.firstChild.focus()}));
-// Bühnen: das Buch lässt sich drehen, die Figuren vom Umschlag stehen in verschiedener Tiefe darum
+// Bühnen: das Buch lässt sich drehen und schwebt
 const px=x=>x.toFixed(1)+'px';let zug=0;
 const B=$$('.szene').map(e=>({e,start:0,da:false,oben:0,hoch:1,hh:1,
- fig:$$('.fig',e).map((f,i)=>({f,i,z:+f.dataset.z||0,w:+f.dataset.w||0,r:+f.dataset.r||0,flug:f.classList.contains('falter'),aus:f.dataset.aus})),
  buch:$$('.buch',e).map((b,i)=>({b,k:$('.koerper',b),grund:+b.dataset.grund||-22,rechts:(+b.dataset.grund||-22)>0,dreh:0,v:0,zieht:false,x:0,weg:0}))}));
 B.forEach(s=>s.buch.forEach(b=>{b.b.addEventListener('pointerdown',e=>{if(e.button)return;b.zieht=true;b.x=e.clientX;b.weg=0;b.v=0;if(e.pointerType==='mouse')try{b.b.setPointerCapture(e.pointerId)}catch(x){}});
  b.b.addEventListener('pointermove',e=>{if(!b.zieht)return;const d=e.clientX-b.x;b.x=e.clientX;b.weg+=Math.abs(d);b.v=d*.42;b.dreh=klemm(b.dreh+b.v,-95,95)});
@@ -27,14 +26,9 @@ const messen=()=>{H=innerHeight;B.forEach(s=>{s.oben=lage(s.e);s.hoch=s.e.offset
 const buehne=(s,t,y)=>{const q=(y+H-s.oben)/(H+s.hoch),nah=y+H>s.oben+s.hoch*.18&&y<s.oben+s.hoch;if(!nah)return;if(!s.start){s.start=t;if(s.oben>H*.5)s.start=t-150}
  const a=still?9:(t-s.start)/1000,m0=Math.max(0,(H/2-s.oben-s.hoch/2)/H),m=(y+H/2-(s.oben+s.hoch/2))/H-(s.oben<H*.5?m0:0); // m: 0, wenn die Bühne mittig steht
  s.buch.forEach((b,i)=>{if(!b.zieht){b.dreh=klemm(b.dreh+b.v,-95,95);b.v*=.94;if(Math.abs(b.v)<.15){b.dreh*=.955;if(Math.abs(b.dreh)<.02)b.dreh=0}}
-  const an=raus((a-.08-i*.12)/1.1),w=klemm(b.grund+b.dreh+(still?0:Math.sin(t*.0007+i*2.1)*2.4)+(1-an)*(b.rechts?58:-58)+m*(b.rechts?26:-26)+U.zx*8,b.rechts?-62:-84,b.rechts?84:62);
-  b.k.style.transform=`translate3d(0,${px((1-an)*s.hh*.12+(still?0:Math.sin(t*.0009+i*1.7)*4))},${px((1-an)*-700)}) rotateX(${(3-U.zy*4).toFixed(2)}deg) rotateY(${w.toFixed(2)}deg)`;b.k.style.setProperty('--gx',(50+Math.sin(w*Math.PI/180)*70).toFixed(1)+'%');b.k.style.opacity=klemm(an*3).toFixed(2);
-  const zu=Math.abs(w)>52;b.b.classList.toggle('zu',zu);b.b.classList.toggle('offen',!still&&!zu&&a>1.5&&m>.07)});
- // Figuren entfalten sich hinter dem Buch hervor und richten sich auf wie in einem Aufklappbuch
- s.fig.forEach(f=>{const an=raus((a-.45-f.i*.075)/.95),tief=f.z*s.hh/500,w=Math.sin(t*.0008+f.i*1.9);let x=U.zx*-tief*.12,yy=m*tief*-.55+w*(f.flug?7:2.5),r=f.r+f.w*(1-an)+(still?0:w*(f.flug?4:1.6));
-  if(f.flug){x+=Math.sin(t*.00052+f.i*2.3)*s.hh*.035;yy+=Math.sin(t*.00083+f.i)*s.hh*.022}
-  const mx=(1-an)*-f.f.offsetLeft*.8,my=(1-an)*-f.f.offsetTop*.5;
-  f.f.style.opacity=klemm(an*2.4).toFixed(2);f.f.style.transform=`translate3d(${px(x+mx)},${px(yy+my)},${px(tief*an)}) rotateY(${((1-an)*(f.i%2?-80:80)+(still?0:w*(f.flug?10:5))-m*tief*.08).toFixed(1)}deg) rotate(${r.toFixed(2)}deg) scale(${(.45+.55*an).toFixed(3)})`})};
+  const an=raus((a-.08-i*.12)/1.1),w=klemm(b.grund+b.dreh+(still?0:Math.sin(t*.0007+i*2.1)*2.4)+m*(b.rechts?26:-26)+U.zx*8,b.rechts?-62:-84,b.rechts?84:62);
+  b.k.style.transform=`translate3d(0,${px((1-an)*s.hh*.06+(still?0:Math.sin(t*.0011+i*2.2)*s.hh*.022))},0) rotateX(${(3-U.zy*4).toFixed(2)}deg) rotateY(${w.toFixed(2)}deg)`;b.k.style.setProperty('--gx',(50+Math.sin(w*Math.PI/180)*70).toFixed(1)+'%');b.k.style.opacity=klemm(an*3).toFixed(2);
+  const zu=Math.abs(w)>52;b.b.classList.toggle('zu',zu);});};
 const lauf=t=>{if(!wach)return;requestAnimationFrame(lauf);const y=scrollY;U.zx+=(zX-U.zx)*.06;U.zy+=(zY-U.zy)*.06;window.zeiger=U.zx;
  B.forEach(s=>{if(y+H>s.oben&&y<s.oben+s.hoch)buehne(s,t,y)});
  if(!still){schmuck.forEach(s=>{const m=(y+H/2-s.oben)/H;if(Math.abs(m)<1.3)s.e.style.transform=`translate3d(${px(U.zx*-14)},${px(m*H*-s.v)},0) rotate(${(m*s.d+Math.sin(t*.0008+s.v*40)*1.2).toFixed(2)}deg)`});
