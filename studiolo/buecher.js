@@ -10,12 +10,16 @@ const saeVorn=()=>{vB=innerWidth;vH=innerHeight;const d=Math.min(devicePixelRati
 const nahschnee=t=>{const dt=Math.min(50,t-tV||16);tV=t;if(!V.length)return;vg.clearRect(0,0,vB,vH);vg.beginPath();for(const f of V){f.y+=f.v*dt;f.x+=(Math.sin(t*.0007+f.f)*.03+.014)*dt;if(f.y>vH+8){f.y=-8;f.x=Math.random()*vB}if(f.x>vB+8)f.x=-8;vg.moveTo(f.x+f.r,f.y);vg.arc(f.x,f.y,f.r,0,6.3)}vg.fill()};
 const fertig=k=>k.i.complete&&k.i.naturalWidth>0;wb.forEach(k=>k.i.addEventListener('load',()=>{wAlt=-9}));
 const deck=(k,o)=>{if(k.o===o)return;k.o=o;k.e.style.opacity=o.toFixed(3);k.e.style.visibility=o>.002?'visible':'hidden'};
-// Flocken im Winter, Blütenblätter im Frühling
-const c=$('.flocken'),g=c.getContext('2d');let F=[],cB=0,cH=0,leer=true,tA=0;
-const saee=()=>{cB=innerWidth;cH=innerHeight;const d=Math.min(devicePixelRatio||1,leistung.stufe?1:1.5);c.width=cB*d;c.height=cH*d;g.setTransform(d,0,0,d,0,0);const n=[cB<861?46:110,cB<861?24:50,0][leistung.stufe];F=Array.from({length:n},()=>({x:Math.random()*cB,y:Math.random()*cH,r:1+Math.random()*1.9,v:.03+Math.random()*.05,f:Math.random()*6.3,w:Math.random()}))};
-const schnei=(t,p)=>{const dt=Math.min(50,t-tA||16);tA=t;if(p>=1.9||!F.length){if(!leer){leer=true;g.clearRect(0,0,cB,cH)}return}leer=false;g.clearRect(0,0,cB,cH);const bl=klemm((p-.35)/.4),aus=klemm((1.9-p)/.4);
- for(const f of F){f.y+=f.v*dt*(1-.35*bl);f.x+=Math.sin(t*.0006+f.f)*.02*dt+.012*dt*bl;if(f.y>cH+8){f.y=-8;f.x=Math.random()*cB}if(f.x>cB+8)f.x=-8;
-  const rosa=f.w<bl;g.globalAlpha=rosa?(f.w<.62?.92*aus:0):(1-bl)*.95;if(!g.globalAlpha)continue;g.fillStyle=rosa?(f.w<.3?'#fffaf6':'#f6d3da'):'#fff';g.beginPath();if(rosa){const q=t*.0012+f.f;g.ellipse(f.x,f.y,f.r*2.1,Math.abs(Math.cos(q))*f.r*1.1+.5,q*.6,0,6.3)}else g.arc(f.x,f.y,f.r,0,6.3);g.fill()}};
+// Schnee, der beim Scrollen zu Blütenblättern wird: Jede Flocke wächst im Fallen selbst zum Blatt (g: ihr Zeitpunkt), die übrigen schmelzen
+const c=$('.flocken'),g=c.getContext('2d'),BLATT=[[250,240,232],[236,205,205],[222,180,184],[172,186,128]];let F=[],cB=0,cH=0,leer=true,tA=0;
+const saee=()=>{cB=innerWidth;cH=innerHeight;const d=Math.min(devicePixelRatio||1,leistung.stufe?1:1.5);c.width=cB*d;c.height=cH*d;g.setTransform(d,0,0,d,0,0);const e=cB<861,n=[e?46:110,e?24:50,0][leistung.stufe],k=e?1:Math.max(1,Math.min(cB,cH)/850);F=Array.from({length:n},(_,i)=>({x:Math.random()*cB,y:Math.random()*cH,r:1+Math.random()*1.9,v:.03+Math.random()*.05,f:Math.random()*6.3,g:Math.random(),k,b:i%5<2?BLATT[(i/5|0)%4]:null}))};
+// p: Weg durch den Übergang, 0 Schnee, 1 alles Blüte; aus: Deckkraft, bis der Text kommt
+const schnei=(t,p,aus)=>{const dt=Math.min(50,t-tA||16);tA=t;if(aus<=0||!F.length){if(!leer){leer=true;g.clearRect(0,0,cB,cH)}return}leer=false;g.clearRect(0,0,cB,cH);
+ for(const f of F){const m=glatt((p-f.g*.6)/.4),q=t*.0009+f.f;f.y+=f.v*dt*(1-.3*m);f.x+=(Math.sin(t*.0006+f.f)*(.02+.02*m)+.012*m)*dt;if(f.y>cH+14){f.y=-14;f.x=Math.random()*cB}if(f.x>cB+14)f.x=-14;
+  const o=.95*aus*(f.b?1:1-m);if(o<=.01)continue;g.globalAlpha=o;
+  if(!f.b||!m){g.fillStyle='#fff';g.beginPath();g.arc(f.x,f.y,f.r,0,6.3);g.fill();continue}
+  const l=f.r*(1.3+m*2*f.k),b=f.r*(1.3+m*1.1*f.k)*(1-m*.7*(1-Math.abs(Math.cos(q)))),w=q*.5+Math.sin(q)*.5,C=Math.cos(w),S=Math.sin(w),P=(x,y)=>[f.x+x*C-y*S,f.y+x*S+y*C];
+  g.fillStyle=`rgb(${f.b.map(v=>Math.round(255+(v-255)*m))})`;g.beginPath();g.moveTo(...P(-l,0));g.bezierCurveTo(...P(-l*.5,-b),...P(l*.75,-b*1.25),...P(l,0));g.bezierCurveTo(...P(l*.75,b*1.25),...P(-l*.5,b),...P(-l,0));g.fill()}};
 leistung.bei.push(saee,saeVorn);
 // Passt der Bestellknopf nicht mit ins erste Bild (Handy), steht er in der ersten Texttafel
 // Eigener Schritt vor allen anderen, damit die Textreihe gleich mit der richtigen Höhe misst
@@ -25,12 +29,12 @@ const K=$('.kolumnen'),blatt=$('.kol-halt',K),titel=$('h2',K),hefte=$('.hefte',K
 U.bei.push({messen(H){reise.forEach(r=>{r.o=lage(r.e);r.h=Math.max(1,r.e.offsetHeight+(r.m?r.m.offsetHeight:0)-H)});wO=lage(W);wH=W.offsetHeight;dO=lage(wandel);dH=wandel.offsetHeight;gO=lage(gruen);sH=Math.max(1,S.offsetHeight-H);fx=fenster.offsetLeft;fy=fenster.offsetTop;u=$('.nische').offsetWidth/2.2;ziel=Math.max(innerWidth/2/(.452*u),H/2/(.615*u))*1.03;gr=parseFloat(getComputedStyle(buch).getPropertyValue('--g'))||1;rz=Math.min(H*.66,innerWidth*.98)/(buch.offsetHeight/gr);{const c=getComputedStyle(S);nah=+c.getPropertyValue('--nah');ox=u*c.getPropertyValue('--nx');oy=u*c.getPropertyValue('--ny')}sAlt=-1;wAlt=-9;fw=-1;if(innerWidth!==cB||Math.abs(H-cH)>120){saee();saeVorn()}kO=lage(K);hO=lage(hefte);kH=K.offsetHeight;B=innerWidth;steht=getComputedStyle($('.kol-halt',K)).position==='sticky';hoch=getComputedStyle(hefte).display==='flex';alt=-9},
  lauf(t,y,H){const h=y>ex+H*.24;if(h!==hell){hell=h;staub.classList.toggle('weg',h)}
   if(!geladen&&(t>2600||y>H*.3)){geladen=1;U.lade(wb[1].e);U.lade(wb[2].e)}if(geladen<2&&y>dO-H){geladen=2;U.lade(wb[3].e)}
-  // Winter wird Frühling: Der Winter verschwimmt, wird zu grünem Licht, davor wachsen Ranken (fruehling.js), zuletzt wird dahinter der Park scharf
-  const p=(y+H-dO)/(dH+H*.35),q=klemm((y+H-gO)/(H*.75)),da=y<wO+wH;
-  if(da&&y!==wAlt){const s=(y+H-dO)/H,a=fertig(wb[1])?glatt((s-.3)/.3):0,b=fertig(wb[2])?glatt((s-.36)/.42):0,w=fertig(wb[3])?glatt((s-1.12)/.5):0;deck(wb[0],a>=1||b>=1||w>=1?0:1);deck(wb[1],b>=1||w>=1?0:a);deck(wb[2],w>=1?0:b);deck(wb[3],w);licht.style.opacity=(.34*Math.sin(Math.PI*klemm((s-.4)/1))).toFixed(3);
+  // Winter wird Frühling: Der Winter verschwimmt ins Grüne, dahinter wird der Park scharf; davor werden die Flocken zu Blütenblättern
+  const p=klemm(((y+H-dO)/H-.2)/.8),q=klemm((y+H-gO)/(H*.75)),da=y<wO+wH;
+  if(da&&y!==wAlt){const s=(y+H-dO)/H,a=fertig(wb[1])?glatt((s-.3)/.3):0,b=fertig(wb[2])?glatt((s-.36)/.42):0,w=fertig(wb[3])?glatt((s-.72)/.5):0;deck(wb[0],a>=1||b>=1||w>=1?0:1);deck(wb[1],b>=1||w>=1?0:a);deck(wb[2],w>=1?0:b);deck(wb[3],w);licht.style.opacity=(.16*Math.sin(Math.PI*klemm((s-.4)/1))).toFixed(3);
    if(!U.still){const v=(klemm((y-wO)/Math.max(1,wH-H))*-.155*H).toFixed(1),z=reise.map(r=>((.5-klemm((y-r.o)/r.h))*.095*innerWidth).toFixed(1));wb.forEach((k,i)=>{k.i.style.transform=`translate3d(${z[i>1?gR:0]||0}px,${v}px,0)`})}}
   if(U.still){wAlt=y;return}
-  if(da)schnei(t,y<S.offsetHeight&&y<H*.02?0:p+q);
+  if(da)schnei(t,y<S.offsetHeight&&y<H*.02?0:p,klemm((.9-q)/.4));
   // Das Buch schwebt nah vor dem Fenster. Die Seite steht still: Das Scrollen schickt zuerst nur das Buch hinaus, der Blick folgt ihm in die Landschaft
   const o=klemm(1-y/sH/.14);if(o!==wAn){wAn=o;wege.forEach(e=>{e.style.opacity=o.toFixed(2);e.style.visibility=o?'visible':'hidden'})}
   if(y<sH+H){if(!start)start=t;const a=t-start,B=innerWidth,zs=klemm(y/sH),dt=Math.min(60,t-tS||16);tS=t;sg=sg<0||y>sH+H*.5?zs:sg+(zs-sg)*(1-Math.exp(-dt/95));if(Math.abs(zs-sg)<.0004)sg=zs;const s=sg;offen=glatt((a-150)/1500);const w=80*offen+glatt((s-vor)/.3)*28;

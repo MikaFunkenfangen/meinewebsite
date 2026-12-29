@@ -10,8 +10,7 @@
 .w-dunst,.w-gruenlicht,.w-wald{opacity:0;visibility:hidden}.w-dunst,.w-gruenlicht,.w-wald,.w-winter{position:absolute;top:0;left:0;width:100%;height:100%;will-change:opacity}
 .w-licht{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;background:radial-gradient(110% 120% at 34% 22%,#fffdf0,rgba(255,248,214,.86) 30%,rgba(255,240,190,.4) 62%,rgba(255,236,180,.12));will-change:opacity}
 .flocken{position:absolute;top:0;left:0;width:100%;height:100%}
-.wandel{height:calc(var(--svh)*160)}
-.fr-ranken{position:absolute;top:0;left:0;width:100%;height:126%;opacity:0;visibility:hidden;will-change:transform,opacity}.fr-ranken canvas{position:absolute;top:0;left:0;width:100%;height:100%}.fr-ranken canvas+canvas{height:82.54%}
+.wandel{height:calc(var(--svh)*115)}
 
 /* Das Fenster: Maß ist --u (Breite der Öffnung), Nullpunkt die Fenstermitte */
 .w-lila.werk{display:block;padding:0;overflow:visible;height:calc(var(--svh)*235);--u:min(calc(var(--svh)*50),37vw);--fx:71vw;--fy:calc(var(--svh)*46.5);--nah:1.34;--nx:-.2;--ny:.17}
@@ -74,7 +73,7 @@
  .w-lila .szene{position:absolute;top:0;height:100%;margin:0}.w-lila .mitte{left:var(--fx);top:var(--fy)}
  .w-lila .werk-text{position:absolute;left:var(--pad);right:var(--pad);width:auto;top:calc(var(--fy) + var(--u)*1.02)}.w-lila .subtitle{font-size:min(5vw,calc(var(--fs)*1.28))}.w-lila.werk h1{font-size:min(13.4vw,7.4vh)}
  .w-gruen.werk::before{right:0;left:0;width:auto;top:40%;bottom:-8%;background:radial-gradient(90% 50% at 50% 50%,rgba(253,251,234,.97),rgba(252,249,226,.92) 56%,rgba(250,246,214,.5) 80%,rgba(250,246,214,0))}
- .wandel{height:calc(var(--svh)*155)}
+ .wandel{height:calc(var(--svh)*110)}
  .land .gross .bogen{max-width:none}.teil .zettel{font-size:min(9.4vw,68px)}.welt-halt img{object-position:50% 40%}
  /* Handy und Hochformat: die Hefte ziehen beim Scrollen groß vorbei */
  .kol-kopf{width:auto;margin:0;padding:0}.kolumnen h2{font-size:min(18.6vw,14vh);text-align:left}.kolumnen .kolumnen-sub{text-align:left;font-size:min(5vw,calc(var(--fs)*1.5));margin-top:.4em}
