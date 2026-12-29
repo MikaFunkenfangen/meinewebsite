@@ -78,7 +78,7 @@ h1{font:400 min(8.9vw,24vh)/.95 Hermis,serif;letter-spacing:-.01em;white-space:n
 .boden{position:absolute;left:-12%;width:128%;top:97%;height:16%;border-radius:50%;transform:translateZ(-160px);background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0))}
 
 /* Über mich */
-.r-mich{background:#0b0908;--kw:max(48vw,min(68vw,calc(var(--svh)*118)))}
+.r-mich{background:#0b0908;--kw:max(48vw,min(68vw,calc(var(--svh)*98)))}
 .r-mich .rahmen{--b:min(35vw,calc(var(--svh)*62));right:calc(var(--kw)*.7 - 9vw - var(--b)*.5);top:calc(var(--svh)*7)}
 .korb{position:absolute;z-index:3;right:-9vw;bottom:-9%;width:var(--kw)}.korb{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}.korb img{width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent)}
 .r-mich::after{content:'';position:absolute;z-index:4;left:0;right:0;bottom:0;height:34%;background:linear-gradient(0deg,#0b0908 6%,rgba(11,9,8,0))}
