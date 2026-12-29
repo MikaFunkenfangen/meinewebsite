@@ -5,7 +5,7 @@ const lage=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y},hin=(y
 const R=$$('.reise').map(e=>{const r={e,buehne:$('.reise-halt',e),bahn:$('.bahn',e),land:e.closest('.land'),x:-1,soll:0,oben:0,weg:1,hub:1,v:0,B:1,zieht:false,jetzt:-1};r.bild=$('.land-halt picture',r.land);
  r.P=$$('.halt',e).map(h=>({h,v:+h.style.getPropertyValue('--v')||0,innen:$('.holz',h),x:0,b:0,y:0,fern:null,da:false}));
  if(!fest)return r;e.classList.add('fest');
- r.P.forEach(p=>{$$('.poem-verse',p.h).forEach((z,i)=>z.style.setProperty('--n',i));
+ r.P.forEach(p=>{
   if(p.h.classList.contains('worte')){const T=[],q=$('.quote-text',p.h),w=D.createTreeWalker(q,4);while(w.nextNode())T.push(w.currentNode);T.forEach(n=>{const f=D.createDocumentFragment();n.data.split(/(\s+)/).forEach(s=>{if(!s.trim())f.append(s);else{const k=D.createElement('span');k.className='wort';k.textContent=s;f.append(k)}});n.replaceWith(f)});p.W=$$('.wort',q);p.w=-1}});
  // Wegweiser
  const l=D.createElement('div');l.className='leiste';l.setAttribute('role','group');l.setAttribute('aria-label','Weiter zu');r.K=r.P.filter(p=>p.h.dataset.name).map(p=>{const b=D.createElement('button');b.type='button';b.textContent=p.h.dataset.name;b.addEventListener('click',()=>{ // auf dem Handy steht nur ein Name da: Tippen führt zum nächsten
@@ -41,11 +41,4 @@ if(fest)U.bei.push({messen(H){R.forEach(r=>{const B=r.B=r.buehne.clientWidth,luf
    if(p.innen)p.innen.style.setProperty('--px',(m*-7).toFixed(2)+'%');
    if(!p.da&&l<B*.88&&vor<.6){p.da=true;p.h.classList.add('da')}
    if(p.W){const n=Math.round(klemm(((B-l)/B-.12)/.55)*klemm((1-vor)/.75)*p.W.length);if(n>p.w){for(let i=Math.max(0,p.w);i<n;i++)p.W[i].classList.add('da');p.w=n}}})})}});
-// Inhaltsverzeichnis: schlägt sich als Buch auf
-const I=$('#inhalt'),auf=$('.buechlein'),zu=$('.ib-zu',I),Rest=()=>[$('main'),$('.fuss'),$('.zurueck'),$('.sprung'),$('.siegel')];let offen=false;
-const extra=(ol,w,s,vorn)=>{const l=D.createElement('li');l.className='ib-extra-li';l.innerHTML=`<b></b><span>${w}</span><i></i><em>${s}</em>`;vorn?ol.prepend(l):ol.append(l)};
-{const O=$$('ol',I);extra(O[0],'Einleitung',9,true);extra(O[3],'Danksagung',221);extra(O[3],'Zum Autor',222)}
-const stell=o=>{if(o===offen)return;offen=o;I.classList.toggle('offen',o);D.documentElement.style.overflow=o?'hidden':'';D.documentElement.style.scrollbarGutter=o?'stable':'';Rest().forEach(e=>{if(e)e.inert=o});if(o){$('.ib-buch',I).scrollLeft=0;zu.focus({preventScroll:true})}else auf.focus({preventScroll:true})};
-auf.addEventListener('click',()=>stell(true));zu.addEventListener('click',()=>stell(false));I.addEventListener('click',e=>{if(!e.target.closest('.ib-innen,ol'))stell(false)});
-addEventListener('keydown',e=>{if(!offen)return;if(e.key==='Escape')stell(false);if(e.key==='Tab'){e.preventDefault();zu.focus()}});
 })();

@@ -7,7 +7,7 @@
 .halt.weit{width:min(84vw,calc(var(--b)*1.75))}.halt.klein{width:min(74vw,calc(var(--b)*.8))}
 .halt .bogen{margin:0;padding:max(24px,calc(var(--fs)*1.8*var(--k,1))) max(22px,calc(var(--fs)*1.8*var(--k,1)))}
 .halt h2{font-size:max(34px,calc(var(--fs)*2.5*var(--k,1)));margin-bottom:.45em}
-.halt .quote-text{font-size:1.12em;line-height:1.42}.halt .gedicht{font-size:1.14em;line-height:1.6}.halt .buch-text{line-height:1.5}
+.halt .quote-text{font-size:1.12em;line-height:1.42}.halt .buch-text{line-height:1.5}
 .halt.weit .quote-text{font-size:1.62em;line-height:1.34}.halt.weit .bogen{text-align:center}
 .halt.r-film{width:min(82vw,calc(var(--svh)*78),1500px)}.halt.r-bild{width:min(80vw,calc(var(--svh)*76),1500px)}
 .halt .zettel{margin-bottom:.5em}.halt .holz img{aspect-ratio:var(--q)}.halt .holz{overflow:hidden}
@@ -19,8 +19,7 @@
 .reise.fest .halt{will-change:transform}.reise.fest .halt.fern{visibility:hidden}
 .reise.fest .holz img{transform:scale(1.14) translate3d(var(--px,0),0,0)}
 .reise.zieht,.reise.zieht *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
-/* Verse und Worte kommen nacheinander aufs Papier */
-.reise.fest .verse .poem-verse{opacity:0;transform:translate3d(22px,0,0);transition:opacity .6s,transform .8s var(--aus);transition-delay:calc(var(--n)*70ms)}.reise.fest .verse.da .poem-verse{opacity:1;transform:none}
+/* Worte kommen nacheinander aufs Papier */
 .wort{opacity:.16;transition:opacity .45s}.wort.da{opacity:1}
 
 /* Wegweiser unter der Reise */
@@ -29,51 +28,10 @@
 .leiste button:focus-visible{outline-color:var(--rost);outline-offset:-4px}
 .leiste>i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rost);transform:scaleX(0);transform-origin:0 50%}
 
-/* Das Büchlein: geschlossen in der Landschaft */
-.halt.inhalt-halt{width:auto}.buechlein-titel.buechlein-titel{margin:0;font-size:inherit}
-.buechlein{--bh:min(calc(var(--svh)*58),104vw);position:relative;display:block;height:var(--bh);width:calc(var(--bh)*.72);perspective:1600px;text-align:center;color:#1f1510}
-.bl-seite{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;background:#f8f2e4;border-radius:2px 5px 5px 2px;overflow:hidden}
-.bl-unten{justify-content:space-evenly;align-items:stretch;padding:14% 14%;box-shadow:3px 3px 0 #e9dfc8,5px 5px 0 #cdbf9f,8px 8px 0 #efe6d2,10px 10px 0 #c4b592,0 34px 60px -14px rgba(20,14,8,.8)}.bl-unten i{height:0;border-bottom:2px dotted rgba(31,21,16,.35)}
-.bl-deckel{justify-content:space-between;background:linear-gradient(90deg,rgba(70,30,56,.55),rgba(70,30,56,0) 9%),#7a2a5b;color:#f7ead8;transform-origin:0 50%;transition:transform .7s var(--aus);box-shadow:0 2px 10px rgba(20,14,8,.4);padding:0 0 9%}
-.bl-deckel::after,.ib-deckel::after{content:'';position:absolute;top:4%;right:5%;bottom:4%;left:8%;border:1px solid rgba(247,234,216,.45);pointer-events:none}
-.bl-efeu{display:block;width:62%;padding-top:38.2%;background:url(bilder/efeu.png) 50% 0/100% auto no-repeat;align-self:flex-end}
-.bl-deckel .bl-efeu,.ib-deckel .bl-efeu{filter:invert(1);opacity:.75;margin-right:8%}
-.bl-name{font:400 calc(var(--bh)*.088)/1.04 Hermis,serif;padding:0 10%;hyphens:manual}.bl-auf{font:italic 400 max(18px,var(--fs))/1 'EB Garamond',Georgia,serif;border-bottom:1px solid currentColor;padding-bottom:.25em}
-@media(hover:hover){.buechlein:hover .bl-deckel{transform:rotateY(-32deg)}}.buechlein:focus-visible .bl-deckel{transform:rotateY(-32deg)}
-.reise.fest .inhalt-halt.da .bl-deckel{animation:blinzeln 1.5s .25s var(--aus)}@keyframes blinzeln{45%{transform:rotateY(-38deg)}}
-
-/* … und aufgeschlagen über der Landschaft */
-.js .ib{position:fixed;z-index:200;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;visibility:hidden;background:rgba(40,34,26,0);transition:background .45s,visibility 0s .6s;perspective:2600px;overflow:hidden}
-.js .ib.offen{visibility:visible;background:rgba(40,34,26,.5);transition:background .5s}
-.ib{--ph:min(calc(var(--svh)*90),64vw);--bh:var(--ph);color:#1f1510}
-.ib-buch{position:relative;display:flex;width:calc(var(--ph)*1.462);height:var(--ph);margin:0 auto;transform-style:preserve-3d;transform:translate3d(-25%,8vh,0) scale(.62);opacity:0;transition:transform .55s var(--aus),opacity .3s .15s}
-.ib.offen .ib-buch{transform:none;opacity:1;transition:transform 1.05s var(--aus),opacity .2s}
-.ib-seite{position:relative;width:50%;height:100%;transform-style:preserve-3d}.ib-innen{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;padding:8% 9% 7%;background:#fbf7ec;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 40px 90px -30px rgba(20,14,8,.9);overflow:hidden}
-.ib-links .ib-innen{background-image:linear-gradient(270deg,rgba(80,54,30,.32),rgba(80,54,30,0) 14%)}.ib-rechts .ib-innen{background-image:linear-gradient(90deg,rgba(80,54,30,.32),rgba(80,54,30,0) 14%)}
-.ib-links{transform-origin:100% 50%;transform:rotateY(180deg);transition:transform .5s var(--aus);z-index:2}.ib.offen .ib-links{transform:none;transition:transform 1.15s .12s cubic-bezier(.45,.05,.2,1)}
-.ib-deckel{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding-bottom:22%;background:#7a2a5b;color:#f7ead8;transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;text-align:center}
-/* Umschlag und Seite tauschen genau dann, wenn das Blatt hochkant steht (Safari blendet Rückseiten hier nicht aus) */
-.ib-links .ib-innen{visibility:hidden;transition:visibility 0s .12s}.ib-deckel{transition:visibility 0s .12s}.ib.offen .ib-links .ib-innen{visibility:visible;transition:visibility 0s .5s}.ib.offen .ib-deckel{visibility:hidden;transition:visibility 0s .5s}html:not(.js) .ib-links .ib-innen{visibility:visible}
-.ib-titel{font:400 calc(var(--ph)*.1)/1 Hermis,serif;text-align:center;margin-bottom:.32em}
-.ib-spalten{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0 8%;margin:2% 0}.ib ol{list-style:none;display:flex;flex-direction:column;justify-content:space-between}
-.ib li,.ib-extra{display:flex;align-items:baseline;gap:.35em;font-size:calc(var(--ph)*.0236);line-height:1.2;transition:opacity .5s,transform .6s var(--aus),color .2s}
-.ib li b{font-weight:400;width:1.5em;flex:none;text-align:right;color:#7d6f5c}.ib li>i,.ib-extra i{flex:1;border-bottom:1px dotted rgba(31,21,16,.55);min-width:.6em}.ib em{font-style:normal;font-size:.84em}
-.ib .ib-extra-li{display:none}.ib-extra{padding:.18em 0}.ib-rechts .bl-efeu{position:absolute;top:0;right:9%;width:52%;padding-top:32%;align-self:auto}.ib-rechts .ib-spalten{margin-top:31%}
-.js:not(.ruhig) .ib li{opacity:0;transform:translate3d(-10px,0,0)}.js:not(.ruhig) .ib.offen li{opacity:1;transform:none;transition-delay:calc(.55s + var(--n)*13ms),calc(.55s + var(--n)*13ms),0s}
-@media(hover:hover){.ib li:hover{color:var(--rost)}.ib li span{transition:transform .35s var(--aus);transform-origin:0 70%}.ib li:hover span{transform:scale(1.16)}}
-.ib-zu{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:5;width:52px;height:52px;border-radius:50%;background:#f4eddd;color:#1f1510;display:grid;place-items:center;box-shadow:0 8px 22px -8px rgba(20,14,8,.8)}.ib-zu svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}html:not(.js) .ib-zu,html:not(.js) .ib-deckel{display:none}html:not(.js) .ib-links,html:not(.js) .ib-buch{transform:none;opacity:1}html:not(.js) .ib{padding:40px 0}
-.ruhig .ib *{transition:none!important}
-
-/* Handy: vier schmale Blätter zum Wischen, damit die Wörter gut lesbar bleiben */
-@media(orientation:portrait),(max-width:860px),(max-height:560px){
- .ib .ib-buch{--ph:min(calc(var(--svh)*78),700px);width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;transform-style:flat;transform:translate3d(60%,0,0);padding:0 max(20px,9vw);scrollbar-width:none;height:auto}.ib-buch::-webkit-scrollbar{display:none}
- .ib .ib-seite{flex:none;width:auto;transform:none!important;transform-style:flat;height:var(--ph)}.ib .ib-innen{position:relative;visibility:inherit!important;height:100%;padding:0;box-shadow:none;background:none;overflow:visible}.ib-deckel,.ib-titel,.ib-rechts .bl-efeu{display:none}
- .ib .ib-spalten{display:flex;gap:14px;margin:0;height:100%}.ib-rechts{margin-left:14px}
- .ib ol{width:min(76vw,440px);padding:26px 24px;background:#fbf7ec;scroll-snap-align:center;box-shadow:0 26px 50px -22px rgba(20,14,8,.9)}
- .ib li{font-size:max(17px,calc(var(--ph)*.031))}.ib-extra{display:none}
- .ib .ib-extra-li{display:flex}.ib .ib-extra-li b{visibility:hidden}
-}
-@media(max-height:560px) and (orientation:landscape){.ib .ib-buch{--ph:calc(var(--svh)*88)}.ib ol{width:42vw;padding:10px 22px}.ib li{font-size:max(15px,calc(var(--ph)*.046));line-height:1.1}}
 @media(max-width:860px),(orientation:portrait){.leiste button{display:none}.leiste button.hier{display:block}.bahn{--b:calc(var(--fs)*18*var(--k,1))}.halt.weit .quote-text{font-size:1.24em}.halt.r-film,.halt.r-bild{width:min(84vw,900px)}}
 @media(max-width:860px),(orientation:portrait){.halt h2.zettel{font-size:min(8.4vw,60px);white-space:nowrap}}
 @media(max-height:560px) and (orientation:landscape){.bahn{--b:calc(var(--fs)*27*var(--k,1));gap:7vw}.halt .bogen{padding:20px 26px}.halt h2{font-size:32px}.halt h2.zettel{font-size:26px}.halt.r-film{width:calc(var(--svh)*88)}.halt.r-bild{width:calc(var(--svh)*76)}.halt .holz{border-width:12px}.halt.weit .quote-text{font-size:1.2em}.buechlein{--bh:calc(var(--svh)*68)}.leiste{bottom:6px}.leiste button{padding-top:.4em;padding-bottom:.5em}}
+
+/* Pressefotos: eigene Rubrik unter der Reise */
+.land .pressefotos{padding-top:calc(var(--svh)*14);z-index:1}
+.pressefotos .fotos{max-width:calc(var(--svh)*190);gap:max(22px,4vw)}
