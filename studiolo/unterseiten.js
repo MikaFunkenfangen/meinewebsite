@@ -14,7 +14,7 @@ $$('.expand-btn').forEach(b=>{const K=b.closest('.expandable');b.setAttribute('a
 $$('.video[data-video]').forEach(b=>b.addEventListener('click',()=>{const v=D.createElement('div');v.className='video';v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.video+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';v.firstChild.title=b.dataset.titel;b.replaceWith(v);v.firstChild.focus()}));
 // Bühnen: das Buch lässt sich drehen und schwebt
 const px=x=>x.toFixed(1)+'px';let zug=0;
-const B=$$('.szene').map(e=>({e,start:0,da:false,oben:0,hoch:1,hh:1,
+const B=$$('.szene').map(e=>({e,start:0,da:false,halt:e.closest('.buehne'),fest:0,ab:0,oben:0,hoch:1,hh:1,
  buch:$$('.buch',e).map((b,i)=>({b,k:$('.koerper',b),grund:+b.dataset.grund||-22,rechts:(+b.dataset.grund||-22)>0,dreh:0,v:0,zieht:false,x:0,weg:0}))}));
 B.forEach(s=>s.buch.forEach(b=>{b.b.addEventListener('pointerdown',e=>{if(e.button)return;b.zieht=true;b.x=e.clientX;b.weg=0;b.v=0;if(e.pointerType==='mouse')try{b.b.setPointerCapture(e.pointerId)}catch(x){}});
  b.b.addEventListener('pointermove',e=>{if(!b.zieht)return;const d=e.clientX-b.x;b.x=e.clientX;b.weg+=Math.abs(d);b.v=d*.42;b.dreh=klemm(b.dreh+b.v,-95,95)});
@@ -22,7 +22,7 @@ B.forEach(s=>s.buch.forEach(b=>{b.b.addEventListener('pointerdown',e=>{if(e.butt
  b.b.addEventListener('click',e=>{if(performance.now()-zug<350){e.preventDefault();e.stopPropagation()}},true)}));
 const schmuck=$$('.schmuck,.ecke').map(e=>({e,v:+e.dataset.v||.08,d:+e.dataset.d||0,oben:0})),doppel=$('.doppel'),seiten=doppel?$$('.seite',doppel):[];let dO=0,dH=1,H=1;
 const lage=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
-const messen=()=>{H=innerHeight;B.forEach(s=>{s.oben=lage(s.e);s.hoch=s.e.offsetHeight;s.hh=(s.buch[0]?s.buch[0].b.offsetHeight:400)});schmuck.forEach(s=>{s.oben=lage(s.e.offsetParent||s.e)+s.e.offsetTop});if(doppel){dO=lage(doppel);dH=doppel.offsetHeight}U.bei.forEach(f=>f.messen&&f.messen(H));U.neu=true};
+const messen=()=>{H=innerHeight;B.forEach(s=>{if(s.halt){const w=s.halt.parentNode;const v=Math.max(0,s.halt.offsetHeight-H),f=getComputedStyle(s.halt).position==='sticky';s.oben=lage(w);s.ab=s.oben+v;s.fest=f?Math.max(0,w.offsetHeight-s.halt.offsetHeight):0;for(let e=s.e;e&&e!==s.halt;e=e.offsetParent)s.oben+=e.offsetTop}else s.oben=lage(s.e);s.hoch=s.e.offsetHeight;s.hh=(s.buch[0]?s.buch[0].b.offsetHeight:400)});schmuck.forEach(s=>{s.oben=lage(s.e.offsetParent||s.e)+s.e.offsetTop});if(doppel){dO=lage(doppel);dH=doppel.offsetHeight}U.bei.forEach(f=>f.messen&&f.messen(H));U.neu=true};
 const buehne=(s,t,y)=>{const q=(y+H-s.oben)/(H+s.hoch),nah=y+H>s.oben+s.hoch*.18&&y<s.oben+s.hoch;if(!nah)return;if(!s.start){s.start=t;if(s.oben>H*.5)s.start=t-150}
  const a=still?9:(t-s.start)/1000,m0=Math.max(0,(H/2-s.oben-s.hoch/2)/H),m=(y+H/2-(s.oben+s.hoch/2))/H-(s.oben<H*.5?m0:0); // m: 0, wenn die Bühne mittig steht
  s.buch.forEach((b,i)=>{if(!b.zieht){b.dreh=klemm(b.dreh+b.v,-95,95);b.v*=.94;if(Math.abs(b.v)<.15){b.dreh*=.955;if(Math.abs(b.dreh)<.02)b.dreh=0}}
@@ -30,7 +30,7 @@ const buehne=(s,t,y)=>{const q=(y+H-s.oben)/(H+s.hoch),nah=y+H>s.oben+s.hoch*.18
   b.k.style.transform=`translate3d(0,${px((1-an)*s.hh*.06+(still?0:Math.sin(t*.0011+i*2.2)*s.hh*.022))},0) rotateX(${(3-U.zy*4).toFixed(2)}deg) rotateY(${w.toFixed(2)}deg)`;b.k.style.setProperty('--gx',(50+Math.sin(w*Math.PI/180)*70).toFixed(1)+'%');b.k.style.opacity=klemm(an*3).toFixed(2);
   const zu=Math.abs(w)>52;b.b.classList.toggle('zu',zu);});};
 const lauf=t=>{if(!wach)return;requestAnimationFrame(lauf);const y=scrollY;U.zx+=(zX-U.zx)*.06;U.zy+=(zY-U.zy)*.06;window.zeiger=U.zx;
- B.forEach(s=>{if(y+H>s.oben&&y<s.oben+s.hoch)buehne(s,t,y)});
+ B.forEach(s=>{const z=s.fest?y-klemm(y-s.ab,0,s.fest):y;if(z+H>s.oben&&z<s.oben+s.hoch)buehne(s,t,z)});
  if(!still){schmuck.forEach(s=>{const m=(y+H/2-s.oben)/H;if(Math.abs(m)<1.3)s.e.style.transform=`translate3d(${px(U.zx*-14)},${px(m*H*-s.v)},0) rotate(${(m*s.d+Math.sin(t*.0008+s.v*40)*1.2).toFixed(2)}deg)`});
   if(doppel&&y+H>dO&&y<dO+dH){const o=(1-raus((y+H*.92-dO)/(H*.55)))*76;if(U.o!==o){U.o=o;seiten[0].style.transform=`rotateY(${(o+5).toFixed(2)}deg)`;seiten[1].style.transform=`rotateY(${(-o-5).toFixed(2)}deg)`}}}
  U.bei.forEach(f=>f.lauf(t,y,H));if(window.mond&&(y!==mY||Math.abs(U.zx-mZ)>.004)){mY=y;mZ=U.zx;window.zeigerY=U.zy;mond.bild(y)}};

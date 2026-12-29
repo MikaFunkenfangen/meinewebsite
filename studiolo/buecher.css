@@ -1,28 +1,49 @@
-/* „Bücher & Kolumnen“: warmes, helleres Bücherregal, gemalte Landschaften bei Tag, Kolumnen auf blauem Papier. Baut auf unterseiten.css auf */
+/* „Bücher & Kolumnen“: ein Fenster öffnet sich in den Winter, der Winter wird Frühling, Kolumnen auf blauem Papier. Baut auf unterseiten.css auf */
 .b-seite{--grund:#38271b;--himmel:#c2d8dc;--tuerkis:#17353c;background:var(--grund)}
-/* Bücherregal: mehr Licht */
-.b-seite .regal img{filter:brightness(1.75) saturate(.92)}
-.b-seite .regal::after{background:linear-gradient(90deg,rgba(50,34,23,.93) 4%,rgba(50,34,23,.74) 38%,rgba(50,34,23,.16) 72%,rgba(50,34,23,.3)),linear-gradient(0deg,var(--grund) 1%,rgba(56,39,27,0) 34%)}
-.b-seite .w-gruen .regal::after{background:linear-gradient(270deg,rgba(42,46,25,.93) 4%,rgba(42,46,25,.76) 38%,rgba(42,46,25,.2) 72%,rgba(42,46,25,.36)),linear-gradient(0deg,var(--grund) 1%,rgba(56,39,27,0) 34%),linear-gradient(180deg,var(--grund) 1%,rgba(56,39,27,0) 34%)}
 .b-seite .werk h1{text-shadow:0 3px 30px rgba(30,19,12,.7)}
 .b-seite .hoer img{filter:drop-shadow(0 22px 18px rgba(20,12,7,.5))}
 
-/* Gemalte Landschaften: stehen hinter den Blättern und wandern beim Scrollen langsam weiter */
-.land{position:relative;padding:calc(var(--svh)*26) 0 calc(var(--svh)*14)}.land>.teil{z-index:1}
-.land-grund{position:absolute;top:0;right:0;bottom:0;left:0}.land-halt{position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden}
-.land-halt img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;object-position:60% 30%;will-change:transform}
-.land-grund::before,.land-grund::after{content:'';position:absolute;z-index:1;left:0;right:0;height:calc(var(--svh)*34);pointer-events:none}
-.land-grund::before{top:0;background:linear-gradient(var(--grund),rgba(56,39,27,.74) 26%,rgba(56,39,27,.3) 60%,rgba(56,39,27,0));height:calc(var(--svh)*26)}.land-grund::after{bottom:0;background:linear-gradient(rgba(56,39,27,0),rgba(56,39,27,.3) 40%,rgba(56,39,27,.74) 74%,var(--grund))}
+/* Die Landschaft steht hinter der ganzen Seite und wandert beim Scrollen langsam weiter */
+.welt{position:relative}.welt>section,.welt>.land{z-index:1}.land{position:relative;padding:0 0 calc(var(--svh)*10)}
+.welt-grund{position:absolute;top:0;right:0;bottom:0;left:0}.welt-halt{position:sticky;top:0;height:calc(var(--svh)*100);overflow:hidden;background:#cfd9d2}
+.welt-halt img{position:absolute;left:-5%;top:0;width:110%;max-width:none;height:116%;object-fit:cover;object-position:60% 30%;will-change:transform}
+.w-tau,.w-fruehling,.w-wald{opacity:0;visibility:hidden}.w-tau,.w-fruehling,.w-wald,.w-winter{position:absolute;top:0;left:0;width:100%;height:100%;will-change:opacity}
+.w-licht{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;background:radial-gradient(110% 120% at 34% 22%,#fffdf0,rgba(255,248,214,.86) 30%,rgba(255,240,190,.4) 62%,rgba(255,236,180,.12));will-change:opacity}
+.flocken{position:absolute;top:0;left:0;width:100%;height:100%}
+.wandel{height:calc(var(--svh)*135)}
+
+/* Das Fenster: Maß ist --u (Breite der Öffnung), Nullpunkt die Fenstermitte */
+.w-lila.werk{display:block;padding:0;overflow:visible;height:calc(var(--svh)*215);--u:min(calc(var(--svh)*50),37vw);--fx:71vw;--fy:calc(var(--svh)*46.5)}
+.buehne{--mehr:0px;position:sticky;top:calc(var(--mehr)*-1);height:calc(var(--svh)*100 + var(--mehr));min-height:320px;overflow:hidden;display:flex;align-items:center;padding:calc(var(--svh)*7) var(--pad) 0}
+.fenster{position:absolute;left:var(--fx);top:var(--fy);width:0;height:0;perspective:calc(var(--u)*3.6);perspective-origin:0 0;will-change:transform}
+.fenster img{display:block;width:100%;height:100%;max-width:none}
+.wand,.nische,.fluegel{position:absolute;display:block}
+.wand{left:calc(var(--u)*-3.6);top:calc(var(--u)*-1.4);width:calc(var(--u)*5);height:calc(var(--u)*3);box-shadow:0 0 0 calc(var(--u)*2) #5a452f}
+.nische{left:calc(var(--u)*-1.1);top:calc(var(--u)*-1.1);width:calc(var(--u)*2.2);height:calc(var(--u)*2.25)}
+.nische{-webkit-clip-path:inset(4px);clip-path:inset(4px)}
+.fluegel{top:calc(var(--u)*-.68);width:calc(var(--u)*.5);height:calc(var(--u)*1.36);--w:0deg}
+.fluegel::before{content:'';position:absolute;left:11%;right:11%;top:4%;bottom:4%;background:linear-gradient(112deg,rgba(255,255,255,.34),rgba(214,230,216,.2) 26%,rgba(255,255,255,.08) 38%,rgba(196,216,204,.26) 60%,rgba(255,255,255,.3) 74%,rgba(205,222,210,.16))}
+.f-l{left:calc(var(--u)*-.5);transform-origin:0 50%;transform:translateZ(calc(var(--u)*-.37)) rotateY(var(--w))}.f-r{left:0;transform-origin:100% 50%;transform:translateZ(calc(var(--u)*-.37)) rotateY(calc(var(--w)*-1))}.f-r img{transform:scaleX(-1)}
+.w-lila .werk-text{width:41%;transition:none}.w-lila.werk h1{font-size:max(46px,min(6.5vw,15.5vh,210px))}.w-lila .tagline{max-width:23em}
+.w-lila .szene{--hh:calc(var(--u)*1.06);width:auto;left:0;right:0}.w-lila .mitte{left:calc(var(--fx) - var(--u)*.17);top:calc(var(--fy) + var(--u)*.27);will-change:transform}
+.w-lila .cover-label{color:#2a1a10;text-shadow:none}.w-lila .l-buch,.w-lila .l-hoer{top:calc(var(--u)*.60)}
+.w-lila .hoer{width:calc(var(--hh)*.4);left:calc(var(--hh)*.38)}
+
+/* Grüne Seelen: Schrift im Frühlingslicht */
+.w-gruen.werk{color:#1c2a10;overflow:visible}.w-gruen.werk::before{content:'';position:absolute;top:-6%;bottom:-6%;right:0;width:78%;background:radial-gradient(58% 50% at 66% 50%,rgba(253,251,234,.97),rgba(252,249,226,.9) 46%,rgba(250,246,214,.45) 74%,rgba(250,246,214,0))}
+.b-seite .w-gruen h1{text-shadow:none}.w-gruen .accent{color:#47701c}.w-gruen .author{color:#6a3d1c}.w-gruen .cover-label{color:#1c2a10;padding:.35em .7em .42em;background:rgba(253,251,234,.9);text-shadow:none}
+.w-gruen .knopf{color:#fbfaee;background:#35551a;border-color:#35551a;box-shadow:0 12px 26px -12px rgba(28,42,16,.7)}@media(hover:hover){.w-gruen .knopf:hover{background:#6a3d1c;border-color:#6a3d1c;color:#fff}}
+.l-winter{margin-top:calc(var(--svh)*-18)}.l-gruen{padding-top:calc(var(--svh)*16)}
 .land .teil{padding-top:0}.land .bogen{background-color:#f4eddd;box-shadow:0 26px 60px -22px rgba(30,24,16,.65)}
 .land .gross .bogen{max-width:min(78vw,1700px)}.land .gross .quote-text{max-width:none}
 .land .bogen .quote-author{color:var(--rost)}
 .land .holz,.land .video,.land .seite{box-shadow:0 26px 56px -20px rgba(30,24,16,.75)}
 .zettel{display:table;padding:.26em .55em .32em;background:#f4eddd;color:#1f1510;box-shadow:0 16px 34px -14px rgba(30,24,16,.6)}.teil .zettel{font-size:max(34px,min(3.7vw,94px));margin-bottom:.6em}
-.l-gruen{padding-bottom:calc(var(--svh)*112)}.l-gruen .land-grund::after{display:none}
+.l-gruen{padding-bottom:calc(var(--svh)*116)}
 
 /* Kolumnen: ein Blatt blaues Papier schiebt sich über die Landschaft, die Hefte fächern sich beim Scrollen auf */
-.kolumnen{position:relative;z-index:2;margin-top:calc(var(--svh)*-100);height:calc(var(--svh)*150);color:var(--tuerkis)}
-.kol-halt{position:sticky;top:0;height:calc(var(--svh)*100);min-height:560px;overflow:hidden;isolation:isolate;-webkit-clip-path:inset(0);clip-path:inset(0);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--svh)*8) var(--pad) calc(var(--svh)*4)}
+.kolumnen{position:relative;z-index:2;margin-top:calc(var(--svh)*-100);color:var(--tuerkis)}
+.kol-halt{min-height:calc(var(--svh)*100);overflow:hidden;isolation:isolate;-webkit-clip-path:inset(0);clip-path:inset(0);padding:max(90px,calc(var(--svh)*17)) var(--pad) max(110px,calc(var(--svh)*24))}
 .kol-halt>*{position:relative}
 .kol-blatt{overflow:hidden;contain:paint;position:absolute!important;top:0;right:0;bottom:0;left:0;background:var(--himmel) radial-gradient(90% 80% at 50% 46%,rgba(255,255,255,.6),rgba(255,255,255,0));}
 .kol-pflanze{position:absolute!important;pointer-events:none}.kol-pflanze img{width:100%;height:auto}
@@ -30,36 +51,38 @@
 .kol-kopf{width:min(74%,1900px);margin:0 auto}
 .kolumnen h2{font:400 max(64px,min(12.6vw,20.5vh,400px))/.9 Hermis,serif;text-align:center;letter-spacing:-.01em;will-change:transform}
 .kolumnen .kolumnen-sub{text-align:center;margin-top:.5em;font-size:calc(var(--fs)*1.2)}
-.kolumnen .register{margin-top:calc(var(--svh)*3)}.kolumnen .kolumne{border-color:rgba(23,53,60,.45);padding:.75em 0}.kolumnen .kolumne-mag{font-size:max(32px,min(3.2vw,76px))}.kolumnen .kolumne-name{color:var(--rost)}
+.kolumnen .register{margin-top:max(40px,calc(var(--svh)*9))}.kolumnen .kolumne{border-color:rgba(23,53,60,.45);padding:1.2em 0}.kolumnen .kolumne-mag{font-size:max(32px,min(3.2vw,76px))}.kolumnen .kolumne-name{color:var(--rost)}
 @media(hover:hover){.kolumnen .kolumne:hover{border-color:var(--rost)}.kolumnen .kolumne:hover .kolumne-mag{color:var(--rost)}}
-.kolumnen .hefte{--hb:min(13.5vw,calc(var(--svh)*21.5));display:block;height:calc(var(--hb)*1.5);}
-.kolumnen .heft{position:absolute;left:50%;top:0;width:var(--hb);margin-left:calc(var(--hb)*-.5);transform-origin:50% 100%;transform:translate3d(calc(var(--i)*var(--hb)*(.05 + 1.02*var(--o,1))),calc(var(--i)*var(--i)*var(--hb)*.028*var(--o,1)),0) rotate(calc(var(--i)*(1.2deg + 3.4deg*var(--o,1))))}
-.kolumnen .heft:hover{z-index:2;transform:translate3d(calc(var(--i)*var(--hb)*(.05 + 1.02*var(--o,1))),calc(var(--i)*var(--i)*var(--hb)*.028*var(--o,1)),0) rotate(calc(var(--i)*(1.2deg + 3.4deg*var(--o,1))))}
+.kolumnen .hefte{--hb:min(14.4vw,calc(var(--svh)*36));display:block;height:calc(var(--hb)*1.56);margin:max(80px,calc(var(--svh)*19)) 0 max(80px,calc(var(--svh)*17))}
+.kolumnen .heft{position:absolute;left:50%;top:0;width:var(--hb);margin-left:calc(var(--hb)*-.5);transform-origin:50% 100%;transform:translate3d(calc(var(--i)*var(--hb)*(.05 + 1.17*var(--o,1))),calc(var(--i)*var(--i)*var(--hb)*.028*var(--o,1)),0) rotate(calc(var(--i)*(1.2deg + 2.2deg*var(--o,1))))}
+.kolumnen .heft:hover{z-index:2;transform:translate3d(calc(var(--i)*var(--hb)*(.05 + 1.17*var(--o,1))),calc(var(--i)*var(--i)*var(--hb)*.028*var(--o,1)),0) rotate(calc(var(--i)*(1.2deg + 2.2deg*var(--o,1))))}
 .kolumnen .heft img{width:100%;box-shadow:0 18px 34px -12px rgba(15,38,44,.6);transition:transform .5s var(--aus)}@media(hover:hover){.kolumnen .heft:hover img{transform:translateY(-4%) scale(1.06)}}
 .kolumnen .leseproben{margin:0}.kolumnen .knopf{color:#f6fbfa;background:var(--tuerkis);border-color:var(--tuerkis);box-shadow:0 10px 26px -10px rgba(15,38,44,.6)}@media(hover:hover){.kolumnen .knopf:hover{background:var(--rost);border-color:var(--rost);color:#fff}}
 .kolumnen :focus-visible{outline-color:var(--rost)}
 .b-seite .fuss{background:var(--grund)}
-/* Goldstaub nur vor dem Bücherregal, auf hellem Papier sähe er wie Flecken aus */
+/* Goldstaub nur vor der Zimmerwand, auf hellem Papier sähe er wie Flecken aus */
 .b-seite .staub{transition:opacity .5s}.b-seite .staub.weg{opacity:0}
 
 @media(max-width:860px) and (min-height:521px),(max-width:600px),(orientation:portrait){
- .b-seite .regal::after,.b-seite .w-gruen .regal::after{background:linear-gradient(0deg,var(--grund) 24%,rgba(56,39,27,.5) 56%,rgba(56,39,27,.12)),linear-gradient(180deg,rgba(56,39,27,.85),rgba(56,39,27,0) 24%)}
- .b-seite .w-gruen .regal::after{background:linear-gradient(0deg,var(--grund) 24%,rgba(50,46,26,.5) 56%,rgba(50,46,26,.2)),linear-gradient(180deg,var(--grund),rgba(56,39,27,0) 26%)}
- .land{padding-top:calc(var(--svh)*24)}.land .gross .bogen{max-width:none}.teil .zettel{font-size:min(9.4vw,68px)}.land-halt img{object-position:50% 40%}
+ .w-lila.werk{--u:min(58vw,calc(var(--svh)*30));--fx:50vw;--fy:calc(var(--u)*.95 + max(112px,calc(var(--svh)*13.5)));height:calc(var(--svh)*200)}.buehne{display:block;padding:0}
+ .wand{left:calc(var(--u)*-1.6);top:calc(var(--u)*-1.5);width:calc(var(--u)*3.2);height:calc(var(--u)*5.9)}
+ .w-lila .szene{position:absolute;top:0;height:100%;margin:0}.w-lila .mitte{left:calc(var(--fx) - var(--u)*.17);top:calc(var(--fy) + var(--u)*.27)}
+ .w-lila .werk-text{position:absolute;left:var(--pad);right:var(--pad);width:auto;top:calc(var(--fy) + var(--u)*1.12)}.w-lila.werk h1{font-size:min(13.4vw,7.4vh)}
+ .w-gruen.werk::before{right:0;left:0;width:auto;top:40%;bottom:-8%;background:radial-gradient(90% 50% at 50% 50%,rgba(253,251,234,.97),rgba(252,249,226,.92) 56%,rgba(250,246,214,.5) 80%,rgba(250,246,214,0))}
+ .wandel{height:calc(var(--svh)*115)}
+ .land .gross .bogen{max-width:none}.teil .zettel{font-size:min(9.4vw,68px)}.welt-halt img{object-position:50% 40%}
  /* Handy und Hochformat: die Hefte ziehen beim Scrollen groß vorbei */
- .kolumnen{height:calc(var(--svh)*180)}.kol-halt{padding-top:max(26px,calc(var(--svh)*7))}.kol-kopf{width:auto;margin:0;padding:0}.kolumnen h2{font-size:min(18.6vw,14vh);text-align:left}.kolumnen .kolumnen-sub{text-align:left;font-size:min(5vw,calc(var(--fs)*1.5));margin-top:.4em}
- .kolumnen .register{margin-top:calc(var(--svh)*2.4)}.kolumnen .kolumne{padding:.6em 0;gap:.12em}.kolumnen .kolumne-mag{font-size:min(9.4vw,64px)}
- .kolumnen .hefte{--hb:min(52vw,calc(var(--svh)*22));--weg:calc(5*var(--hb) + 4*5vw + 2*var(--pad) - 100vw);display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:5vw;width:max-content;height:auto;transform:translate3d(calc(var(--weg)*-1*var(--z,0)),0,0);will-change:transform}
+ .kol-kopf{width:auto;margin:0;padding:0}.kolumnen h2{font-size:min(18.6vw,14vh);text-align:left}.kolumnen .kolumnen-sub{text-align:left;font-size:min(5vw,calc(var(--fs)*1.5));margin-top:.4em}
+ .kolumnen .register{margin-top:calc(var(--svh)*6)}.kolumnen .kolumne{padding:1em 0;gap:.2em}.kolumnen .kolumne-mag{font-size:min(9.4vw,64px)}
+ .kolumnen .hefte{--hb:min(56vw,calc(var(--svh)*40));--weg:calc(5*var(--hb) + 4*5vw + 2*var(--pad) - 100vw);display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:5vw;width:max-content;height:auto;transform:translate3d(calc(var(--weg)*-1*var(--z,0)),0,0);will-change:transform}
  .kolumnen .heft,.kolumnen .heft:hover{position:relative;left:auto;margin:0;flex:none;transform:rotate(calc(var(--i)*-.9deg))}
  .p-akelei{width:58vw;left:auto;right:-22vw;bottom:auto;top:20%;opacity:.55}.p-iris{display:none}
 }
 /* flache Bildschirme und reduzierte Bewegung: alles steht ruhig im normalen Lauf */
-@media(max-height:560px),(orientation:portrait) and (max-height:700px){.kolumnen{height:auto}.kol-halt{position:relative;height:auto;min-height:calc(var(--svh)*100);gap:22px;padding-top:34px;padding-bottom:30px}}
 @media(max-height:560px) and (orientation:landscape){.kolumnen h2{font-size:min(11vw,110px)}.kolumnen .hefte{--hb:14vw}}
-@media(orientation:portrait) and (max-height:700px){.kolumnen .hefte{--hb:46vw}}
-.ruhig .kolumnen,html:not(.js) .kolumnen{height:auto}.ruhig .kol-halt,html:not(.js) .kol-halt{position:relative;height:auto;min-height:calc(var(--svh)*100);gap:28px}
-@media(orientation:portrait){.ruhig .kolumnen .hefte,html:not(.js) .kolumnen .hefte{width:auto;flex-wrap:wrap;gap:16px 12px;--hb:calc(33.3vw - var(--pad)*.67 - 9px)}}
+@media(max-height:520px) and (orientation:landscape){.w-lila.werk{--u:min(calc(var(--svh)*50),34vw)}.buehne{align-items:flex-start;padding-top:62px}.w-lila .werk-text{width:42%}.cover-label{font-size:16px}}
+.ruhig .w-lila.werk,html:not(.js) .w-lila.werk{height:auto}.ruhig .buehne,html:not(.js) .buehne{position:relative;top:0}.ruhig .l-winter,html:not(.js) .l-winter{margin-top:calc(var(--svh)*24)}.ruhig .fluegel,html:not(.js) .fluegel{--w:74deg}.ruhig .flocken{display:none}
+@media(orientation:portrait){html:not(.js) .buehne{height:auto}html:not(.js) .w-lila .werk-text{position:relative;left:0;right:0;top:0;padding:calc(var(--fy) + var(--u)*1.12) var(--pad) 40px}.ruhig .kolumnen .hefte,html:not(.js) .kolumnen .hefte{width:auto;flex-wrap:wrap;gap:16px 12px;--hb:calc(33.3vw - var(--pad)*.67 - 9px)}}
 
 /* ohne Skripte: verzögert geladene Bilder direkt zeigen */
-html:not(.js) img[data-src$="l-winter.jpg"]{content:url(bilder/l-winter.jpg)}html:not(.js) img[data-src$="l-gruen.jpg"]{content:url(bilder/l-gruen.jpg)}
 html:not(.js) img[data-src$="k-akelei.png"]{content:url(bilder/k-akelei.png)}html:not(.js) img[data-src$="k-iris.png"]{content:url(bilder/k-iris.png)}

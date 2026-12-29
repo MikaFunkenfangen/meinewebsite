@@ -43,9 +43,23 @@
 </nav>
 
 <main class="lila">
+<!-- Eine Landschaft hinter allem: erst durch das Fenster gesehen, dann Winter, dann Frühling -->
+<div class="welt">
+<div class="welt-grund" aria-hidden="true"><div class="welt-halt">
+  <picture class="w-winter"><source type="image/avif" media="(orientation:portrait)" srcset="../studiolo/bilder/l-winter-hoch.avif"><source type="image/avif" srcset="../studiolo/bilder/l-winter-klein.avif 1600w, ../studiolo/bilder/l-winter.avif 2880w" sizes="max(100vw,170vh)"><img alt="" src="../studiolo/bilder/l-winter.jpg" width="2880" height="1920" decoding="async"></picture>
+  <picture class="w-tau"><source type="image/avif" media="(orientation:portrait)" data-srcset="../studiolo/bilder/l-tau-hoch.avif"><source type="image/avif" data-srcset="../studiolo/bilder/l-tau-klein.avif 1600w, ../studiolo/bilder/l-tau.avif 2880w" sizes="max(100vw,170vh)"><img alt="" data-src="../studiolo/bilder/l-tau.jpg" width="2880" height="1920" decoding="async"></picture>
+  <picture class="w-fruehling"><source type="image/avif" media="(orientation:portrait)" data-srcset="../studiolo/bilder/l-fruehling-hoch.avif"><source type="image/avif" data-srcset="../studiolo/bilder/l-fruehling-klein.avif 1600w, ../studiolo/bilder/l-fruehling.avif 2880w" sizes="max(100vw,170vh)"><img alt="" data-src="../studiolo/bilder/l-fruehling.jpg" width="2880" height="1920" decoding="async"></picture>
+  <picture class="w-wald"><source type="image/avif" media="(orientation:portrait)" data-srcset="../studiolo/bilder/l-gruen-hoch.avif"><source type="image/avif" data-srcset="../studiolo/bilder/l-gruen-klein.avif 1600w, ../studiolo/bilder/l-gruen.avif 2880w" sizes="max(100vw,170vh)"><img alt="" data-src="../studiolo/bilder/l-gruen.jpg" width="2880" height="1920" decoding="async"></picture>
+  <i class="w-licht"></i><canvas class="flocken"></canvas>
+</div></div>
 <!-- 50 Wörter für Liebe: das Buch, umgeben von den Figuren seines Umschlags -->
 <section class="werk w-lila" id="buch-50woerter">
-  <div class="regal" aria-hidden="true"><picture><source type="image/avif" srcset="../studiolo/bilder/u-regal-klein.avif 1100w, ../studiolo/bilder/u-regal.avif 2000w" sizes="(orientation:portrait) 170vh, 100vw"><img alt="" src="../studiolo/bilder/u-regal.jpg" width="2000" height="1250" decoding="async"></picture></div>
+<div class="buehne">
+  <div class="fenster" aria-hidden="true">
+    <span class="fluegel f-l"><img src="../studiolo/bilder/f-fluegel.png" alt="" width="660" height="1795" decoding="async"></span><span class="fluegel f-r"><img src="../studiolo/bilder/f-fluegel.png" alt="" width="660" height="1795" decoding="async"></span>
+    <picture class="wand"><source type="image/avif" media="(orientation:portrait)" srcset="../studiolo/bilder/f-wand-hoch.avif"><source type="image/avif" srcset="../studiolo/bilder/f-wand.avif"><img alt="" src="../studiolo/bilder/f-wand.png" decoding="async"></picture>
+    <picture class="nische"><source type="image/avif" srcset="../studiolo/bilder/f-nische-klein.avif 1100w, ../studiolo/bilder/f-nische.avif 1800w" sizes="(orientation:portrait) 132vw, 110vh"><img alt="" src="../studiolo/bilder/f-nische.png" width="1800" height="1841" decoding="async"></picture>
+  </div>
   <div class="szene"><div class="mitte">
     <a class="buch b-liebe" data-grund="-20" href="https://www.amazon.de/50-W%C3%B6rter-f%C3%BCr-Liebe-Inspirationen-ebook/dp/B0DP9T7X2T/" target="_blank" rel="noopener"><span class="koerper"><span class="s hinten"></span><span class="s seiten-r"></span><span class="s seiten-o"></span><span class="s seiten-u"></span><span class="s blatt"></span><span class="s ruecken"><picture><source type="image/avif" srcset="../studiolo/bilder/liebe-ruecken.avif"><img alt="" src="../studiolo/bilder/liebe-ruecken.jpg" width="120" height="1200" decoding="async"></picture></span><span class="s deckel"><span class="innen"></span><picture><source type="image/avif" srcset="../studiolo/bilder/liebe-vorn.avif"><img alt="50 Wörter für Liebe – Buch" src="../studiolo/bilder/liebe-vorn.jpg" width="800" height="1200" decoding="async"></picture><i class="glanz"></i></span></span><i class="boden"></i></a>
     <span class="cover-label l-buch">Buch</span>
@@ -59,10 +73,10 @@
     <p class="tagline">Von Abschied über Outing bis Zärtlichkeit: Eine Reise ins Herz des Lebens. Mit berührenden Anekdoten, tiefgründigen Essays, poetischen Gedichten, fesselnden Geschichten und praktischen Übungen.</p>
     <a href="https://www.amazon.de/50-W%C3%B6rter-f%C3%BCr-Liebe-Inspirationen-ebook/dp/B0DP9T7X2T/" class="knopf" target="_blank" rel="noopener">Jetzt bestellen</a>
   </div>
+</div>
 </section>
 
 <div class="land l-winter" data-lade>
-<div class="land-grund" aria-hidden="true"><div class="land-halt"><picture><source type="image/avif" media="(orientation:portrait)" data-srcset="../studiolo/bilder/l-winter-hoch.avif"><source type="image/avif" data-srcset="../studiolo/bilder/l-winter-klein.avif 1600w, ../studiolo/bilder/l-winter.avif 2880w" sizes="max(100vw,170vh)"><img alt="" data-src="../studiolo/bilder/l-winter.jpg" width="2880" height="1920" decoding="async"></picture></div></div>
 <section class="teil reise" aria-label="50 Wörter für Liebe">
 <div class="reise-halt"><div class="bahn">
 <div class="halt weit worte" style="--v:-0.1"><div class="bogen"><p class="quote-text">Dies ist kein Buch zum schnellen Durchlesen. Es ist ein <span class="glow-line">wunder-volles Werk</span>, welches – wie die Liebe – erforscht werden möchte und zur eigenen Entdeckung anregt. Danke.</p><p class="quote-author">Sabrina Fox · Bestsellerautorin &amp; Moderatorin</p></div></div>
@@ -89,9 +103,11 @@
 </section>
 </div>
 
+<!-- Der Schnee schmilzt, die Bäume treiben aus -->
+<div class="wandel" aria-hidden="true"></div>
+
 <!-- Grüne Seelen -->
 <section class="werk w-gruen" id="buch-gruene-seelen" data-lade>
-  <div class="regal" aria-hidden="true"><picture><source type="image/avif" data-srcset="../studiolo/bilder/u-regal-klein.avif 1100w, ../studiolo/bilder/u-regal.avif 2000w" sizes="(orientation:portrait) 170vh, 100vw"><img alt="" data-src="../studiolo/bilder/u-regal.jpg" width="2000" height="1250" decoding="async"></picture></div>
   <div class="szene"><div class="mitte">
     <a class="buch b-seelen" data-grund="22" href="https://www.amazon.de/Gr%C3%BCne-Seelen-%C3%9Cber-Weisheit-Natur/dp/3863745981/" target="_blank" rel="noopener"><span class="koerper"><span class="s hinten"></span><span class="s seiten-r"></span><span class="s seiten-o"></span><span class="s seiten-u"></span><span class="s blatt"></span><span class="s ruecken"><picture><source type="image/avif" data-srcset="../studiolo/bilder/seelen-ruecken.avif"><img alt="" data-src="../studiolo/bilder/seelen-ruecken.jpg" width="120" height="1200" decoding="async"></picture></span><span class="s deckel"><span class="innen"></span><picture><source type="image/avif" data-srcset="../studiolo/bilder/seelen-vorn.avif"><img alt="Grüne Seelen – Buch" data-src="../studiolo/bilder/seelen-vorn.jpg" width="800" height="1200" decoding="async"></picture><i class="glanz"></i></span></span><i class="boden"></i></a>
     <span class="cover-label l-buch">Buch</span>
@@ -108,7 +124,6 @@
 </section>
 
 <div class="land l-gruen" data-lade>
-<div class="land-grund" aria-hidden="true"><div class="land-halt"><picture><source type="image/avif" media="(orientation:portrait)" data-srcset="../studiolo/bilder/l-gruen-hoch.avif"><source type="image/avif" data-srcset="../studiolo/bilder/l-gruen-klein.avif 1600w, ../studiolo/bilder/l-gruen.avif 2880w" sizes="max(100vw,170vh)"><img alt="" data-src="../studiolo/bilder/l-gruen.jpg" width="2880" height="1920" decoding="async"></picture></div></div>
 <section class="teil reise" aria-label="Grüne Seelen">
 <div class="reise-halt"><div class="bahn">
 <div class="halt " style="--v:-0.3" data-name="Über das Buch"><div class="bogen"><h2>Über das Buch</h2><div class="buch-text"><p>In unserer Leistungsgesellschaft hat sich der moderne Mensch weit von seinen Wurzeln entfernt. Chronische Erkrankungen und psychosomatische Beschwerden haben sich mehr und mehr zu Volksleiden entwickelt. Ist das wirklich unser Schicksal?</p></div></div></div>
@@ -133,6 +148,7 @@
 <div class="halt r-bild" style="--v:0.5"><div class="holz" style="--q:1.501"><img src="../images/nyktophilist.webp" alt="Mika Maria Schöberl – Nyktophilist" width="1400" height="933" loading="lazy" decoding="async"></div></div>
 </div></div>
 </section>
+</div>
 </div>
 
 <!-- Kolumnen -->
