@@ -11,7 +11,7 @@ html{background:#f1e9d8}
 .vorspann::first-letter,.about-p::first-letter,.etappe p::first-letter{font:400 1.75em/.6 Hermis,serif;color:var(--rost)}
 .wiese .vorspann:first-child::first-letter,.herkunft h2+.about-p::first-letter{float:left;font-size:4.1em;line-height:.8;padding:.06em .05em 0 0}
 /* Pflanzen wachsen beim Scrollen von unten nach oben */
-.wachs{mix-blend-mode:multiply;margin-top:-90px;padding-top:90px;-webkit-mask-image:linear-gradient(transparent,#000 90px);mask-image:linear-gradient(transparent,#000 90px)}
+.wachs{margin-top:-90px;padding-top:90px;-webkit-mask-image:linear-gradient(transparent,#000 90px);mask-image:linear-gradient(transparent,#000 90px)}
 /* Auftakt */
 .auftakt{--q:min(calc(var(--svh)*110),50vw,900px);position:relative;min-height:calc(var(--svh)*100);padding:calc(var(--svh)*6) max(var(--pad),calc((100vw - 2240px)/2));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center}
 .bildnis{position:relative;width:var(--q);height:calc(var(--q)*.58);margin-right:max(50px,3vw)}.bildnis .holz{width:100%;height:100%;box-shadow:0 30px 60px -22px rgba(60,36,16,.6)}.bildnis picture{display:block;width:100%;height:100%}
