@@ -13,7 +13,9 @@
 .wandel{height:calc(var(--svh)*135)}
 
 /* Das Fenster: Maß ist --u (Breite der Öffnung), Nullpunkt die Fenstermitte */
-.w-lila.werk{display:block;padding:0;overflow:visible;height:calc(var(--svh)*235);--u:min(calc(var(--svh)*50),37vw);--fx:71vw;--fy:calc(var(--svh)*46.5)}
+.w-lila.werk{display:block;padding:0;overflow:visible;height:calc(var(--svh)*235);--u:min(calc(var(--svh)*50),37vw);--fx:71vw;--fy:calc(var(--svh)*46.5);--nah:1.34;--nx:-.2;--ny:.17}
+/* Während das Buch hinausfliegt, steht die Seite: auch die Wege oben bleiben stehen und blenden aus */
+.js:not(.ruhig) .b-seite .zurueck,.js:not(.ruhig) .b-seite .sprung{position:fixed}
 .buehne{--mehr:0px;position:sticky;top:calc(var(--mehr)*-1);height:calc(var(--svh)*100 + var(--mehr));min-height:320px;overflow:hidden;display:flex;align-items:center;padding:calc(var(--svh)*7) var(--pad) 0}
 .fenster{position:absolute;left:var(--fx);top:var(--fy);width:0;height:0;perspective:calc(var(--u)*3.6);perspective-origin:0 0;will-change:transform}
 .fenster img{display:block;width:100%;height:100%;max-width:none}
@@ -25,12 +27,11 @@
 .fluegel::before{content:'';position:absolute;left:11%;right:11%;top:4%;bottom:4%;background:linear-gradient(112deg,rgba(255,255,255,.34),rgba(214,230,216,.2) 26%,rgba(255,255,255,.08) 38%,rgba(196,216,204,.26) 60%,rgba(255,255,255,.3) 74%,rgba(205,222,210,.16))}
 .f-l{left:calc(var(--u)*-.5);transform-origin:0 50%;transform:translateZ(calc(var(--u)*-.37)) rotateY(var(--w))}.f-r{left:0;transform-origin:100% 50%;transform:translateZ(calc(var(--u)*-.37)) rotateY(calc(var(--w)*-1))}.f-r img{transform:scaleX(-1)}
 .w-lila .werk-text{width:41%;transition:none}.w-lila.werk h1{font-size:max(46px,min(6.5vw,15.5vh,210px))}.w-lila .mehr{margin-top:1.5em}
-.w-lila .szene{--hh:calc(var(--u)*1.06);width:auto;left:0;right:0}.w-lila .mitte{left:calc(var(--fx) - var(--u)*.17);top:calc(var(--fy) + var(--u)*.27);will-change:transform}
+.w-lila .szene{--hh:calc(var(--u)*1.06);width:auto;left:0;right:0}.w-lila .mitte{left:var(--fx);top:var(--fy)}
 /* Das Buch ist groß angelegt und wird im Fenster verkleinert, damit es draußen scharf bleibt */
-.w-lila .b-liebe{--g:1.3;--h:calc(var(--hh)*var(--g));transform:scale(calc(1/var(--g)))}.w-lila .deckel{transition-duration:1.5s}.b-liebe.schau{--auf:-26deg}
+.w-lila .b-liebe{--g:1.4;--h:calc(var(--hh)*var(--g));transform:translate3d(calc(var(--u)*var(--nx)),calc(var(--u)*var(--ny)),0) scale(calc(var(--nah)/var(--g)))}.w-lila .boden{display:none}
+.buch-text .mehr{margin-top:1.2em}.buch-text .knopf{color:#fff;background:#7a2a5b;border-color:#7a2a5b;box-shadow:0 12px 26px -12px rgba(60,20,44,.7)}.w-lila .deckel{transition-duration:1.5s}.b-liebe.schau{--auf:-26deg}
 .flocken-vorn{position:absolute;z-index:5;left:0;top:var(--mehr);width:100%;height:calc(100% - var(--mehr));opacity:0;pointer-events:none}.ruhig .flocken-vorn{display:none}
-.w-lila .cover-label{color:#2a1a10;text-shadow:none}.w-lila .l-buch,.w-lila .l-hoer{top:calc(var(--u)*.60)}
-.w-lila .hoer{width:calc(var(--hh)*.4);left:calc(var(--hh)*.38)}
 
 /* Grüne Seelen: Schrift im Frühlingslicht */
 .w-gruen.werk{color:#1c2a10;overflow:visible}.w-gruen.werk::before{content:'';position:absolute;top:-6%;bottom:-6%;right:0;width:78%;background:radial-gradient(58% 50% at 66% 50%,rgba(253,251,234,.97),rgba(252,249,226,.9) 46%,rgba(250,246,214,.45) 74%,rgba(250,246,214,0))}
@@ -67,10 +68,10 @@
 .b-seite .staub{transition:opacity .5s}.b-seite .staub.weg{opacity:0}
 
 @media(max-width:860px) and (min-height:521px),(max-width:600px),(orientation:portrait){
- .w-lila.werk{--u:min(58vw,calc(var(--svh)*30));--fx:50vw;--fy:calc(var(--u)*.95 + max(112px,calc(var(--svh)*13.5)));height:calc(var(--svh)*220)}.w-lila .b-liebe{--g:1.6}.buehne{display:block;padding:0}
+ .w-lila.werk{--u:min(58vw,calc(var(--svh)*27));--fx:50vw;--fy:calc(var(--u)*.95 + max(112px,calc(var(--svh)*13.5)));height:calc(var(--svh)*235);--nah:1.5;--nx:-.17;--ny:.06}.w-lila .b-liebe{--g:1.7}.buehne{display:block;padding:0}
  .wand{left:calc(var(--u)*-1.6);top:calc(var(--u)*-1.5);width:calc(var(--u)*3.2);height:calc(var(--u)*5.9)}
- .w-lila .szene{position:absolute;top:0;height:100%;margin:0}.w-lila .mitte{left:calc(var(--fx) - var(--u)*.17);top:calc(var(--fy) + var(--u)*.27)}
- .w-lila .werk-text{position:absolute;left:var(--pad);right:var(--pad);width:auto;top:calc(var(--fy) + var(--u)*1.12)}.w-lila.werk h1{font-size:min(13.4vw,7.4vh)}
+ .w-lila .szene{position:absolute;top:0;height:100%;margin:0}.w-lila .mitte{left:var(--fx);top:var(--fy)}
+ .w-lila .werk-text{position:absolute;left:var(--pad);right:var(--pad);width:auto;top:calc(var(--fy) + var(--u)*1.02)}.w-lila .subtitle{font-size:min(5vw,calc(var(--fs)*1.28))}.w-lila.werk h1{font-size:min(13.4vw,7.4vh)}
  .w-gruen.werk::before{right:0;left:0;width:auto;top:40%;bottom:-8%;background:radial-gradient(90% 50% at 50% 50%,rgba(253,251,234,.97),rgba(252,249,226,.92) 56%,rgba(250,246,214,.5) 80%,rgba(250,246,214,0))}
  .wandel{height:calc(var(--svh)*115)}
  .land .gross .bogen{max-width:none}.teil .zettel{font-size:min(9.4vw,68px)}.welt-halt img{object-position:50% 40%}
@@ -83,6 +84,7 @@
 }
 /* Handy: die Sprungwege stehen unter dem Fernrohr */
 @media(max-width:480px){.sprung{top:max(92px,calc(env(safe-area-inset-top) + 78px))}.w-lila.werk{--fy:calc(var(--u)*.95 + max(138px,calc(var(--svh)*16.5)))}}
+@media(max-width:480px) and (max-height:600px){.w-lila.werk{--u:calc(var(--svh)*24)}}
 /* flache Bildschirme und reduzierte Bewegung: alles steht ruhig im normalen Lauf */
 @media(max-height:560px) and (orientation:landscape){.kolumnen h2{font-size:min(11vw,110px)}.kolumnen .hefte{--hb:14vw}}
 @media(max-height:520px) and (orientation:landscape){.w-lila.werk{--u:min(calc(var(--svh)*50),34vw)}.buehne{align-items:flex-start;padding-top:62px}.w-lila .werk-text{width:42%}.cover-label{font-size:16px}}
