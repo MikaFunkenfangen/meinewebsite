@@ -1,8 +1,8 @@
 // Bücherseite: Landschaften wandern langsam mit, das blaue Blatt der Kolumnen schiebt sich herein, die Hefte fächern sich auf
 (()=>{const U=window.unter,D=document,$=(s,e=D)=>e.querySelector(s),{klemm,glatt}=U,lage=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
-const W=$('.welt'),wb=['winter','tau','fruehling','wald'].map(n=>({e:$('.w-'+n),i:$('.w-'+n+' img'),o:n==='winter'?1:0})),licht=$('.w-licht'),wandel=$('.wandel'),gruen=$('.l-gruen'),S=$('.w-lila'),fenster=$('.fenster'),fl=[...D.querySelectorAll('.fluegel')],text=$('.w-lila .werk-text'),mehr=$('.mehr',text),tafel=$('.l-winter .buch-text'),koerper=$('.w-lila .koerper'),wege=[...D.querySelectorAll('.zurueck,.sprung')];
+const W=$('.welt'),wb=['winter','dunst','gruenlicht','wald'].map(n=>({e:$('.w-'+n),i:$('.w-'+n+' img'),o:n==='winter'?1:0})),licht=$('.w-licht'),wandel=$('.wandel'),gruen=$('.l-gruen'),S=$('.w-lila'),fenster=$('.fenster'),fl=[...D.querySelectorAll('.fluegel')],text=$('.w-lila .werk-text'),mehr=$('.mehr',text),tafel=$('.l-winter .buch-text'),koerper=$('.w-lila .koerper'),wege=[...D.querySelectorAll('.zurueck,.sprung')];
 const reise=[...D.querySelectorAll('.reise:not(.medien)')].map(e=>({e,m:e.nextElementSibling,o:0,h:1})); // je Buch: Texte samt Medienreihe
-let wO=0,wH=1,ex=0,dO=0,dH=1,gO=0,sH=1,fx=0,fy=0,u=1,ziel=3,offen=0,start=0,wAlt=-9,fw=-1,geladen=0;
+const gR=reise.findIndex(r=>gruen.contains(r.e));let wO=0,wH=1,ex=0,dO=0,dH=1,gO=0,sH=1,fx=0,fy=0,u=1,ziel=3,offen=0,start=0,wAlt=-9,fw=-1,geladen=0;
 const buch=$('.b-liebe'),figur=(U.buehnen.find(s=>s.buch.some(b=>b.b===buch))||{buch:[]}).buch.find(b=>b.b===buch);let rz=1,gr=1,blick=false,sg=-1,sAlt=-1,wAn=-1,tS=0,vor=0,nah=1,ox=0,oy=0; // sg: geglätteter Weg des Buchs, vor: Anteil, in dem am Handy erst der Text ganz ins Bild rückt
 // Einige große Flocken fallen vor dem Buch, damit es wirklich mitten im Schnee schwebt
 const vorn=D.createElement('canvas'),vg=vorn.getContext('2d');vorn.className='flocken-vorn';vorn.setAttribute('aria-hidden','true');$('.buehne').append(vorn);let V=[],vB=0,vH=0,tV=0;
@@ -25,10 +25,10 @@ const K=$('.kolumnen'),blatt=$('.kol-halt',K),titel=$('h2',K),hefte=$('.hefte',K
 U.bei.push({messen(H){reise.forEach(r=>{r.o=lage(r.e);r.h=Math.max(1,r.e.offsetHeight+(r.m?r.m.offsetHeight:0)-H)});wO=lage(W);wH=W.offsetHeight;dO=lage(wandel);dH=wandel.offsetHeight;gO=lage(gruen);sH=Math.max(1,S.offsetHeight-H);fx=fenster.offsetLeft;fy=fenster.offsetTop;u=$('.nische').offsetWidth/2.2;ziel=Math.max(innerWidth/2/(.452*u),H/2/(.615*u))*1.03;gr=parseFloat(getComputedStyle(buch).getPropertyValue('--g'))||1;rz=Math.min(H*.66,innerWidth*.98)/(buch.offsetHeight/gr);{const c=getComputedStyle(S);nah=+c.getPropertyValue('--nah');ox=u*c.getPropertyValue('--nx');oy=u*c.getPropertyValue('--ny')}sAlt=-1;wAlt=-9;fw=-1;if(innerWidth!==cB||Math.abs(H-cH)>120){saee();saeVorn()}kO=lage(K);hO=lage(hefte);kH=K.offsetHeight;B=innerWidth;steht=getComputedStyle($('.kol-halt',K)).position==='sticky';hoch=getComputedStyle(hefte).display==='flex';alt=-9},
  lauf(t,y,H){const h=y>ex+H*.24;if(h!==hell){hell=h;staub.classList.toggle('weg',h)}
   if(!geladen&&(t>2600||y>H*.3)){geladen=1;U.lade(wb[1].e);U.lade(wb[2].e)}if(geladen<2&&y>dO-H){geladen=2;U.lade(wb[3].e)}
-  // Winter wird Frühling: erst schmilzt der Schnee, dann treiben die Bäume aus, zuletzt steht man im Grünen
+  // Winter wird Frühling: Der Winter verschwimmt, wird zu grünem Licht, davor wachsen Ranken (fruehling.js), zuletzt wird dahinter der Park scharf
   const p=(y+H-dO)/(dH+H*.35),q=klemm((y+H-gO)/(H*.75)),da=y<wO+wH;
-  if(da&&y!==wAlt){const a=fertig(wb[1])?glatt((p-.42)/.26):0,b=fertig(wb[2])?glatt((p-.6)/.27):0,w=fertig(wb[3])?glatt((q-.3)/.5):0;deck(wb[0],a>=1||b>=1||w>=1?0:1);deck(wb[1],b>=1||w>=1?0:a);deck(wb[2],w>=1?0:b);deck(wb[3],w);licht.style.opacity=Math.max(.62*Math.sin(Math.PI*klemm((p-.36)/.56)),.6*Math.sin(Math.PI*q)).toFixed(3);
-   if(!U.still){const v=(klemm((y-wO)/Math.max(1,wH-H))*-.155*H).toFixed(1),z=reise.map(r=>((.5-klemm((y-r.o)/r.h))*.095*innerWidth).toFixed(1));wb.forEach((k,i)=>{k.i.style.transform=`translate3d(${z[i>2?1:0]||0}px,${v}px,0)`})}}
+  if(da&&y!==wAlt){const s=(y+H-dO)/H,a=fertig(wb[1])?glatt((s-.3)/.3):0,b=fertig(wb[2])?glatt((s-.36)/.42):0,w=fertig(wb[3])?glatt((s-1.12)/.5):0;deck(wb[0],a>=1||b>=1||w>=1?0:1);deck(wb[1],b>=1||w>=1?0:a);deck(wb[2],w>=1?0:b);deck(wb[3],w);licht.style.opacity=(.34*Math.sin(Math.PI*klemm((s-.4)/1))).toFixed(3);
+   if(!U.still){const v=(klemm((y-wO)/Math.max(1,wH-H))*-.155*H).toFixed(1),z=reise.map(r=>((.5-klemm((y-r.o)/r.h))*.095*innerWidth).toFixed(1));wb.forEach((k,i)=>{k.i.style.transform=`translate3d(${z[i>1?gR:0]||0}px,${v}px,0)`})}}
   if(U.still){wAlt=y;return}
   if(da)schnei(t,y<S.offsetHeight&&y<H*.02?0:p+q);
   // Das Buch schwebt nah vor dem Fenster. Die Seite steht still: Das Scrollen schickt zuerst nur das Buch hinaus, der Blick folgt ihm in die Landschaft
