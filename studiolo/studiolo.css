@@ -32,9 +32,10 @@ h1{font:400 min(8.9vw,24vh)/.95 Hermis,serif;letter-spacing:-.01em;white-space:n
 @keyframes steigen{from{opacity:0;transform:translateY(26px)}}
 .wege{display:flex;justify-content:center;gap:max(8px,min(2.4vw,46px))}
 .weg{display:flex;flex-direction:column;align-items:center;gap:9px;font-style:italic;font-size:max(17px,min(1.24vw,34px));line-height:1.15;text-shadow:0 0 10px rgba(13,10,8,.95);min-width:max(76px,min(7.4vw,140px))}
-.weg-bild{display:block;width:max(58px,min(5.8vw,140px,13vh));height:max(58px,min(5.8vw,140px,13vh));border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(240,211,160,.55),0 0 0 6px rgba(29,18,11,.9),0 0 0 7px rgba(240,211,160,.28),0 0 34px rgba(255,205,130,.22);transition:box-shadow .4s,transform .6s var(--aus)}
-.weg-bild img{width:100%;height:100%;transition:transform .8s var(--aus)}
-@media(hover:hover){.weg:hover .weg-bild{transform:translateY(-6px);box-shadow:0 0 0 1px var(--honig),0 0 0 6px rgba(29,18,11,.9),0 0 0 7px var(--honig),0 0 54px rgba(255,205,130,.55)}.weg:hover img{transform:scale(1.14)}.weg:hover .weg-name{color:var(--honig)}}
+.weg-bild{position:relative;display:block;width:max(62px,min(6vw,146px,13.4vh));height:max(62px,min(6vw,146px,13.4vh));transition:transform .6s var(--aus)}
+/* Mond samt Schein: das Bild ist um den Schein größer als die Kugel */
+.weg-bild img,.weg-bild canvas{position:absolute;top:-18%;left:-18%;width:136%;height:136%;max-width:none}.weg-bild.lebt img{visibility:hidden}
+@media(hover:hover){.weg:hover .weg-bild{transform:translateY(-6px) scale(1.07)}.weg:hover .weg-name{color:var(--honig)}}
 .satz{position:absolute;left:var(--pad);right:var(--pad);top:50%;max-width:17em;margin:0 auto;font:400 max(32px,min(5vw,100px))/1.12 Hermis,serif;text-align:center;text-wrap:balance;transform:translateY(-50%);text-shadow:0 2px 34px rgba(13,10,8,.9),0 0 90px rgba(13,10,8,.7),0 0 3px rgba(13,10,8,.6)}
 .satz em{font-style:normal;color:#ffdf9f}.satz .w{transition:opacity .45s}.js .satz .w{opacity:0}.js .satz .w.an{opacity:1}
 
