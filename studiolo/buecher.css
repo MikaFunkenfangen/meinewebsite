@@ -13,7 +13,7 @@
 .wandel{height:calc(var(--svh)*135)}
 
 /* Das Fenster: Maß ist --u (Breite der Öffnung), Nullpunkt die Fenstermitte */
-.w-lila.werk{display:block;padding:0;overflow:visible;height:calc(var(--svh)*215);--u:min(calc(var(--svh)*50),37vw);--fx:71vw;--fy:calc(var(--svh)*46.5)}
+.w-lila.werk{display:block;padding:0;overflow:visible;height:calc(var(--svh)*235);--u:min(calc(var(--svh)*50),37vw);--fx:71vw;--fy:calc(var(--svh)*46.5)}
 .buehne{--mehr:0px;position:sticky;top:calc(var(--mehr)*-1);height:calc(var(--svh)*100 + var(--mehr));min-height:320px;overflow:hidden;display:flex;align-items:center;padding:calc(var(--svh)*7) var(--pad) 0}
 .fenster{position:absolute;left:var(--fx);top:var(--fy);width:0;height:0;perspective:calc(var(--u)*3.6);perspective-origin:0 0;will-change:transform}
 .fenster img{display:block;width:100%;height:100%;max-width:none}
@@ -26,6 +26,9 @@
 .f-l{left:calc(var(--u)*-.5);transform-origin:0 50%;transform:translateZ(calc(var(--u)*-.37)) rotateY(var(--w))}.f-r{left:0;transform-origin:100% 50%;transform:translateZ(calc(var(--u)*-.37)) rotateY(calc(var(--w)*-1))}.f-r img{transform:scaleX(-1)}
 .w-lila .werk-text{width:41%;transition:none}.w-lila.werk h1{font-size:max(46px,min(6.5vw,15.5vh,210px))}.w-lila .tagline{max-width:23em}
 .w-lila .szene{--hh:calc(var(--u)*1.06);width:auto;left:0;right:0}.w-lila .mitte{left:calc(var(--fx) - var(--u)*.17);top:calc(var(--fy) + var(--u)*.27);will-change:transform}
+/* Das Buch ist groß angelegt und wird im Fenster verkleinert, damit es draußen scharf bleibt */
+.w-lila .b-liebe{--g:1.3;--h:calc(var(--hh)*var(--g));transform:scale(calc(1/var(--g)))}.w-lila .deckel{transition-duration:1.5s}.b-liebe.schau{--auf:-26deg}
+.flocken-vorn{position:absolute;z-index:5;left:0;top:var(--mehr);width:100%;height:calc(100% - var(--mehr));opacity:0;pointer-events:none}.ruhig .flocken-vorn{display:none}
 .w-lila .cover-label{color:#2a1a10;text-shadow:none}.w-lila .l-buch,.w-lila .l-hoer{top:calc(var(--u)*.60)}
 .w-lila .hoer{width:calc(var(--hh)*.4);left:calc(var(--hh)*.38)}
 
@@ -64,7 +67,7 @@
 .b-seite .staub{transition:opacity .5s}.b-seite .staub.weg{opacity:0}
 
 @media(max-width:860px) and (min-height:521px),(max-width:600px),(orientation:portrait){
- .w-lila.werk{--u:min(58vw,calc(var(--svh)*30));--fx:50vw;--fy:calc(var(--u)*.95 + max(112px,calc(var(--svh)*13.5)));height:calc(var(--svh)*200)}.buehne{display:block;padding:0}
+ .w-lila.werk{--u:min(58vw,calc(var(--svh)*30));--fx:50vw;--fy:calc(var(--u)*.95 + max(112px,calc(var(--svh)*13.5)));height:calc(var(--svh)*220)}.w-lila .b-liebe{--g:1.6}.buehne{display:block;padding:0}
  .wand{left:calc(var(--u)*-1.6);top:calc(var(--u)*-1.5);width:calc(var(--u)*3.2);height:calc(var(--u)*5.9)}
  .w-lila .szene{position:absolute;top:0;height:100%;margin:0}.w-lila .mitte{left:calc(var(--fx) - var(--u)*.17);top:calc(var(--fy) + var(--u)*.27)}
  .w-lila .werk-text{position:absolute;left:var(--pad);right:var(--pad);width:auto;top:calc(var(--fy) + var(--u)*1.12)}.w-lila.werk h1{font-size:min(13.4vw,7.4vh)}
