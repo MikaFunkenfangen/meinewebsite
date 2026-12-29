@@ -161,3 +161,4 @@ html:not(.js) img[data-src$="liebe-vorn.jpg"]{content:url(bilder/liebe-vorn.jpg)
 .nacht-grund::before,.nacht-grund::after{content:'';position:absolute;z-index:1;left:0;right:0;height:calc(var(--svh)*45);pointer-events:none}.nacht-grund::before{top:0;background:linear-gradient(#0d0a08,rgba(13,10,8,0))}.nacht-grund::after{bottom:0;background:linear-gradient(rgba(13,10,8,0),#0d0a08)}
 .nacht .teil{text-shadow:0 0 3px rgba(13,10,8,.9),0 0 12px rgba(13,10,8,.85)}.nacht .bogen,.nacht .video{text-shadow:none}
 .m-kontakt .mond,.himmel .mond{z-index:0}
+.n-liebe .mond{opacity:.72}.n-gruen .mond{filter:brightness(1.45)}
