@@ -41,10 +41,10 @@ html{background:#f1e9d8}
 .m-seite :focus-visible{outline-color:var(--rost)}
 @media(orientation:portrait),(max-width:600px){
  .m-seite .veroeff,.m-seite .veroeff-text{min-height:0}
- .auftakt{--q:min(80vw,calc(var(--svh)*80));grid-template-columns:minmax(0,1fr);gap:calc(var(--svh)*6);align-content:center;justify-items:center;padding-top:calc(max(14px,env(safe-area-inset-top)) + 84px);text-align:center}.bildnis{order:-1;margin:0}.mein-name h1{font-size:min(13.5vw,9vh)}.mein-name .hero-born{margin-top:.4em}
+ .auftakt{--q:min(86vw,calc(var(--svh)*58));grid-template-columns:minmax(0,1fr);gap:max(calc(var(--svh)*6),52px,11vw);align-content:center;justify-items:center;padding-top:calc(max(14px,env(safe-area-inset-top)) + 84px);text-align:center}.bildnis{order:-1;margin:0;height:var(--q)}.bildnis img{width:100%;height:100%;object-fit:cover;object-position:0 50%}.mein-name h1{font-size:min(13.5vw,9vh)}.mein-name .hero-born{margin-top:.4em}
  .wiese,.herkunft{grid-template-columns:minmax(0,1fr)}.wiese{padding-top:calc(var(--svh)*9)}.wiese-text{padding-bottom:0}.vorspann{font-size:max(21px,min(3.3vw,34px))}.spruch{font-size:min(6.2vw,60px);margin-top:1.5em}
  .rasen{margin:-90px calc(var(--pad)*-1) 0}.rasen picture{-webkit-mask-image:none;mask-image:none}
- .herkunft{padding-top:calc(var(--svh)*7);gap:calc(var(--svh)*6)}.herkunft h2,.lehre h2{font-size:min(9.4vw,64px)}.blatt-papier{margin:0 calc(var(--pad)*-.3)}
+ .herkunft{padding-top:calc(var(--svh)*3)}.herkunft .holz{display:none}.herkunft h2,.lehre h2{font-size:min(9.4vw,64px)}.blatt-papier{margin:0 calc(var(--pad)*-.3)}
  .lehre{display:block;padding-top:calc(var(--svh)*5)}.iris{width:46vw;max-width:360px;margin:-90px 0 calc(var(--svh)*5) calc(var(--pad)*-1)}.zeitweg{--rand:min(19vw,150px)}.etappe .station-titel{font-size:min(6.7vw,44px)}
  .akelei{width:70%}
 }
