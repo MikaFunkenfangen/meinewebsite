@@ -1,7 +1,7 @@
 // Bücherseite: Landschaften wandern langsam mit, das blaue Blatt der Kolumnen schiebt sich herein, die Hefte fächern sich auf
 (()=>{const U=window.unter,D=document,$=(s,e=D)=>e.querySelector(s),{klemm,glatt}=U,lage=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
 const W=$('.welt'),wb=['winter','tau','fruehling','wald'].map(n=>({e:$('.w-'+n),i:$('.w-'+n+' img'),o:n==='winter'?1:0})),licht=$('.w-licht'),wandel=$('.wandel'),gruen=$('.l-gruen'),S=$('.w-lila'),fenster=$('.fenster'),fl=[...D.querySelectorAll('.fluegel')],mitte=$('.w-lila .mitte'),text=$('.w-lila .werk-text'),koerper=$('.w-lila .koerper'),neben=[...D.querySelectorAll('.w-lila .hoer,.w-lila .cover-label')];
-const reise=[...D.querySelectorAll('.reise')].map(e=>({e,o:0,h:1}));
+const reise=[...D.querySelectorAll('.reise:not(.medien)')].map(e=>({e,m:e.nextElementSibling,o:0,h:1})); // je Buch: Texte samt Medienreihe
 let wO=0,wH=1,ex=0,dO=0,dH=1,gO=0,sH=1,fx=0,fy=0,u=1,ziel=3,offen=0,start=0,wAlt=-9,fw=-1,geladen=0;
 const fertig=k=>k.i.complete&&k.i.naturalWidth>0;wb.forEach(k=>k.i.addEventListener('load',()=>{wAlt=-9}));
 const deck=(k,o)=>{if(k.o===o)return;k.o=o;k.e.style.opacity=o.toFixed(3);k.e.style.visibility=o>.002?'visible':'hidden'};
@@ -14,7 +14,7 @@ const schnei=(t,p)=>{const dt=Math.min(50,t-tA||16);tA=t;if(p>=1.9||!F.length){i
 leistung.bei.push(saee);
 $('.w-lila .werk-text').addEventListener('focusin',()=>{if(scrollY>ex+innerHeight*.12)scrollTo(0,ex)});
 const K=$('.kolumnen'),blatt=$('.kol-halt',K),titel=$('h2',K),hefte=$('.hefte',K),akelei=$('.p-akelei',K),iris=$('.p-iris',K);let kO=0,hO=0,kH=1,steht=false,B=0,hoch=false,alt=-9,hell=false;const staub=$('.staub');
-U.bei.push({messen(H){{const bu=$('.buehne');bu.style.removeProperty('--mehr');ex=Math.max(0,Math.ceil(text.offsetTop+text.offsetHeight+34-bu.offsetHeight));bu.style.setProperty('--mehr',ex+'px')}reise.forEach(r=>{r.o=lage(r.e);r.h=Math.max(1,r.e.offsetHeight-H)});wO=lage(W);wH=W.offsetHeight;dO=lage(wandel);dH=wandel.offsetHeight;gO=lage(gruen);sH=Math.max(1,S.offsetHeight-H-ex);fx=fenster.offsetLeft;fy=fenster.offsetTop;u=$('.nische').offsetWidth/2.2;ziel=Math.max(innerWidth/2/(.452*u),H/2/(.615*u))*1.03;wAlt=-9;fw=-1;if(innerWidth!==cB||Math.abs(H-cH)>120)saee();kO=lage(K);hO=lage(hefte);kH=K.offsetHeight;B=innerWidth;steht=getComputedStyle($('.kol-halt',K)).position==='sticky';hoch=getComputedStyle(hefte).display==='flex';alt=-9},
+U.bei.push({messen(H){{const bu=$('.buehne');bu.style.removeProperty('--mehr');ex=Math.max(0,Math.ceil(text.offsetTop+text.offsetHeight+34-bu.offsetHeight));bu.style.setProperty('--mehr',ex+'px')}reise.forEach(r=>{r.o=lage(r.e);r.h=Math.max(1,r.e.offsetHeight+(r.m?r.m.offsetHeight:0)-H)});wO=lage(W);wH=W.offsetHeight;dO=lage(wandel);dH=wandel.offsetHeight;gO=lage(gruen);sH=Math.max(1,S.offsetHeight-H-ex);fx=fenster.offsetLeft;fy=fenster.offsetTop;u=$('.nische').offsetWidth/2.2;ziel=Math.max(innerWidth/2/(.452*u),H/2/(.615*u))*1.03;wAlt=-9;fw=-1;if(innerWidth!==cB||Math.abs(H-cH)>120)saee();kO=lage(K);hO=lage(hefte);kH=K.offsetHeight;B=innerWidth;steht=getComputedStyle($('.kol-halt',K)).position==='sticky';hoch=getComputedStyle(hefte).display==='flex';alt=-9},
  lauf(t,y,H){const h=y>H*.4;if(h!==hell){hell=h;staub.classList.toggle('weg',h)}
   if(!geladen&&(t>2600||y>H*.3)){geladen=1;U.lade(wb[1].e);U.lade(wb[2].e)}if(geladen<2&&y>dO-H){geladen=2;U.lade(wb[3].e)}
   // Winter wird Frühling: erst schmilzt der Schnee, dann treiben die Bäume aus, zuletzt steht man im Grünen

@@ -7,9 +7,10 @@ const R=$$('.reise').map(e=>{const r={e,buehne:$('.reise-halt',e),bahn:$('.bahn'
  if(!fest)return r;e.classList.add('fest');
  r.P.forEach(p=>{
   if(p.h.classList.contains('worte')){const T=[],q=$('.quote-text',p.h),w=D.createTreeWalker(q,4);while(w.nextNode())T.push(w.currentNode);T.forEach(n=>{const f=D.createDocumentFragment();n.data.split(/(\s+)/).forEach(s=>{if(!s.trim())f.append(s);else{const k=D.createElement('span');k.className='wort';k.textContent=s;f.append(k)}});n.replaceWith(f)});p.W=$$('.wort',q);p.w=-1}});
- // Wegweiser
- const l=D.createElement('div');l.className='leiste';l.setAttribute('role','group');l.setAttribute('aria-label','Weiter zu');r.K=r.P.filter(p=>p.h.dataset.name).map(p=>{const b=D.createElement('button');b.type='button';b.textContent=p.h.dataset.name;b.addEventListener('click',()=>{ // auf dem Handy steht nur ein Name da: Tippen führt zum nächsten
-   let z=p;if(r.K.length>1&&!r.K.some(k=>k.b!==b&&k.b.offsetWidth)){z=r.K[Math.min(r.K.length-1,r.K.findIndex(k=>k.b===b)+1)].p}hin(r.oben+ziel(r,z)*r.hub,true)});l.append(b);return{p,b}});
+ return r});
+// Wegweiser: gilt für alle Reihen desselben Buches (Texte und Medien)
+if(fest)R.forEach(r=>{const e=r.e,l=D.createElement('div');l.className='leiste';l.setAttribute('role','group');l.setAttribute('aria-label','Weiter zu');r.K=R.filter(q=>q.land===r.land).flatMap(q=>q.P.filter(p=>p.h.dataset.name).map(p=>({p,q}))).map(({p,q})=>{const b=D.createElement('button');b.type='button';b.textContent=p.h.dataset.name;b.addEventListener('click',()=>{ // auf dem Handy steht nur ein Name da: Tippen führt zum nächsten
+   let z={p,q};if(r.K.length>1&&!r.K.some(k=>k.b!==b&&k.b.offsetWidth)){z=r.K[Math.min(r.K.length-1,r.K.findIndex(k=>k.b===b)+1)]}hin(z.q.oben+ziel(z.q,z.p)*z.q.hub,true)});l.append(b);return{p,q,b}});
  r.strich=D.createElement('i');l.append(r.strich);r.buehne.append(l);
  // Wischen und Ziehen
  let x=0,y=0,id=null,t=0;const h=r.buehne;
@@ -20,8 +21,9 @@ const R=$$('.reise').map(e=>{const r={e,buehne:$('.reise-halt',e),bahn:$('.bahn'
  h.addEventListener('dragstart',a=>a.preventDefault());h.addEventListener('click',a=>{if(r.zug&&performance.now()-r.zug<300){a.preventDefault();a.stopPropagation()}},true);
  h.addEventListener('wheel',a=>{if(Math.abs(a.deltaX)<=Math.abs(a.deltaY)||a.ctrlKey)return;a.preventDefault();hin(scrollY+a.deltaX*r.hub)},{passive:false});
  h.addEventListener('scroll',()=>{h.scrollLeft=0;h.scrollTop=0});
- e.addEventListener('focusin',a=>{const p=r.P.find(p=>p.h.contains(a.target));if(p&&a.target.matches(':focus-visible'))hin(r.oben+ziel(r,p)*r.hub,true)});
- return r});
+ e.addEventListener('focusin',a=>{const p=r.P.find(p=>p.h.contains(a.target));if(p&&a.target.matches(':focus-visible'))hin(r.oben+ziel(r,p)*r.hub,true)})});
+// Wie weit das Buch insgesamt durchwandert ist: das Bild dahinter springt so nicht zwischen den Reihen
+const anteil=r=>{let a=0,w=0;R.forEach(q=>{if(q.land!==r.land)return;w+=q.weg;a+=q===r?r.x:klemm((scrollY-q.oben)/q.hub,0,q.weg)});return a/w};
 const ziel=(r,p)=>klemm(p.x+p.b/2-r.B/2,0,r.weg);
 if(fest)U.bei.push({messen(H){R.forEach(r=>{const B=r.B=r.buehne.clientWidth,luft=H*(H<560?.07:.09),platz=H-luft-Math.max(70,H*.11);
   // Passt ein Blatt nicht auf den Schirm, werden alle ein wenig kleiner
@@ -32,8 +34,8 @@ if(fest)U.bei.push({messen(H){R.forEach(r=>{const B=r.B=r.buehne.clientWidth,luf
   if(y+H<r.oben||y>r.oben+r.weg*r.hub+H)return;const B=r.B,s=klemm((y-r.oben)/r.hub,0,r.weg);if(r.x<0)r.x=s;const d=s-r.x;r.x=Math.abs(d)<.3?s:r.x+d*(r.zieht?.5:.17);
   const vor=klemm((r.oben-y)/H),z=r.x+vor*1e-4;if(z===r.alt&&vor===r.vor)return;r.alt=z;r.vor=vor;
   r.bahn.style.transform=`translate3d(${(-r.x).toFixed(1)}px,0,0)`;r.strich.style.transform=`scaleX(${(r.x/r.weg).toFixed(4)})`;
-  if(r.bild)r.bild.style.transform=`scale(1.13) translate3d(${((.5-r.x/r.weg)*.1*B).toFixed(1)}px,0,0)`;
-  let hier=0;r.K.forEach((k,i)=>{if(k.p.x-r.x<B*.55)hier=i});if(hier!==r.jetzt){r.jetzt=hier;r.K.forEach((k,i)=>k.b.classList.toggle('hier',i===hier))}
+  if(r.bild)r.bild.style.transform=`scale(1.13) translate3d(${((.5-anteil(r))*.1*B).toFixed(1)}px,0,0)`;
+  let hier=r.K.findIndex(k=>k.q===r);r.K.forEach((k,i)=>{if(k.q===r&&k.p.x-r.x<B*.55)hier=i});if(hier!==r.jetzt){r.jetzt=hier;r.K.forEach((k,i)=>k.b.classList.toggle('hier',i===hier))}
   const flach=W.leistung.stufe>1;
   r.P.forEach(p=>{const l=p.x-r.x,fern=l>B*1.12||l+p.b<-B*.12;if(fern!==p.fern){p.fern=fern;p.h.classList.toggle('fern',fern)}if(fern)return;
    const an=raus((B*1.04-l)/(B*.42)),ab=klemm(-(l+p.b*.5)/(p.b*.7)),m=(l+p.b/2)/B-.5;

@@ -32,6 +32,7 @@
 @media(max-width:860px),(orientation:portrait){.halt h2.zettel{font-size:min(8.4vw,60px);white-space:nowrap}}
 @media(max-height:560px) and (orientation:landscape){.bahn{--b:calc(var(--fs)*27*var(--k,1));gap:7vw}.halt .bogen{padding:20px 26px}.halt h2{font-size:32px}.halt h2.zettel{font-size:26px}.halt.r-film{width:calc(var(--svh)*88)}.halt.r-bild{width:calc(var(--svh)*76)}.halt .holz{border-width:12px}.halt.weit .quote-text{font-size:1.2em}.buechlein{--bh:calc(var(--svh)*68)}.leiste{bottom:6px}.leiste button{padding-top:.4em;padding-bottom:.5em}}
 
-/* Pressefotos: eigene Rubrik unter der Reise */
-.land .pressefotos{padding-top:calc(var(--svh)*14);z-index:1}
-.pressefotos .fotos{max-width:calc(var(--svh)*190);gap:max(22px,4vw)}
+/* Medien: zweite Reihe unter den Texten, Videos und Pressefotos groß nebeneinander */
+.medien .halt.r-film{width:min(84vw,calc(var(--svh)*108*var(--k,1)),1800px)}.medien .halt.r-bild{width:min(82vw,calc(var(--svh)*92*var(--k,1)),1600px)}
+.medien .bahn{gap:max(30px,min(5vw,130px))}
+@media(max-width:860px),(orientation:portrait){.medien .bahn{padding-left:8vw;padding-right:8vw}}
