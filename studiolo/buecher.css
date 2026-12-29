@@ -36,7 +36,7 @@
 
 /* Grüne Seelen: Schrift im Frühlingslicht */
 .w-gruen.werk{color:#1c2a10;overflow:visible}.w-gruen.werk::before{content:'';position:absolute;top:-6%;bottom:-6%;right:0;width:78%;background:radial-gradient(58% 50% at 66% 50%,rgba(253,251,234,.97),rgba(252,249,226,.9) 46%,rgba(250,246,214,.45) 74%,rgba(250,246,214,0))}
-.b-seite .w-gruen h1{text-shadow:none}.w-gruen .accent{color:#47701c}.w-gruen .author{color:#6a3d1c}.w-gruen .cover-label{color:#1c2a10;padding:.35em .7em .42em;background:rgba(253,251,234,.9);text-shadow:none}
+.b-seite .w-gruen h1{text-shadow:none}.w-gruen .accent{color:#47701c}.w-gruen .author{color:#6a3d1c}.b-seite .w-gruen .mitte{left:50%}
 .w-gruen .knopf{color:#fbfaee;background:#35551a;border-color:#35551a;box-shadow:0 12px 26px -12px rgba(28,42,16,.7)}@media(hover:hover){.w-gruen .knopf:hover{background:#6a3d1c;border-color:#6a3d1c;color:#fff}}
 .l-winter{margin-top:calc(var(--svh)*-18)}.l-gruen{padding-top:calc(var(--svh)*16)}
 .land .teil{padding-top:0}.land .bogen{background-color:#f4eddd;box-shadow:0 26px 60px -22px rgba(30,24,16,.65)}

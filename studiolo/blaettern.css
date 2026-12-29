@@ -36,3 +36,7 @@
 .medien .halt.r-film{width:min(84vw,calc(var(--svh)*108*var(--k,1)),1800px)}.medien .halt.r-bild{width:min(82vw,calc(var(--svh)*92*var(--k,1)),1600px)}
 .medien .bahn{gap:max(30px,min(5vw,130px))}
 @media(max-width:860px),(orientation:portrait){.medien .bahn{padding-left:8vw;padding-right:8vw}}
+/* Das Hörbuch hat seinen eigenen Platz in der Medienreihe und schwebt dort frei, nie neben dem Buch */
+.halt.r-hoerbuch{width:min(72vw,calc(var(--svh)*50*var(--k,1)),900px)}.hoerbuch{display:block}
+.hoerbuch img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 20px rgba(20,24,14,.5));transition:transform .6s var(--aus)}@media(hover:hover){.hoerbuch:hover img{transform:translateY(-8px)}}
+.reise.fest .hoerbuch{animation:schweben 6.5s ease-in-out infinite alternate}.reise.fest .fern .hoerbuch{animation-play-state:paused}@keyframes schweben{from{transform:translate3d(0,-1.2%,0) rotate(-.8deg)}to{transform:translate3d(0,1.6%,0) rotate(.8deg)}}
