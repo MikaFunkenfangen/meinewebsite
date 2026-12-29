@@ -78,6 +78,8 @@
  .kolumnen .heft,.kolumnen .heft:hover{position:relative;left:auto;margin:0;flex:none;transform:rotate(calc(var(--i)*-.9deg))}
  .p-akelei{width:58vw;left:auto;right:-22vw;bottom:auto;top:20%;opacity:.55}.p-iris{display:none}
 }
+/* Handy: die Sprungwege stehen unter dem Fernrohr */
+@media(max-width:480px){.sprung{top:max(92px,calc(env(safe-area-inset-top) + 78px))}.w-lila.werk{--fy:calc(var(--u)*.95 + max(138px,calc(var(--svh)*16.5)))}}
 /* flache Bildschirme und reduzierte Bewegung: alles steht ruhig im normalen Lauf */
 @media(max-height:560px) and (orientation:landscape){.kolumnen h2{font-size:min(11vw,110px)}.kolumnen .hefte{--hb:14vw}}
 @media(max-height:520px) and (orientation:landscape){.w-lila.werk{--u:min(calc(var(--svh)*50),34vw)}.buehne{align-items:flex-start;padding-top:62px}.w-lila .werk-text{width:42%}.cover-label{font-size:16px}}
