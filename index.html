@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="studiolo/schrift/Hermissoul-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="studiolo/studiolo.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js','laedt');if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('ruhig')</script>
 </head>
 <body>
 <canvas class="staub" aria-hidden="true"></canvas>
@@ -28,6 +28,7 @@
 <!-- Einzug: durch das Studierzimmer in die Landschaft -->
 <section class="einzug" id="top" aria-label="Überblick über Funkenfangen">
   <div class="einzug-halt">
+    <picture class="anfang" aria-hidden="true"><source type="image/avif" media="(max-aspect-ratio:31/50)" srcset="studiolo/bilder/anfang-handy.avif"><source type="image/avif" media="(max-aspect-ratio:1/1)" srcset="studiolo/bilder/anfang-hoch.avif"><source type="image/avif" srcset="studiolo/bilder/anfang-quer.avif"><source media="(max-aspect-ratio:31/50)" srcset="studiolo/bilder/anfang-handy.jpg"><source media="(max-aspect-ratio:1/1)" srcset="studiolo/bilder/anfang-hoch.jpg"><img src="studiolo/bilder/anfang-quer.jpg" alt="" fetchpriority="high"></picture>
     <canvas class="zimmer" aria-hidden="true"></canvas>
     <div class="schleier" aria-hidden="true"></div>
     <div class="titel">
@@ -42,6 +43,13 @@
         <a class="weg" href="https://mikamariamausshammer.com/musik/" target="_blank" rel="noopener"><span class="weg-bild"><picture><source type="image/avif" srcset="studiolo/bilder/phase-6.avif"><img src="studiolo/bilder/phase-6.png" alt="" width="256" height="256"></picture></span><span class="weg-name">Musik</span></a>
       </nav>
     </div>
+    <script>
+    // Raum, Name und Monde erscheinen erst, wenn alles für den ersten Blick geladen ist, dann gemeinsam. Spätestens nach 8 Sekunden auf jeden Fall.
+    window.anfang=new Promise(function(los){var D=document,R=D.documentElement,B=[].slice.call(D.querySelectorAll('.anfang img,.wege img')),da=function(){if(!R.classList.contains('laedt'))return;R.classList.remove('laedt');los()};
+     var bild=function(b){return new Promise(function(ja){var f=function(){b.decode?b.decode().then(ja,ja):ja()};if(b.complete)f();else{b.addEventListener('load',f);b.addEventListener('error',ja)}})};
+     var S=D.fonts&&D.fonts.load?['80px Hermis','20px "EB Garamond"','italic 20px "EB Garamond"'].map(function(s){return D.fonts.load(s).catch(function(){})}):[];
+     Promise.all(B.map(bild).concat(S)).then(da);setTimeout(da,8000)});
+    </script>
     <p class="satz">Naturverbunden in Wort und Tat erzähle ich <em>Geschichten,</em> die im <em>Herzen</em> <em>wurzeln.</em></p>
   </div>
 </section>
