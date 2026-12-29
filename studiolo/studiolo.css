@@ -37,7 +37,7 @@ h1{font:400 min(8.9vw,24vh)/.95 Hermis,serif;letter-spacing:-.01em;white-space:n
 .weg-bild img,.weg-bild canvas{position:absolute;top:-18%;left:-18%;width:136%;height:136%;max-width:none}.weg-bild.lebt img{visibility:hidden}
 @media(hover:hover){.weg:hover .weg-bild{transform:translateY(-6px) scale(1.07)}.weg:hover .weg-name{color:var(--honig)}}
 .satz{position:absolute;left:var(--pad);right:var(--pad);top:50%;max-width:17em;margin:0 auto;font:400 max(32px,min(5vw,100px))/1.12 Hermis,serif;text-align:center;text-wrap:balance;transform:translateY(-50%);text-shadow:0 2px 34px rgba(13,10,8,.9),0 0 90px rgba(13,10,8,.7),0 0 3px rgba(13,10,8,.6)}
-.satz em{font-style:normal;color:#ffdf9f}.satz .w{transition:opacity .45s}.js .satz .w{opacity:0}.js .satz .w.an{opacity:1}
+.satz em{font-style:normal;color:#ffdf9f}.satz .w{transition:opacity .45s;will-change:opacity}.js .satz .w{opacity:0}.js .satz .w.an{opacity:1}
 
 /* Vier Räume, die ineinander übergehen */
 .raeume{position:relative;height:calc(var(--svh)*620);margin-top:calc(var(--svh)*-200);z-index:2;pointer-events:none}

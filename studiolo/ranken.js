@@ -30,7 +30,7 @@ const bau=()=>{W=halt.clientWidth;H=halt.clientHeight;const W1=satz.querySelecto
  const ml=Math.min(T.l,170*u),mr=Math.min(W-T.r,170*u),ob=Math.max(20*u,T.o-(eng?74:70)*u),un=T.u+(eng?46:52)*u,hm=(T.o+T.u)/2,br=T.r-T.l;
  const links=[[mitte-(w.r-w.l)*.12,fuss+4*u],[mitte-(w.r-w.l)*.42,un+4*u],[T.l+br*.34,un+20*u],[T.l+br*.1,un-2*u],[T.l-ml*.5,T.u-10*u],[T.l-ml*.34,hm],[T.l-ml*.62,T.o+8*u],[T.l-ml*.1,ob+12*u],[T.l+br*.16,ob-14*u],[T.l+br*.33,ob+14*u],[T.l+br*.45,ob-8*u]];
  const rechts=[[mitte+(w.r-w.l)*.12,fuss+4*u],[mitte+(w.r-w.l)*.36,un+8*u],[Math.max(w.r+20*u,T.r-br*.14),un+(eng?26:22)*u],[T.r+mr*.36,T.u-6*u],[T.r+mr*.62,hm+4*u],[T.r+mr*.34,T.o+10*u],[T.r+mr*.2,ob+6*u],[T.r-br*.14,ob-16*u],[T.r-br*.3,ob+12*u],[T.r-br*.42,ob-22*u]];
- const S=[trieb(weich(links),10*u,2.4*u,.75,2.3,1),trieb(weich(rechts),10*u,2.4*u,.85,2.1,1)];
+ const S=[trieb(weich(links),10*u,2.4*u,.75,2.3,1),trieb(weich(rechts),10*u,2.4*u,.85,2.1,1)];S.forEach(T1=>{T1.stamm=1});
  const blatt=(x,y,a,l,t0)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;if(imText(X,Y,3*u)||imText((x+X)/2,(y+Y)/2,2*u))return;L.push({x,y,a,l,t0,n:'abc'[Math.floor(z()*3)],s:z()<.5?-1:1,f:zw(0,6)})};
  const frei=(x,y,r)=>x>r*.35&&x<W-r*.35&&y>r*.6&&y<(still?H:sicht)-r*.3&&!imText(x,y,r*1.02)&&B.every(b=>Math.hypot(b.x-x,b.y-y)>(b.r+r)*.92);
  // Seitentriebe rollen sich ein wie im Rankenwerk der Renaissance und tragen in der Mitte eine Blüte
@@ -41,15 +41,23 @@ const bau=()=>{W=halt.clientWidth;H=halt.clientHeight;const W1=satz.querySelecto
  S.forEach((T1,j)=>{const m=eng?8:9;for(let i=0;i<m;i++){const f=.13+.8*(i+.5*j*.6)/m,o=ort(T1,f);if(rolle(o,zeit(T1,f),folge[nr%folge.length],(i+j)%2?1:-1,zw(62,92)*(eng?.8:1)))nr++}
   const e=ort(T1,.999),n=[j?'dunkel':'pfingst',j?'rosen':'masslieb'].find(n=>B.every(b=>Math.hypot(b.x-e.x,b.y-e.y)>(b.r+GROSS[n]*u*.46)*.8))||'',r=GROSS[n]*u*.5*(eng?.8:.92);if(n)B.push({x:e.x,y:e.y-r*.25,r,n,t0:zeit(T1,1)-.1,a:j?-.25:.2,f:zw(0,6)});
   const k=Math.round(T1.l/(30*u));for(let i=1;i<k;i++){const f=i/k,p=ort(T1,f),sg=i%2?1:-1;blatt(p.x,p.y,p.w+sg*zw(.5,1.05),zw(42,72)*u*(eng?.8:1),zeit(T1,f)+.1)}});
+ leer();
  ENDE=Math.max(...P.map(p=>p.t0+p.dauer),...L.map(l=>l.t0+.7),...B.map(b=>b.t0+.9));neu=true;if(still)t=ENDE;an()};
 // ein Trieb als sich verjüngendes Band: Umriss, Körper, Schattenseite, Lichtkante, Schraffur wie im Kupferstich
 const band=(T,v)=>{const g1=v*T.l,sp=46*u,A=new Path2D,S=new Path2D,Li=new Path2D,Sc=new Path2D,l=[],r=[],m=[];let i=0;for(;i<T.q.length&&T.s[i]<=g1;i++){const b=T.w[i]*.5*(v>=1?1:Math.min(1,(g1-T.s[i])/sp+.08)),q=T.q[i],n=T.N[i];l.push([q[0]+n[0]*b,q[1]+n[1]*b]);r.push([q[0]-n[0]*b,q[1]-n[1]*b]);m.push([q[0]+n[0]*b*.1,q[1]+n[1]*b*.1]);if(b>1.5*u&&i%1===0){Sc.moveTo(q[0]+n[0]*b,q[1]+n[1]*b);Sc.lineTo(q[0]-n[0]*b*(i%3?.05:.45)+n[1]*b*.5,q[1]-n[1]*b*(i%3?.05:.45)-n[0]*b*.5)}}
  if(i<2)return null;l.forEach((p,k)=>k?A.lineTo(p[0],p[1]):A.moveTo(p[0],p[1]));for(let k=r.length-1;k>=0;k--)A.lineTo(r[k][0],r[k][1]);A.closePath();
  l.forEach((p,k)=>k?S.lineTo(p[0],p[1]):S.moveTo(p[0],p[1]));for(let k=m.length-1;k>=0;k--)S.lineTo(m[k][0],m[k][1]);r.forEach((p,k)=>{const x=p[0]*.72+m[k][0]*.28,y=p[1]*.72+m[k][1]*.28;k?Li.lineTo(x,y):Li.moveTo(x,y)});return{A,S,Li,Sc,b:T.w[0]}};
 const farben=[['#1d1109','#cb9f69','rgba(58,31,13,.55)','rgba(255,226,170,.75)'],['#131a0c','#8b9a55','rgba(34,48,20,.55)','rgba(232,238,176,.7)']];
-const mal=(b,a)=>{const F=farben[a];g.lineWidth=Math.max(1.1,1.7*u);g.strokeStyle=F[0];g.stroke(b.A);g.fillStyle=F[1];g.fill(b.A);g.fillStyle=F[2];g.fill(b.S);if(b.b>2.4*u){g.lineWidth=Math.max(.5,.55*u);g.strokeStyle=F[0];g.globalAlpha=.55;g.stroke(b.Sc);g.globalAlpha=1}if(b.b>1.6*u){g.lineWidth=Math.max(.6,.8*u);g.strokeStyle=F[3];g.stroke(b.Li)}};
+const mal=(b,a,g)=>{const F=farben[a];g.lineWidth=Math.max(1.1,1.7*u);g.strokeStyle=F[0];g.stroke(b.A);g.fillStyle=F[1];g.fill(b.A);g.fillStyle=F[2];g.fill(b.S);if(b.b>2.4*u){g.lineWidth=Math.max(.5,.55*u);g.strokeStyle=F[0];g.globalAlpha=.55;g.stroke(b.Sc);g.globalAlpha=1}if(b.b>1.6*u){g.lineWidth=Math.max(.6,.8*u);g.strokeStyle=F[3];g.stroke(b.Li)}};
+// Fertige Triebe stehen auf zwei eigenen Blättern (Wurzeln unter den beiden Hauptranken, Seitentriebe darüber), neu gezeichnet wird nur, was gerade wächst
+const blaetter=[0,1].map(()=>{const e=D.createElement('canvas');return{e,g:e.getContext('2d'),voll:false}});
+const leer=()=>{blaetter.forEach(b=>{b.e.width=b.e.height=1;b.voll=false});P.forEach(T=>{T.drin=false})};
+const dazu=(b,T)=>{if(!b.voll){b.e.width=c.width;b.e.height=c.height;b.g.setTransform(d,0,0,d,0,0);b.voll=true}T.fertig=T.fertig||band(T,1);if(T.fertig)mal(T.fertig,T.art,b.g);T.drin=true};
+const triebe=()=>{if(P.some(T=>T.drin&&t<T.t0+T.dauer))leer();const lege=b=>{if(b.voll)g.drawImage(b.e,0,0,W,H)},waechst=[[],[],[]];
+ for(const T of P){if(T.drin)continue;const v=raus(klemm((t-T.t0)/T.dauer));if(v<=0)continue;if(v>=1&&!T.stamm)dazu(blaetter[T.art],T);else waechst[T.stamm?1:T.art*2].push([T,v])}
+ const zieh=l=>{for(const[T,v]of l){const b=v>=1?T.fertig=T.fertig||band(T,1):band(T,v);if(b)mal(b,T.art,g)}};lege(blaetter[0]);zieh(waechst[0]);zieh(waechst[1]);lege(blaetter[1]);zieh(waechst[2])};
 const zeichne=(jetzt)=>{g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);if(t<=0)return;const weht=still?0:Math.sin(jetzt*.0011);
- for(const T of P){const v=raus(klemm((t-T.t0)/T.dauer));if(v<=0)continue;if(v>=1)T.fertig=T.fertig||band(T,1);const b=v>=1?T.fertig:band(T,v);if(b)mal(b,T.art)}
+ triebe();
  if(!da)return;for(const l of L){const x=klemm((t-l.t0)/.7);if(x<=0)continue;const k=raus(x),q=TEILE[l.n],h=l.l*k,b=h*q[2]/q[3]*1.12*(.25+.75*x);const a=l.a+(1-k)*l.s*.7+(still?0:Math.sin(jetzt*.0012+l.f)*.045);g.save();g.translate(l.x,l.y);g.rotate(a+Math.PI/2);g.scale(l.s,1);g.drawImage(bogen,q[0],q[1],q[2],q[3],-b/2,-h,b,h);g.restore()}
  for(const b of B){const x=klemm((t-b.t0)/.9);if(x<=0)continue;const y=1-x,k=1-y*y*y*(1-1.9*x),q=TEILE[b.n],m=2*b.r/Math.max(q[2],q[3])*k,w=q[2]*m,h=q[3]*m;g.save();g.translate(b.x,b.y);g.rotate(b.a+(KELCH[b.n]?-.5*y*y:-1.5*y*y)+(still?0:Math.sin(jetzt*.0009+b.f)*.05));if(KELCH[b.n])g.scale(.45+.55*Math.min(1,x*1.5),1);g.drawImage(bogen,q[0],q[1],q[2],q[3],-w/2,-h/2,w,h);g.restore()}};
 let nrb=0,neu=true;const sichtbar=()=>still?1:+(satz.style.opacity||1);
