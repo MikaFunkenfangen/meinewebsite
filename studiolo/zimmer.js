@@ -65,6 +65,7 @@ const zeichne=()=>{mal=0;if(!bereit||tot)return; const a=B/Hh,zx=still?0:(window
  // Kamerafahrt: durch die Tür bis vor die Landschaft, die am Ende den ganzen Bildschirm füllt
  const dEnde=Math.min(6.2,.94*LH*f/2,.94*LB*f/2/a),zE=lz+dEnde,cz=z0+(zE-z0)*s,anfangY=a>1?.66:.6,cy=anfangY+(ly-.05-anfangY)*glatt((p-.25)/.75),cx=om*(a>1?.6:1)+((a>1?.62:.2)-om*(a>1?.6:1))*Math.pow(klemm((Z-.05-cz)/(Z-.05-zE+.001)),1.5);
  const frei=Math.max(0,LB/2-(cz-lz)*a/f*1.03),ran=s>.6?1:0,kx=ran?klemm(cx+zx*.035,lx-frei,lx+frei):cx+zx*.035,hf=(cz-lz)/f*1.01,ky=cz<.15&&LH/2>hf?klemm(cy-zy*.02,ly-LH/2+hf,ly+LH/2-hf):cy-zy*.02,dreh=-zx*.018,n=.02,F=40,co=Math.cos(dreh),si=Math.sin(dreh);
+ KAM={x:kx,y:ky,z:cz,d:dreh,f,a};
  const A=f/a,q1=(F+n)/(n-F),q2=2*F*n/(n-F),tX=-(co*kx+si*cz),tZ=-(-si*kx+co*cz);
  const m=[A*co,0,-si*q1,si, 0,f,0,0, A*si,0,co*q1,-co, A*tX,-f*ky,tZ*q1+q2,-tZ];
  const key=[cz.toFixed(4),kx.toFixed(4),ky.toFixed(4),p.toFixed(4),pm.toFixed(4),C.width,C.height].join();if(key!==letzt){letzt=key;
@@ -79,5 +80,5 @@ const zeichne=()=>{mal=0;if(!bereit||tot)return; const a=B/Hh,zx=still?0:(window
    g.bindTexture(g.TEXTURE_2D,tx[e.b]);g.bindBuffer(g.ARRAY_BUFFER,e.v);g.vertexAttribPointer(0,3,g.FLOAT,false,20,0);g.vertexAttribPointer(1,2,g.FLOAT,false,20,12);g.drawArrays(g.TRIANGLES,0,6);if(v){g.disable(g.BLEND);g.depthMask(true)}}}};
 const male=()=>{if(!mal)mal=requestAnimationFrame(zeichne)};
 C.addEventListener('webglcontextlost',e=>{e.preventDefault();tot=true;ohne()});
-window.zimmer={bild(y){if(y>o+h+Hh*1.1)return;p=klemm((y-o)/(h*.6));pm=still?0:klemm((y-o)/h);male()}};
+let KAM=null;window.zimmer={kamera:()=>KAM,bild(y){if(y>o+h+Hh*1.1)return;p=klemm((y-o)/(h*.6));pm=still?0:klemm((y-o)/h);male()}};
 namen.forEach(lade);mass();window.leistung&&leistung.vermessen(()=>{if(C.clientWidth!==B||Math.abs(C.clientHeight-Hh)>2)mass();else{o=T.getBoundingClientRect().top+scrollY;h=T.offsetHeight-Hh}});window.leistung&&leistung.bei.push(mass)})();
