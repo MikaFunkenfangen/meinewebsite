@@ -68,14 +68,10 @@
 .stimme.kurz{width:min(86vw,calc(var(--b)*1.62))}.stimme.kurz blockquote{font-size:1.5em;line-height:1.34}
 .stimme.lang{width:min(90vw,calc(var(--b)*2.6))}.stimme.lang blockquote{columns:2;column-gap:2.4em}.stimme.lang p+p{margin-top:.7em}.stimme.lang p{orphans:2;widows:2}
 
-/* Aufgeschlagenes Buch: Seiten, Papierstapel, Heftfaden, Leinen und Schatten sind ein Bild, gerendert wie ein echter Gegenstand (eigene Zeichnung, links Dürers Akelei).
-   Das Bild ragt um 70 Punkte (unten 110) über die Seitenfläche hinaus. Schmale Bildschirme zeigen ein geheftetes Einzelheft */
-.halt.offen{width:min(88vw,calc(var(--b)*2.1))}
-.offen-buch{position:relative;z-index:0;display:flex;flex-direction:column;justify-content:center;aspect-ratio:2360/1522;padding-left:50%;color:rgba(36,20,9,.94)}
-.offen-buch::before{content:'';position:absolute;z-index:-1;left:-2.966%;right:-2.966%;top:-4.599%;bottom:-7.227%;background:0 0/100% 100% no-repeat;pointer-events:none}
-.nah .offen-buch::before,html:not(.js) .offen-buch::before{background-image:url(bilder/buch-offen.png);background-image:image-set(url(bilder/buch-offen.avif) type('image/avif'),url(bilder/buch-offen.png) type('image/png'))}
-.offen-buch .rechts{padding:1.6em 2.3em 2em 2.5em}
-.offen figcaption{font:400 max(26px,1.6em)/1.1 Hermis,serif;color:#47701c;margin-bottom:.8em}.halt.offen .quote-text{font-size:1.32em;line-height:1.42}
+/* Zitat aus dem Buch: dieselbe durchscheinende Farbfläche wie bei den Stimmen, bewusst kein nachgebautes Buch. Die Zierschrift der Überschrift hält es von den Stimmen auseinander */
+.halt.offen{width:min(86vw,calc(var(--b)*1.9))}
+.offen-buch{color:#fbf6ec;background:rgba(72,22,54,.8);padding:2.7em 3em 3em}.offen .glow-line{color:#f3c9de}
+.offen figcaption{font:400 max(28px,2em)/1.1 Hermis,serif;color:#f3c9de;margin-bottom:.8em}.halt.offen .quote-text{font-size:1.5em;line-height:1.42}
 
 @media(max-width:860px),(orientation:portrait),(max-height:560px){
  /* Lange Stimmen laufen als ein einziges Blatt seitwärts weiter, der Name bleibt dabei stehen */
@@ -83,12 +79,11 @@
 }
 @media(max-width:860px),(orientation:portrait){
  .falte{padding:1.8em 1.5em}.stimme .brief{--leder:3.1em;padding:calc(var(--leder)*.92) calc(var(--leder)*.84)}.stimme .brief::after{width:3.7em;height:3.7em;top:calc(var(--leder)*.9);right:calc(var(--leder)*.9)}.stimme.kurz blockquote{font-size:1.24em}
- .halt.offen{width:min(84vw,calc(var(--b)*1.2))}.offen-buch{aspect-ratio:auto;padding-left:0}.offen-buch .rechts{padding:2em 1.9em 2.4em 1.9em}.offen-buch::before{left:-6.42%;right:-6.42%;top:-6.09%;bottom:-9.57%}.nah .offen-buch::before,html:not(.js) .offen-buch::before{background-image:url(bilder/buch-heft.png);background-image:image-set(url(bilder/buch-heft.avif) type('image/avif'),url(bilder/buch-heft.png) type('image/png'))}.halt.offen .quote-text{font-size:1.2em}
+ .halt.offen{width:min(84vw,calc(var(--b)*1.2))}.offen-buch{padding:1.9em 1.7em 2.1em}.offen figcaption{font-size:1.6em;white-space:nowrap}.halt.offen .quote-text{font-size:1.2em}
 }
 @media(max-height:560px) and (orientation:landscape){
  .falte{min-height:0;padding:20px 26px}.falte .buch-text{font-size:1em}.stimme .brief{--leder:48px;padding:40px 46px}.stimme .brief::after{width:62px;height:62px;top:40px;right:46px}.stimme figcaption{margin-bottom:.6em}.stimme figcaption b{font-size:26px}.stimme.kurz blockquote{font-size:1.2em}
- .offen-buch{aspect-ratio:auto;padding-left:0}.offen-buch .rechts{padding:24px 36px 30px 36px}.offen-buch::before{left:-5.65%;right:-5.65%;top:-15.15%;bottom:-23.81%}.nah .offen-buch::before,html:not(.js) .offen-buch::before{background-image:url(bilder/buch-heft-quer.png);background-image:image-set(url(bilder/buch-heft-quer.avif) type('image/avif'),url(bilder/buch-heft-quer.png) type('image/png'))}.offen figcaption{font-size:22px;margin-bottom:.4em}.halt.offen .quote-text{font-size:1.1em;line-height:1.36}.stimme.lang p{width:19em}
+ .offen-buch{padding:20px 30px 24px}.offen figcaption{font-size:22px;margin-bottom:.4em}.halt.offen .quote-text{font-size:1.1em;line-height:1.36}.stimme.lang p{width:19em}
 }
 /* Schmal: Das Zeichen steht über dem Namen und wandert mit ihm mit, damit es ihn nie berührt */
 @media(max-width:600px){.stimme .brief::after{display:none}.stimme figcaption::before{content:'';display:block;width:3.7em;height:3.7em;margin:0 0 .6em;background:center/contain no-repeat}}
-@media(max-width:600px){.offen-buch::before{left:-9.41%;right:-9.41%;top:-5.65%;bottom:-8.87%}.nah .offen-buch::before,html:not(.js) .offen-buch::before{background-image:url(bilder/buch-heft-hoch.png);background-image:image-set(url(bilder/buch-heft-hoch.avif) type('image/avif'),url(bilder/buch-heft-hoch.png) type('image/png'))}}
