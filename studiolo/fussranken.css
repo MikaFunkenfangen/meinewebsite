@@ -2,10 +2,9 @@
 .fuss.blueht{--fm:max(44px,min(7vw,150px));padding-top:calc(var(--fm)*1.5 + var(--svh)*3)}
 .blueht>*{position:relative;z-index:2}.blueht .fuss-marke{width:max-content;max-width:100%;margin:0 auto}.blueht .fuss-spruch{margin-top:calc(var(--fm)*.62)}
 .blueht>.fuss-ranken{position:absolute;left:0;z-index:1;pointer-events:none;max-width:none}.blueht>.fuss-ranken.vorn{z-index:3}
-/* Zweite Schrift genau über dem Wort: jeder Buchstabe in einem alten Pigment, passend zu seiner Blüte. Kein Neon, nur ein Hauch Kerzenlicht */
-.fuss-licht{position:absolute;top:0;left:0;white-space:nowrap}.fuss-licht i{font-style:normal;color:var(--t);opacity:0;text-shadow:0 0 .5em rgba(214,168,96,.16)}
+/* Zweite Schrift genau über dem Wort: fast einfarbig, jeder Buchstabe nur mit einem Hauch Pigment seiner Blüte. Kein Schein, kein Schatten */
+.fuss-licht{position:absolute;top:0;left:0;white-space:nowrap}.fuss-licht i{font-style:normal;color:var(--t);opacity:0}
 .fuss-licht i.an{opacity:1;animation:aufgluehen 3s ease-out,glimmen var(--z) 3s ease-in-out infinite alternate paused}.zu-sehen .fuss-licht i.an{animation-play-state:running}
 @keyframes aufgluehen{from{opacity:0}}@keyframes glimmen{from{opacity:1}to{opacity:.68}}
 .stufe-2 .fuss-licht i.an{animation:aufgluehen 3s ease-out}
-.m-seite .fuss-licht i{text-shadow:none}
 @media(prefers-reduced-motion:reduce){.fuss-licht i.an{animation:none}}

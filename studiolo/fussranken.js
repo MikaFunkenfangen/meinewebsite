@@ -13,7 +13,7 @@ const BLUETE=['pfingst','boretsch','sonne','dunkel','korn','rosen','tulpe','ster
 // Leuchtschrift: eine zweite, für Vorleseprogramme unsichtbare Schrift genau über der ersten
 const licht=D.createElement('span');licht.className='fuss-licht';licht.setAttribute('aria-hidden','true');const text=marke.textContent.trim();
 const misch=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*k+parseInt(b.substr(i,2),16)*(1-k)).toString(16).padStart(2,'0')).join('');
-const B0=[...text].map((z,i)=>{const e=D.createElement('i');e.textContent=z;const f=FARBE[BLUETE[i%12]];e.style.setProperty('--t',hell?misch(f,'#1f1510',.7):misch(f,'#dcc79c',.5));e.style.setProperty('--z',(7+i*1.7%4).toFixed(2)+'s');licht.append(e);return e});
+const B0=[...text].map((z,i)=>{const e=D.createElement('i');e.textContent=z;const f=FARBE[BLUETE[i%12]];e.style.setProperty('--t',hell?misch(f,'#1f1510',.2):misch(f,'#dcc79c',.2));e.style.setProperty('--z',(7+i*1.7%4).toFixed(2)+'s');licht.append(e);return e});
 marke.append(licht);
 const leinwand=k=>{const c=D.createElement('canvas');c.className='fuss-ranken '+k;c.setAttribute('aria-hidden','true');fuss.append(c);return{c,g:c.getContext('2d')}},hinten=leinwand('hinten'),vorn=leinwand('vorn');
 const bogen=new Image();let da=false;const hole=()=>{if(bogen.src)return;bogen.onload=()=>{da=true;stempeln();neu=true;an()};bogen.onerror=()=>{bogen.onerror=null;bogen.src=ort0+'.png'};bogen.src=ort0+'.avif'};
@@ -41,7 +41,7 @@ const bau=()=>{W=fuss.clientWidth;const fs=parseFloat(getComputedStyle(marke).fo
  const wurzel=(x,y,a,l,w0,t0,dauer,tiefe,fl=0)=>{const q=[[x,y]],st=10*u,n=Math.max(3,Math.round(l/st)),ziel=a;let k=0;for(let i=0;i<n;i++){k=k*.74+zw(-.34,.34)*(tiefe?.6:1);a+=k*.55+(ziel-a)*.17;let X=x+Math.cos(a)*st,Y=y+Math.sin(a)*st;
    if(imText(X,Y,9*u)){const s=x<m?1:-1;let ok=false;for(const da of[.5,.9,1.3,1.7]){const b=a+s*da;X=x+Math.cos(b)*st;Y=y+Math.sin(b)*st;if(!imText(X,Y,9*u)){a=b;ok=true;break}}if(!ok)break}
    if(Y>H-3||X<3||X>W-3)break;x=X;y=Y;q.push([x,y])}if(q.length<3)return;
-  const T=biege(trieb(weich(q),w0,.95*u,t0,dauer,0),fl,Math.max(0,5.5*u-fl));if(tiefe<3){const v=Math.round(T.l/((tiefe?42:34)*u));for(let i=0;i<v;i++){const f=zw(.12,.86),o=ort(T,f);wurzel(o.x,o.y,o.w+(i%2?1:-1)*zw(.45,1),T.l*(1-f)*zw(.35,.6)+15*u,Math.max(.7*u,o.b*.55),zeit(T,f),dauer*.6,tiefe+1+(tiefe?1:0),o.fl);T.fest=Math.max(T.fest,f)}}};
+  const T=biege(trieb(weich(q),w0,.95*u,t0,dauer,0),fl,Math.max(0,7*u-fl));if(tiefe<3){const v=Math.round(T.l/((tiefe?42:34)*u));for(let i=0;i<v;i++){const f=zw(.12,.86),o=ort(T,f);wurzel(o.x,o.y,o.w+(i%2?1:-1)*zw(.45,1),T.l*(1-f)*zw(.35,.6)+15*u,Math.max(.7*u,o.b*.55),zeit(T,f),dauer*.6,tiefe+1+(tiefe?1:0),o.fl);T.fest=Math.max(T.fest,f)}}};
  Z.forEach((k,i)=>{const f=(k.l+k.r)/2,s=(f-m)/(br/2),n=eng?1:2;for(let j=0;j<n;j++){const x=k.l+(k.r-k.l)*(n>1?.24+.52*j:.5),aus=Math.sign(s||1)*Math.pow(Math.abs(s),.8);wurzel(x,grund-fs*.02,Math.PI/2-aus*1.12+zw(-.12,.12),fs*(.55+Math.abs(s)*(eng?2.6:1.9))*zw(.75,1.1),(j?5.4:7.6)*u*(eng?.8:1),.05+Math.abs(s)*.25+j*.12,1.5,j?1:0)}});
  // Seitentriebe rollen sich ein wie im Rankenwerk der Renaissance, in der Mitte sitzt eine Blüte
  const rolle=(o,t0,name,sg,gr)=>{const r=GROSS[name]*u*.5*(eng?.8:1);for(const[s1,k]of[[sg,1],[-sg,1],[sg,.75],[-sg,.75],[sg,.52],[-sg,.52]]){let x=o.x,y=o.y,a=o.w+s1*.5,q=[[x,y]];const n=20,st=gr*k*u/n*3.1;for(let i=0;i<n;i++){a+=s1*(-.07+.46*Math.pow(i/n,1.35));x+=Math.cos(a)*st;y+=Math.sin(a)*st;q.push([x,y])}
@@ -74,7 +74,7 @@ const bau=()=>{W=fuss.clientWidth;const fs=parseFloat(getComputedStyle(marke).fo
  const nf=Math.round(F.l/(40*u));for(let i=1;i<nf;i++){const f=i/nf,p=ort(F,f),v=F.flecht.some(k=>f>k[0]&&f<k[1]);blatt(p.x,p.y,p.w+(i%2?1:-1)*zw(.5,.9),zw(15,23)*u,zeit(F,f)+.1,v?1:0)}
  ENDE=Math.max(...P.map(p=>p.t0+p.dauer),...L.map(l=>l.t0+.7),...B.map(b=>b.t0+.9));leer();grabZuletzt=-9;B0.forEach((e,i)=>{const b=B.find(b=>b.licht===i);e.ab=b?b.t0:1.4+i*.12});if(da)stempeln();neu=true;if(still)t=ENDE;an()};
 // Wind: eine Böe läuft von links nach rechts durchs Bild, dazwischen wird es ruhiger. Liefert -1 bis 1
-let luft=0,grab=0;const wind=(x,y)=>{if(still)return 0;const p=luft*.17-x/(1900*u)+.12*Math.sin(luft*.21),b=Math.pow(.5+.5*Math.sin(p*6.283),2);return (.2+.8*b)*(.42+.58*Math.sin(luft*1.25-x/(210*u)+y/(330*u)))-.12+.1*Math.sin(luft*2.3+x/(80*u))*b};
+let luft=0,grab=0;const KRAFT=1.5,wind=(x,y)=>{if(still)return 0;const p=luft*.17-x/(1900*u)+.12*Math.sin(luft*.21),b=Math.pow(.5+.5*Math.sin(p*6.283),2);return KRAFT*((.2+.8*b)*(.42+.58*Math.sin(luft*1.25-x/(210*u)+y/(330*u)))-.12+.1*Math.sin(luft*2.3+x/(80*u))*b)};
 // Wurzeln: ein langsames Winden, das mit dem Ort wandert; am Buchstaben ruhig, zur Spitze hin stärker
 const regung=T=>{const n=T.q.length,o=new Array(n);if(T.art){for(let i=0;i<n;i++){const p=T.q[i],f=T.fl[i],g=f?wind(p[0],p[1])*f:0;o[i]=f?[p[0]+g,p[1]+Math.abs(g)*.16]:p}}
  else{const k=Math.min(1,grab/4);for(let i=0;i<n;i++){const p=T.q[i],f=T.fl[i]*k;o[i]=[p[0]+f*(Math.sin(p[1]/(30*u)-grab*.62+Math.sin(p[0]/(70*u)))-Math.sin(p[1]/(30*u)+Math.sin(p[0]/(70*u)))*.3),p[1]+f*.55*Math.sin(p[0]/(34*u)+grab*.47)]}}return o};
@@ -101,10 +101,10 @@ const zeichne=()=>{const g=hinten.g,v0=vorn.g;for(const x of[g,v0]){x.setTransfo
  if(grab)grabe();const w=[];for(const T of P){if(T.drin||T.art)continue;const v=raus(klemm((t-T.t0)/T.dauer));if(v>=1)dazu(T);else if(v>0)w.push([T,v])}
  if(lage.voll)g.drawImage(lage.e,0,0,W,H);for(const[T,v]of w){const b=band(T,v);if(b)mal(b,0,g,0)}
  for(const T of P)if(T.art){const v=raus(klemm((t-T.t0)/T.dauer));if(v>0){const b=band(T,v);if(b)mal(b,1,g,1)}}
- for(const T of P)if(T.flecht){const v=raus(klemm((t-T.t0)/T.dauer));for(const[a,b]of T.flecht)if(v>a){const x=band(T,v,a,b);if(x)mal(x,1,v0,1)}}
+ for(const T of P)if(T.flecht){const v=raus(klemm((t-T.t0)/T.dauer));for(const[a,b]of T.flecht)if(v>a){const x=band(T,v,a,b);if(x)mal(x,1,v0,0)/* ohne Schatten auf den Buchstaben */}}
  if(!da)return;const weht=still?0:1;
  for(const l of L){const x=klemm((t-l.t0)/.7);if(x<=0)continue;const k=raus(x),q=TEILE[l.n],h=l.l*k,b=h*q[2]/q[3]*1.14*(.25+.75*x),m=wind(l.x,l.y),a=l.a+(1-k)*l.s*.7+weht*Math.sin(luft*2.1+l.f)*(.035+.06*Math.abs(m))+m*.13*-Math.sin(l.a),G=l.e?v0:g;G.save();G.translate(l.x+m*l.fl,l.y+Math.abs(m*l.fl)*.16);G.rotate(a+Math.PI/2);G.scale(l.s,1);G.drawImage(bogen,q[0],q[1],q[2],q[3],-b/2,-h,b,h);G.restore()}
- for(const b of B){const x=klemm((t-b.t0)/.9);if(x<=0||!b.bild)continue;const y=1-x,k=1-y*y*y*(1-1.9*x),j=b.fuss||0,m=wind(b.x,b.y+j);v0.save();v0.translate(b.x+m*b.fl,b.y+j+Math.abs(m*b.fl)*.16);v0.rotate(b.a+(KELCH[b.n]?-.5*y*y:-1.5*y*y)+weht*Math.sin(luft*1.4+b.f)*.03+m*.17);v0.scale(k*(KELCH[b.n]?.45+.55*Math.min(1,x*1.5):1),k);v0.drawImage(b.bild,-b.w/2,-b.h/2-j,b.w,b.h);v0.restore()}};
+ for(const b of B){const x=klemm((t-b.t0)/.9);if(x<=0||!b.bild)continue;const y=1-x,k=1-y*y*y*(1-1.9*x),j=b.fuss||0,m=wind(b.x,b.y+j);v0.save();v0.translate(klemm(b.x+m*b.fl,b.r*1.03,W-b.r*1.03),b.y+j+Math.abs(m*b.fl)*.16);v0.rotate(b.a+(KELCH[b.n]?-.5*y*y:-1.5*y*y)+weht*Math.sin(luft*1.4+b.f)*.03+m*.17);v0.scale(k*(KELCH[b.n]?.45+.55*Math.min(1,x*1.5):1),k);v0.drawImage(b.bild,-b.w/2,-b.h/2-j,b.w,b.h);v0.restore()}};
 // Fertig gewachsen: weiter wehen und graben, mit weniger Bildern je Sekunde; auf schwachen Geräten noch sparsamer
 let zuletzt=0,kosten=0;const lauf=jetzt=>{const dt=Math.min(.05,(jetzt-lief)/1000);lief=jetzt;if(los&&da)t=klemm(t+dt,0,ENDE);const fertig=t>=ENDE&&da,s=stufe();luft+=dt;if(fertig&&!still)grab+=dt;B0.forEach(e=>{if(!e.an&&t>=e.ab){e.an=true;e.classList.add('an')}});
  const takt=Math.max(fertig?[30,38,62][s]:s?30:0,kosten*3);if(neu||t>0&&jetzt-zuletzt>=takt-4){neu=false;zuletzt=jetzt;const a=performance.now();zeichne();kosten=kosten*.9+(performance.now()-a)*.1}
