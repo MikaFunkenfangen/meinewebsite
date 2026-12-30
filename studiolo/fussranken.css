@@ -1,0 +1,11 @@
+/* Blühende Fußzeile (fussranken.js): Platz für Blumen über und Wurzeln unter dem Wort; Ranken hinter und vor der Schrift */
+.fuss.blueht{--fm:max(44px,min(7vw,150px));padding-top:calc(var(--fm)*1.5 + var(--svh)*3)}
+.blueht>*{position:relative;z-index:2}.blueht .fuss-marke{width:max-content;max-width:100%;margin:0 auto}.blueht .fuss-spruch{margin-top:calc(var(--fm)*.62)}
+.blueht>.fuss-ranken{position:absolute;left:0;z-index:1;pointer-events:none;max-width:none}.blueht>.fuss-ranken.vorn{z-index:3}
+/* Leuchtschrift: liegt deckungsgleich über dem Wort, jeder Buchstabe in der Farbe seiner Blüte */
+.fuss-licht{position:absolute;top:0;left:0;white-space:nowrap}.fuss-licht i{font-style:normal;color:var(--t);opacity:0;text-shadow:0 0 .03em var(--f),0 0 .2em var(--f)}
+.fuss-licht i.an{opacity:.72;animation:aufgluehen 2.2s ease-out,glimmen var(--z) 2.2s ease-in-out infinite alternate paused}.zu-sehen .fuss-licht i.an{animation-play-state:running}
+@keyframes aufgluehen{0%{opacity:0}45%{opacity:1}100%{opacity:.72}}@keyframes glimmen{from{opacity:.72}to{opacity:.24}}
+.stufe-2 .fuss-licht i.an{animation:aufgluehen 2.2s ease-out}
+.m-seite .fuss-licht i{text-shadow:0 0 .22em var(--f)}
+@media(prefers-reduced-motion:reduce){.fuss-licht i.an{animation:none}}
