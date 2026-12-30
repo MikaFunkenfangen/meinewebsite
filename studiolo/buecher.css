@@ -56,7 +56,9 @@
 .kol-halt>*{position:relative}
 .kol-blatt{overflow:hidden;contain:paint;position:absolute!important;top:0;right:0;bottom:0;left:0;background:var(--himmel) radial-gradient(90% 80% at 50% 46%,rgba(255,255,255,.6),rgba(255,255,255,0));}
 .kol-pflanze{position:absolute!important;pointer-events:none}.kol-pflanze img{width:100%;height:auto}
-.p-akelei{width:min(27vw,calc(var(--svh)*54));left:-6vw;bottom:-8%}.p-iris{width:min(25vw,calc(var(--svh)*46));right:1vw;top:8%}
+.p-akelei{width:min(27vw,calc(var(--svh)*54));left:-6vw;bottom:-8%}
+/* Dürers Blatt schneidet das lange Laub und den Stängel ab: gespiegelt und bündig wächst beides aus dem Rand heraus */
+.p-iris{height:70%;right:-2px;bottom:-1.5%}.kol-pflanze.p-iris img{width:auto;height:100%;max-width:none;transform:scaleX(-1)}
 .kol-kopf{width:min(74%,1900px);margin:0 auto}
 .kolumnen h2{font:400 max(64px,min(12.6vw,20.5vh,400px))/.9 Hermis,serif;text-align:center;letter-spacing:-.01em;will-change:transform}
 .kolumnen .kolumnen-sub{text-align:center;margin-top:.5em;font-size:calc(var(--fs)*1.2)}
