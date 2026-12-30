@@ -15,12 +15,14 @@ const wald=D.createElement('div');wald.className='baeume';ferne.after(wald);let 
 // Jeder Baum wird schon weit vorher fertig entpackt auf eine eigene Leinwand gelegt, einer nach dem anderen: so stockt nichts, wenn er auftaucht
 const hol=async()=>{geholt=true;const klein=Math.min(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)<850||leistung.stufe>0,V={};
  for(const [n,a] of A.map((a,n)=>[n,a]).reverse()){if(!dabei(n))continue;const q=P+a.b+(klein||a.d>1?'-klein':'')+'.avif';
-  try{const b=V[q]||(V[q]=await fetch(q).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b))),k=D.createElement('canvas');k.width=b.width;k.height=b.height;k.getContext('2d').drawImage(b,0,0);a.i=k;wald.append(k);wald.prepend(...A.filter(x=>x.i).map(x=>x.i));stell();a.da=true;a.zart=null;sig='';await new Promise(f=>setTimeout(f,60))}catch(e){}}
+  try{const b=V[q]||(V[q]=await fetch(q).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b))),k=D.createElement('canvas');k.width=b.width;k.height=b.height;k.getContext('2d').drawImage(b,0,0);a.i=k;wald.append(k);wald.prepend(...A.filter(x=>x.i).map(x=>x.i));stell();a.da=true;a.zart=0;sig='';await new Promise(f=>setTimeout(f,60))}catch(e){}}
  for(const q in V)V[q].close&&V[q].close()};
 const dabei=n=>viele>7||n>=8-viele&&n!==3;
 const wahl=()=>{viele=[8,6,4][leistung.stufe];sig=''};leistung.bei.push(wahl);wahl();
 // jeder Baum liegt in seiner größten Größe bereit und wird nur verschoben und skaliert
-const stell=()=>{A.forEach(a=>{const m=hoch&&a.m||a;a.X=m.x*(hoch?H*.62:Math.max(B,H*1.25));a.H=m.h*H;a.w=a.H*a.q;a.G=m.g||a.g;a.S=a.um?1-a.s:a.s;a.gross=(a.i?a.i.height:1000)/Math.min(devicePixelRatio||1,2)/a.H;if(a.i){a.i.style.width=a.w*a.gross+'px';a.i.style.height=a.H*a.gross+'px'}});sig=''};
+const stell=()=>{A.forEach(a=>{const m=hoch&&a.m||a;a.X=m.x*(hoch?H*.62:Math.max(B,H*1.25));a.H=m.h*H;a.w=a.H*a.q;a.G=m.g||a.g;a.S=a.um?1-a.s:a.s;a.gross=(a.i?a.i.height:1000)/Math.min(devicePixelRatio||1,2)/a.H;
+  // Bis zur Vergrößerung a.aus ist der Baum ganz am Bildrand vorbei: a.weg ist der Bogen zur Seite, der dafür zum geraden Näherkommen dazukommt
+  const l=a.X<0?-1:1,innen=l>0?a.X-a.w*a.S:-a.X-a.w*(1-a.S);a.aus=Math.max(1.8,Math.min(3.2,1.9*a.gross));a.weg=l*Math.max(0,B*.6-innen*a.aus);if(a.i){a.i.style.width=a.w*a.gross+'px';a.i.style.height=a.H*a.gross+'px'}});sig=''};
 U.bei.push({messen(h){B=innerWidth;H=$('.welt-halt').offsetHeight;hoch=B<H;cx=B*(hoch?.5:.52);
   const iw=B*1.1,ih=H*1.16,q=hoch?1296/2000:1.5,dh=Math.max(ih,iw/q);hor=(ih-dh)*(hoch?.4:.3)+dh*(hoch?.785:.875);
   o0=lage(gruen)-h*.45;mitte=h*1.6;ende=Math.max(h,lage(welt)+welt.offsetHeight-h*1.1-o0-mitte);stell();gemessen=true},
@@ -31,7 +33,7 @@ U.bei.push({messen(h){B=innerWidth;H=$('.welt-halt').offsetHeight;hoch=B<H;cx=B*
   const T=bild.style.transform,s=c.toFixed(5)+T+an+U.zx.toFixed(3);if(s===sig)return;sig=s;
   const m=/\(([-\d.]+)px, ?([-\d.]+)px/.exec(T)||[0,0,0],X=cx+ +m[1]*.6-U.zx*B*.004,Y=hor+ +m[2],k=1+c*(hoch?.42:.36);
   ferne.style.transform=`translate3d(${(X*(1-k)).toFixed(2)}px,${(Y*(1-k)).toFixed(2)}px,0) scale(${k.toFixed(5)})`;wald.style.opacity=an;
-  A.forEach((a,n)=>{if(!a.da)return;const r=1-c/a.d,k=r>.02?1/r:99,w=a.w*k,x=X+(a.X-U.zx*B*.012)*k-w*a.S,v=dabei(n)&&k<9&&x<B&&x+w>0;if(v!==a.v){a.v=v;a.i.style.visibility=v?'inherit':'hidden'}if(!v)return;
-   const g=k/a.gross,zart=g>Math.max(1.65,1.5/a.gross);if(zart!==a.zart){a.zart=zart;a.i.style.opacity=zart?0:1} // zu nah hieße unscharf: vorher sanft auflösen
+  A.forEach((a,n)=>{if(!a.da)return;const r=1-c/a.d,k=r>.02?1/r:99,w=a.w*k,x=X+(a.X-U.zx*B*.012)*k+a.weg*Math.pow(Math.max(0,k-1)/(a.aus-1),1.6)-w*a.S,v=dabei(n)&&x<B&&x+w>0;if(v!==a.v){a.v=v;a.i.style.visibility=v?'inherit':'hidden'}if(!v)return;
+   const g=k/a.gross;if(!a.zart){a.zart=1;a.i.style.opacity=1} // ausgeblendet wird nie: ein Baum verschwindet nur über den Rand
    a.i.style.transform=`translate3d(${(a.um?x+w:x).toFixed(2)}px,${(Y+a.G*H*k-a.H*k*a.f).toFixed(2)}px,0) scale(${(a.um?-g:g).toFixed(5)},${g.toFixed(5)})`})}});
 })();
