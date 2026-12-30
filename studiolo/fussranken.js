@@ -10,11 +10,14 @@ const KELCH={tulpe:1,dunkel:1,knospe:1,pfingst:1},GROSS={tulpe:112,pfingst:120,d
 const FARBE=hell?{pfingst:'#8d3f45',boretsch:'#345070',sonne:'#8a6420',dunkel:'#7d2a2c',korn:'#2f5561',rosen:'#8f4d2b',tulpe:'#852f36',stern:'#345070',masslieb:'#8a3a34',knospe:'#8d3f45'}
  :{pfingst:'#a65a48',boretsch:'#5f7c86',sonne:'#c08a35',dunkel:'#9c4636',korn:'#6f8468',rosen:'#b07040',tulpe:'#9f4a3b',stern:'#5f7c86',masslieb:'#a8553f',knospe:'#a65a48'};
 const BLUETE=['pfingst','boretsch','sonne','dunkel','korn','rosen','tulpe','stern','masslieb','sonne','boretsch','knospe'];
-// Leuchtschrift: eine zweite, für Vorleseprogramme unsichtbare Schrift genau über der ersten
+// Das Wort gibt es sichtbar nur einmal, Buchstabe für Buchstabe. Für Vorleseprogramme bleibt es als Ganzes im Text
+const ganz=D.createElement('span');ganz.className='fuss-ganz';
 const licht=D.createElement('span');licht.className='fuss-licht';licht.setAttribute('aria-hidden','true');const text=marke.textContent.trim();
 const misch=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*k+parseInt(b.substr(i,2),16)*(1-k)).toString(16).padStart(2,'0')).join('');
-const B0=[...text].map((z,i)=>{const e=D.createElement('i');e.textContent=z;const f=FARBE[BLUETE[i%12]];e.style.setProperty('--t',hell?misch(f,'#1f1510',.2):misch(f,'#dcc79c',.2));e.style.setProperty('--z',(7+i*1.7%4).toFixed(2)+'s');licht.append(e);return e});
-marke.append(licht);
+const B0=[...text].map((z,i)=>{const e=D.createElement('i');e.textContent=z;const f=FARBE[BLUETE[i%12]];e.style.setProperty('--t',hell?misch(f,'#1f1510',.2):misch(f,'#dcc79c',.2));licht.append(e);return e});
+ganz.textContent=text;marke.textContent='';marke.append(ganz,licht);
+// Einzelne Buchstaben verlieren die feinen Abstände der Schrift (Unterschneidung), hier kommen sie wieder dazu
+const abstand=fs=>{const g=D.createElement('canvas').getContext('2d'),b=x=>g.measureText(x).width;g.font=getComputedStyle(marke).font;B0.forEach((e,i)=>{if(i)e.style.marginLeft=((b(text[i-1]+text[i])-b(text[i-1])-b(text[i]))/fs).toFixed(4)+'em'})};
 const leinwand=k=>{const c=D.createElement('canvas');c.className='fuss-ranken '+k;c.setAttribute('aria-hidden','true');fuss.append(c);return{c,g:c.getContext('2d')}},hinten=leinwand('hinten'),vorn=leinwand('vorn');
 const bogen=new Image();let da=false;const hole=()=>{if(bogen.src)return;bogen.onload=()=>{da=true;stempeln();neu=true;an()};bogen.onerror=()=>{bogen.onerror=null;bogen.src=ort0+'.png'};bogen.src=ort0+'.avif'};
 let keim=1;const z=()=>{keim=keim*48271%2147483647;return keim/2147483647},zw=(a,b)=>a+z()*(b-a),klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),raus=x=>1-(1-x)*(1-x);
@@ -25,7 +28,7 @@ const biege=(T,a,b)=>{T.fl=T.s.map(v=>a+b*Math.pow(v/T.l,1.5));return T};
 const trieb=(q,w0,w1,t0,dauer,art,ebene=0)=>{const n=q.length,s=[0];for(let i=1;i<n;i++)s.push(s[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));const l=s[n-1]||1,N=q.map((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(n-1,i+1)],x=b[0]-a[0],y=b[1]-a[1],h=Math.hypot(x,y)||1;return[-y/h,x/h]}),kn=zw(0,6);
  const w=s.map(v=>{const f=v/l;return(w0+(w1-w0)*Math.pow(f,.72))*(1+(art?.05:.17)*Math.sin(v/(17*u)+kn)*(1-f))}),T={q,N,s,l,w,t0,dauer,art,ebene,kn,drin:false,fest:0};biege(T,0,0);P.push(T);return T};
 const zeit=(T,f)=>T.t0+T.dauer*(1-Math.sqrt(1-f)),ort=(T,f)=>{let i=0;while(i<T.s.length-2&&T.s[i]<f*T.l)i++;const a=T.q[i],b=T.q[i+1];return{x:a[0],y:a[1],w:Math.atan2(b[1]-a[1],b[0]-a[0]),b:T.w[i],fl:T.fl[i],i}};
-const bau=()=>{W=fuss.clientWidth;const fs=parseFloat(getComputedStyle(marke).fontSize);if(!W)return;u=klemm(fs/84,.62,1.8);oben=buch?Math.round(64*u):0;H=fuss.clientHeight+oben;d=Math.min(devicePixelRatio||1,W<700?2:[2,1.25,1][stufe()]);
+const bau=()=>{W=fuss.clientWidth;const fs=parseFloat(getComputedStyle(marke).fontSize);if(!W)return;abstand(fs);u=klemm(fs/84,.62,1.8);oben=buch?Math.round(64*u):0;H=fuss.clientHeight+oben;d=Math.min(devicePixelRatio||1,W<700?2:[2,1.25,1][stufe()]);
  for(const k of[hinten,vorn]){k.c.width=Math.round(W*d);k.c.height=Math.round(H*d);k.c.style.cssText=`width:${W}px;height:${H}px;top:${-oben}px`}
  // erst jetzt messen: Eine kleinere Leinwand kann am Seitenende die Seite verschieben
  const h=fuss.getBoundingClientRect(),R=e=>{const r=e.getBoundingClientRect();return{l:r.left-h.left,r:r.right-h.left,o:r.top-h.top+oben,u:r.bottom-h.top+oben}};

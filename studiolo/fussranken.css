@@ -2,9 +2,7 @@
 .fuss.blueht{--fm:max(44px,min(7vw,150px));padding-top:calc(var(--fm)*1.5 + var(--svh)*3)}
 .blueht>*{position:relative;z-index:2}.blueht .fuss-marke{width:max-content;max-width:100%;margin:0 auto}.blueht .fuss-spruch{margin-top:calc(var(--fm)*.62)}
 .blueht>.fuss-ranken{position:absolute;left:0;z-index:1;pointer-events:none;max-width:none}.blueht>.fuss-ranken.vorn{z-index:3}
-/* Zweite Schrift genau über dem Wort: fast einfarbig, jeder Buchstabe nur mit einem Hauch Pigment seiner Blüte. Kein Schein, kein Schatten */
-.fuss-licht{position:absolute;top:0;left:0;white-space:nowrap}.fuss-licht i{font-style:normal;color:var(--t);opacity:0}
-.fuss-licht i.an{opacity:1;animation:aufgluehen 3s ease-out,glimmen var(--z) 3s ease-in-out infinite alternate paused}.zu-sehen .fuss-licht i.an{animation-play-state:running}
-@keyframes aufgluehen{from{opacity:0}}@keyframes glimmen{from{opacity:1}to{opacity:.68}}
-.stufe-2 .fuss-licht i.an{animation:aufgluehen 3s ease-out}
-@media(prefers-reduced-motion:reduce){.fuss-licht i.an{animation:none}}
+/* Das Wort steht nur einmal da: jeder Buchstabe färbt sich mit einem Hauch Pigment seiner Blüte. Kein Schein, kein Schatten */
+.fuss-ganz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fuss-licht{white-space:nowrap;font-kerning:none}.fuss-licht i{font-style:normal;transition:color 3s ease-out}.fuss-licht i.an{color:var(--t)}
+@media(prefers-reduced-motion:reduce){.fuss-licht i{transition:none}}
