@@ -208,11 +208,14 @@ html:not(.js) .legal-content{display:block}
 .ruhig .satz{left:0;right:0;max-width:none;padding:calc(var(--svh)*26) var(--pad);background:url(bilder/land.jpg) 50% 45%/cover}.ruhig .ersatz{height:calc(var(--svh)*100)}
 /* ohne JavaScript: keine leere Fläche unter dem Einzug, keine Zeichen für fehlende Bilder */
 html:not(.js) .einzug{height:calc(var(--svh)*100)}html:not(.js) .buch img:not([src]){visibility:hidden}
-/* Kleiner Pfeil „hier geht es weiter“ (weiter.js) */
-.weiter{position:fixed;z-index:40;left:50%;bottom:calc(env(safe-area-inset-bottom) + max(4px,var(--svh)*1));width:60px;height:max(44px,min(3.4vw,76px));margin-left:-30px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;-webkit-tap-highlight-color:transparent}
-.weiter.da{opacity:1;visibility:visible;transition:opacity 1.1s}
-.weiter span{display:block}.weiter.da span{animation:sinken 1.7s cubic-bezier(.45,0,.55,1) infinite alternate}.weiter svg{display:block;height:max(28px,min(2.6vw,58px));width:auto;fill:none;stroke:#ffe3ac;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(255,205,130,.75)) drop-shadow(0 0 3px rgba(13,10,8,.9))}
+/* Goldener Pfeil „hier geht es weiter“ (weiter.js), auf allen Seiten */
+:root{--pfeil:max(28px,min(2.6vw,4.4vh,56px))}
+.weiter{position:fixed;z-index:40;left:50%;bottom:calc(env(safe-area-inset-bottom) + max(3px,var(--svh)*.8));width:22px;height:calc(var(--pfeil) + 10px);margin-left:-11px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s,transform .9s cubic-bezier(.5,0,.2,1);-webkit-tap-highlight-color:transparent}
+.weiter::before{content:'';position:absolute;top:-6px;bottom:0;left:-17px;right:-17px}.weiter.rand::before{right:0;left:-8px}.weiter.rand{transform:translateX(calc(50vw - 11px - max(0px,var(--pad)*.5 - 11px)))}
+.weiter.da{opacity:1;visibility:visible;transition:opacity .8s,transform .9s cubic-bezier(.5,0,.2,1)}.weiter.da.ruht{opacity:.35}
+.weiter span{display:block}.weiter.da span{animation:sinken 1.7s cubic-bezier(.45,0,.55,1) infinite alternate}.weiter.da.ruft span{animation:rufen 2.6s cubic-bezier(.45,0,.55,1) infinite}
+.weiter svg{display:block;height:var(--pfeil);width:auto;overflow:visible;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,205,110,.85))}.weiter .saum{stroke:#2a1606;stroke-width:5.6}
 @keyframes sinken{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
-.js:not(.ruhig) .titel{padding-bottom:calc(max(44px,min(3.4vw,76px)) + max(10px,var(--svh)*1.8))}
-.ruhig .weiter{position:static;margin:8px auto -8px}
-@media(max-height:620px){.weiter{height:32px;width:48px;margin-left:-24px;bottom:calc(env(safe-area-inset-bottom) + 1px)}.weiter svg{height:21px}.js:not(.ruhig) .titel{padding-bottom:36px}}
+@keyframes rufen{0%,48%,100%{transform:translateY(-3px)}14%{transform:translateY(5px) scale(1.1)}28%{transform:translateY(-3px)}40%{transform:translateY(4px)}}
+.js .titel{padding-bottom:calc(var(--pfeil) + 16px + var(--svh)*1.8)}
+@media(max-height:620px){:root{--pfeil:21px}.weiter{height:32px;bottom:calc(env(safe-area-inset-bottom) + 1px)}.js .titel{padding-bottom:36px}}
