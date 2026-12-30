@@ -6,7 +6,11 @@ const R=$$('.reise').map(e=>{const r={e,buehne:$('.reise-halt',e),bahn:$('.bahn'
  r.P=$$('.halt',e).map(h=>({h,v:+h.style.getPropertyValue('--v')||0,innen:$('.holz',h),F:$$('.falte',h).map(e=>({e,x:0,b:1,w:-1})),N:h.matches('.lang')?$('figcaption',h):null,nx:-1,x:0,b:0,y:0,fern:null,da:false}));
  if(!fest)return r;e.classList.add('fest');
  r.P.forEach(p=>{
-  if(p.h.classList.contains('worte')){const T=[],q=$('.quote-text',p.h),w=D.createTreeWalker(q,4);while(w.nextNode())T.push(w.currentNode);T.forEach(n=>{const f=D.createDocumentFragment();n.data.split(/(\s+)/).forEach(s=>{if(!s.trim())f.append(s);else{const k=D.createElement('span');k.className='wort';k.textContent=s;f.append(k)}});n.replaceWith(f)});p.W=$$('.wort',q);p.w=-1}});
+  const worte=(q,k0)=>{const T=[],w=D.createTreeWalker(q,4);while(w.nextNode())T.push(w.currentNode);T.forEach(n=>{const f=D.createDocumentFragment(),eigen=n.parentNode===q;n.data.split(/(\s+)/).forEach(s=>{if(!s.trim())f.append(s);else{const k=D.createElement('span');k.className='wort'+(k0&&eigen&&/^[^-]*\p{L}[^-]*$/u.test(s)?k0:'');k.textContent=s;f.append(k)}});n.replaceWith(f)});return $$('.wort',q)};
+  if(p.h.classList.contains('stimme')){p.S=$$('blockquote p',p.h).map(e=>({e,W:worte(e,' steigt'),w:0,x:0}));
+   // Der Name wird in Buchstaben zerlegt; Vorleseprogramme bekommen ihn am Stück
+   const b=$('figcaption b',p.h),t=b.textContent;let n=0;b.innerHTML='<span class="vorlesen"></span><span aria-hidden="true"></span>';b.firstChild.textContent=t;t.split(' ').forEach((s,i)=>{if(i)b.lastChild.append(' ');const k=D.createElement('span');k.className='name';[...s].forEach(c=>{const z=D.createElement('i');z.textContent=c;z.style.setProperty('--n',n++);k.append(z)});b.lastChild.append(k)})}
+  if(p.h.classList.contains('worte')){const q=$('.quote-text',p.h);p.W=worte(q,'');p.w=-1}});
  return r});
 if(fest)R.forEach(r=>{const e=r.e;
  // Wischen und Ziehen
@@ -25,7 +29,7 @@ const ziel=(r,p)=>klemm(p.b>r.B*.92?p.x-r.B*.06:p.x+p.b/2-r.B/2,0,r.weg); // bre
 if(fest)U.bei.push({messen(H){R.forEach(r=>{const B=r.B=r.buehne.clientWidth,luft=H*(H<560?.07:.09),platz=H-luft-Math.max(70,H*.11);
   // Passt ein Blatt nicht auf den Schirm, werden alle ein wenig kleiner
   let k=1;r.bahn.style.setProperty('--k',1);for(let i=0;i<6;i++){const m=Math.max(...r.P.map(p=>p.h.offsetHeight));if(m<=platz)break;k=Math.max(.78,k*Math.max(.9,platz/m));r.bahn.style.setProperty('--k',k.toFixed(3));if(k<=.78)break}
-  r.P.forEach(p=>{p.x=p.h.offsetLeft;p.b=p.h.offsetWidth;const o=p.h.offsetTop,frei=Math.max(0,platz-p.h.offsetHeight);p.y=luft+frei/2*(1+p.v*.72)-o;p.fern=null;p.breit=p.b>B*.92;p.F.forEach(f=>{f.x=f.e.offsetLeft;f.b=f.e.offsetWidth;f.w=-1});if(p.N){p.nx=-1;p.nr=p.N.offsetLeft;p.nw=Math.max(0,p.N.parentNode.offsetWidth-p.N.offsetWidth-p.nr*2)}});
+  r.P.forEach(p=>{p.x=p.h.offsetLeft;p.b=p.h.offsetWidth;const o=p.h.offsetTop,frei=Math.max(0,platz-p.h.offsetHeight);p.y=luft+frei/2*(1+p.v*.72)-o;p.fern=null;p.breit=p.b>B*.92;if(p.S)p.S.forEach(q=>{let e=q.W[0],x=0;while(e&&e!==p.h){x+=e.offsetLeft;e=e.offsetParent}q.x=x});p.F.forEach(f=>{f.x=f.e.offsetLeft;f.b=f.e.offsetWidth;f.w=-1});if(p.N){p.nx=-1;p.nr=p.N.offsetLeft;p.nw=Math.max(0,p.N.parentNode.offsetWidth-p.N.offsetWidth-p.nr*2)}});
   r.weg=Math.max(1,r.bahn.scrollWidth-B);r.hub=H<560&&B>H?.3:B>H?.42:.58;const h=Math.round(H+r.weg*r.hub)+'px';if(r.e.style.height!==h)r.e.style.height=h;r.oben=lage(r.e);r.x=-1;r.alt=-1})},
  lauf(t,y,H){R.forEach(r=>{if(!r.zieht&&Math.abs(r.v)>.3){hin(y+r.v*r.hub);r.v*=.94;if(y<=r.oben||y>=r.oben+r.weg*r.hub)r.v=0}
   if(y+H<r.oben||y>r.oben+r.weg*r.hub+H)return;const B=r.B,s=klemm((y-r.oben)/r.hub,0,r.weg);if(r.x<0)r.x=s;const d=s-r.x;r.x=Math.abs(d)<.3?s:r.x+d*(r.zieht?.5:.17);
@@ -44,5 +48,6 @@ if(fest)U.bei.push({messen(H){R.forEach(r=>{const B=r.B=r.buehne.clientWidth,luf
    if(p.N){const n=Math.round(klemm(-l,0,p.nw));if(n!==p.nx){p.nx=n;p.N.style.transform=n?`translate3d(${n}px,0,0)`:''}}
    if(p.innen)p.innen.style.setProperty('--px',(m*-7).toFixed(2)+'%');
    if(!p.da&&l<B*.88&&vor<.6){p.da=true;p.h.classList.add('da')}
+   if(p.S)p.S.forEach(q=>{const n=Math.round(klemm(((B-l-q.x)/B-.06)/.38)*klemm((1-vor)/.75)*q.W.length);for(;q.w<n;q.w++)q.W[q.w].classList.add('da')});
    if(p.W){const n=Math.round(klemm(((B-l)/B-.12)/.55)*klemm((1-vor)/.75)*p.W.length);if(n>p.w){for(let i=Math.max(0,p.w);i<n;i++)p.W[i].classList.add('da');p.w=n}}})})}});
 })();
