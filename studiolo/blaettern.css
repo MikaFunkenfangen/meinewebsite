@@ -16,7 +16,7 @@
 @supports(overflow:clip){.reise.fest .reise-halt{overflow:clip}}
 .reise.fest .bahn{height:100%;min-height:0;padding-top:0;padding-bottom:0;will-change:transform}
 .land-halt picture{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform}
-.reise.fest .halt{will-change:transform}.reise.fest .halt.fern{visibility:hidden}
+.reise.fest .halt,.reise.fest .falte{will-change:transform}.reise.fest .halt.fern{visibility:hidden}
 .reise.fest .holz img{transform:scale(1.14) translate3d(var(--px,0),0,0)}
 .reise.zieht,.reise.zieht *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
 /* Worte kommen nacheinander aufs Papier */
@@ -38,21 +38,35 @@
 /* Drei Textarten, drei Gegenstände: Buchtext = helles Faltblatt, Zitat aus dem Buch = aufgeschlagenes Buch, Stimmen = je Person ein dunkles Blatt mit dem Namen zuerst */
 .halt.falt,.halt.lang{width:auto;scroll-snap-align:start}
 .falt{display:flex;align-items:stretch;margin-right:max(0px,3vw)}
-.falte{--falz:0;position:relative;flex:none;width:min(80vw,var(--b));display:flex;flex-direction:column;justify-content:center;min-height:min(calc(var(--svh)*56),24em);padding:2.4em 1.9em;color:#1f1510;background:#f4eddd linear-gradient(90deg,rgba(120,92,56,.3),rgba(120,92,56,.07) 9%,rgba(255,253,245,.5) 45%,rgba(255,253,245,0));box-shadow:0 26px 60px -22px rgba(30,24,16,.65);transform-origin:0 50%}
-.falte:nth-child(even){background:#ebe2cd linear-gradient(270deg,rgba(120,92,56,.3),rgba(120,92,56,.07) 9%,rgba(255,253,245,.35) 55%,rgba(255,253,245,0))}
-.falte::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:#3a2a18;opacity:calc(var(--falz)*.55);pointer-events:none}
+/* Leporello aus handgeschöpftem Bütten (eigene Zeichnung: Rippung, Fasern, Schöpfrand, Schatten der Falze). blaettern.js faltet es im Zickzack, jede Seite hängt an der vorigen.
+   Die Bilder kommen erst, wenn das Buch in die Nähe rückt (.nah aus unterseiten.js) */
+.falte{--falz:0;--rand:1.6em;position:relative;z-index:0;flex:none;width:min(80vw,var(--b));display:flex;flex-direction:column;justify-content:center;min-height:min(calc(var(--svh)*56),24em);padding:2.4em 1.75em;color:#24170d;background:#efe6d2 content-box;box-shadow:0 1.5em 2.2em -1.1em rgba(24,18,10,.62);transform-origin:0 50%}
+.falte::before,.falte::after{content:'';position:absolute;z-index:-1;top:calc(var(--rand)*-.46);bottom:calc(var(--rand)*-.46);left:0;right:-.6px;background:0 0/100% 100% no-repeat;pointer-events:none}
+.falte:first-child::before,.falte:first-child::after,.falte:last-child::before,.falte:last-child::after{left:calc(var(--rand)*-.46)}
+.falte:last-child::before,.falte:last-child::after{left:-.6px;right:calc(var(--rand)*-.46);transform:scaleX(-1)}
+.falte:nth-child(3):not(:last-child)::before,.falte:nth-child(3):not(:last-child)::after{transform:scaleX(-1)}
+.falte::after{z-index:1;opacity:calc(var(--falz)*.62)}
+.nah .falte::before,html:not(.js) .falte::before{background-image:url(bilder/buetten-mitte.png);background-image:image-set(url(bilder/buetten-mitte.avif) type('image/avif'),url(bilder/buetten-mitte.png) type('image/png'))}.nah .falte::after,html:not(.js) .falte::after{background-image:url(bilder/buetten-schatten-mitte.png);background-image:image-set(url(bilder/buetten-schatten-mitte.avif) type('image/avif'),url(bilder/buetten-schatten-mitte.png) type('image/png'))}
+.nah.l-gruen .falte:nth-child(3)::before,html:not(.js) .l-gruen .falte:nth-child(3)::before{background-image:url(bilder/buetten-gras.png);background-image:image-set(url(bilder/buetten-gras.avif) type('image/avif'),url(bilder/buetten-gras.png) type('image/png'))}
+.nah .falte:first-child::before,.nah .falte:last-child::before,html:not(.js) .falte:first-child::before,html:not(.js) .falte:last-child::before{background-image:url(bilder/buetten-rand.png);background-image:image-set(url(bilder/buetten-rand.avif) type('image/avif'),url(bilder/buetten-rand.png) type('image/png'))}.nah .falte:first-child::after,.nah .falte:last-child::after,html:not(.js) .falte:first-child::after,html:not(.js) .falte:last-child::after{background-image:url(bilder/buetten-schatten-rand.png);background-image:image-set(url(bilder/buetten-schatten-rand.avif) type('image/avif'),url(bilder/buetten-schatten-rand.png) type('image/png'))}
 .falte .buch-text{font-size:1.1em}.falte .glow-line{color:var(--rost)}.falte.schluss .buch-text{font-size:1.4em;line-height:1.34;font-style:italic}
 
-.stimme .brief{position:relative;color:#f6efe0;background:var(--grund) radial-gradient(110% 90% at 30% 10%,rgba(255,255,255,.13),rgba(0,0,0,.2));padding:2.5em 2.5em 2.6em;box-shadow:0 30px 70px -22px rgba(20,16,14,.8)}
-.stimme .brief::before{content:'';position:absolute;top:.7em;right:.7em;bottom:.7em;left:.7em;border:1px solid rgba(246,239,224,.34);pointer-events:none}
-.pflaume{--grund:#5b2047}.blau{--grund:#22365c}.moos{--grund:#233a17}
-.stimme figcaption{position:relative;width:max-content;max-width:100%;margin-bottom:1.15em}
+/* Stimmen: Ledereinbände, wie man sie um 1500 in Venedig band. Flechtband und Rosetten sind blind geprägt, Linien und Laub in Gold (eigene Zeichnung) */
+.stimme .brief{--leder:4.6em;position:relative;z-index:0;color:#f8f0df;background:var(--grund);border-radius:.28em;padding:calc(var(--leder)*.98) calc(var(--leder)*1.02);text-shadow:0 1px 1px rgba(0,0,0,.5);box-shadow:.1em .16em 0 -.02em #17100c,.24em .34em 0 -.04em #d9caa6,.3em .42em 0 -.04em #a8946a,.4em .54em 0 -.02em #1c130e,0 2.2em 3.4em -1em rgba(14,10,8,.8)}
+.stimme .brief::before{content:'';position:absolute;z-index:-1;top:0;right:0;bottom:0;left:0;border:var(--leder) solid transparent;border-image-slice:200 fill;border-image-width:1;border-image-repeat:round;border-radius:.28em;pointer-events:none}
+.pflaume{--grund:#4a1a34}.blau{--grund:#1a2b4e}.moos{--grund:#203515}
+.nah .pflaume .brief::before,html:not(.js) .pflaume .brief::before{border-image-source:url(bilder/leder-pflaume.jpg);border-image-source:image-set(url(bilder/leder-pflaume.avif) type('image/avif'),url(bilder/leder-pflaume.jpg) type('image/jpeg'))}.nah .blau .brief::before,html:not(.js) .blau .brief::before{border-image-source:url(bilder/leder-blau.jpg);border-image-source:image-set(url(bilder/leder-blau.avif) type('image/avif'),url(bilder/leder-blau.jpg) type('image/jpeg'))}.nah .moos .brief::before,html:not(.js) .moos .brief::before{border-image-source:url(bilder/leder-moos.jpg);border-image-source:image-set(url(bilder/leder-moos.avif) type('image/avif'),url(bilder/leder-moos.jpg) type('image/jpeg'))}
+.stimme figcaption{position:relative;width:max-content;max-width:100%;margin-bottom:1.05em}
 /* Namen in der Textschrift: In der Zierschrift sieht das F wie ein E aus */
-.stimme figcaption b{display:block;font-weight:400;font-size:max(30px,2em);line-height:1.1}
-.stimme .brief::after{content:'“';position:absolute;top:.2em;right:.42em;font-size:5.6em;line-height:1;color:#ecd9b4;opacity:.5;pointer-events:none}.stimme figcaption span{display:block;margin-top:.4em;color:#ecd9b4}
+.stimme figcaption b{display:block;font-weight:400;font-size:max(30px,2em);line-height:1.1}.stimme figcaption span{display:block;margin-top:.35em;color:#ecd3a0}
+/* Licht von links oben auf dem Leder */
+.stimme{position:relative}.stimme::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:.28em;background:radial-gradient(120% 130% at 18% 0,rgba(255,236,205,.13),rgba(255,236,205,0) 46%,rgba(8,4,6,.17));pointer-events:none}
+/* Jede Stimme trägt ihr eigenes Zeichen in Gold: Tulpe, Stern, Zweig */
+.stimme .brief::after{content:'';position:absolute;z-index:-1;top:calc(var(--leder)*.86);right:calc(var(--leder)*.98);width:5.4em;height:5.4em;background:center/contain no-repeat;pointer-events:none}
+.nah .pflaume .brief::after,.nah .pflaume figcaption::before,html:not(.js) .pflaume .brief::after,html:not(.js) .pflaume figcaption::before{background-image:url(bilder/praegung-tulpe.png);background-image:image-set(url(bilder/praegung-tulpe.avif) type('image/avif'),url(bilder/praegung-tulpe.png) type('image/png'))}.nah .blau .brief::after,.nah .blau figcaption::before,html:not(.js) .blau .brief::after,html:not(.js) .blau figcaption::before{background-image:url(bilder/praegung-stern.png);background-image:image-set(url(bilder/praegung-stern.avif) type('image/avif'),url(bilder/praegung-stern.png) type('image/png'))}.nah .moos .brief::after,.nah .moos figcaption::before,html:not(.js) .moos .brief::after,html:not(.js) .moos figcaption::before{background-image:url(bilder/praegung-zweig.png);background-image:image-set(url(bilder/praegung-zweig.avif) type('image/avif'),url(bilder/praegung-zweig.png) type('image/png'))}
 .stimme blockquote{font-size:1.12em;line-height:1.44;font-style:italic}.stimme .glow-line{color:#f3d9a4}
-.stimme.kurz{width:min(84vw,calc(var(--b)*1.35))}.stimme.kurz blockquote{font-size:1.5em;line-height:1.34}
-.stimme.lang{width:min(86vw,calc(var(--b)*2.25))}.stimme.lang blockquote{columns:2;column-gap:2.4em}.stimme.lang p+p{margin-top:.7em}.stimme.lang p{orphans:2;widows:2}
+.stimme.kurz{width:min(86vw,calc(var(--b)*1.62))}.stimme.kurz blockquote{font-size:1.5em;line-height:1.34}
+.stimme.lang{width:min(90vw,calc(var(--b)*2.6))}.stimme.lang blockquote{columns:2;column-gap:2.4em}.stimme.lang p+p{margin-top:.7em}.stimme.lang p{orphans:2;widows:2}
 
 .halt.offen{width:min(88vw,calc(var(--b)*2.1))}
 .offen-buch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);color:#1f1510;box-shadow:0 0 0 .5em #2d4718,0 .3em 0 .5em #1b2c0e,0 36px 70px -14px rgba(16,22,8,.85)}
@@ -66,12 +80,12 @@
  .stimme.lang{width:max-content}.stimme.lang blockquote{columns:auto;display:flex;gap:2em}.stimme.lang p{flex:none;width:min(68vw,15.5em)}.stimme.lang p+p{margin-top:0}
 }
 @media(max-width:860px),(orientation:portrait){
- .falte{padding:1.8em 1.4em}.stimme .brief{padding:2em 1.6em 2.1em}.stimme.kurz blockquote{font-size:1.24em}
+ .falte{padding:1.8em 1.5em}.stimme .brief{--leder:3.1em;padding:calc(var(--leder)*.92) calc(var(--leder)*.84)}.stimme .brief::after{width:3.7em;height:3.7em;top:calc(var(--leder)*.9);right:calc(var(--leder)*.9)}.stimme.kurz blockquote{font-size:1.24em}
  .halt.offen{width:min(84vw,calc(var(--b)*1.2))}.offen-buch{grid-template-columns:1.1em minmax(0,1fr)}.offen-buch .links img{display:none}.offen-buch .rechts{padding:1.8em 1.4em 2em 1.6em}.halt.offen .quote-text{font-size:1.2em}
 }
 @media(max-height:560px) and (orientation:landscape){
- .falte{min-height:0;padding:20px 26px}.falte .buch-text{font-size:1em}.stimme .brief{padding:22px 30px}.stimme figcaption{margin-bottom:.6em}.stimme figcaption b{font-size:26px}.stimme.kurz blockquote{font-size:1.2em}
+ .falte{min-height:0;padding:20px 26px}.falte .buch-text{font-size:1em}.stimme .brief{--leder:48px;padding:40px 46px}.stimme .brief::after{width:62px;height:62px;top:40px;right:46px}.stimme figcaption{margin-bottom:.6em}.stimme figcaption b{font-size:26px}.stimme.kurz blockquote{font-size:1.2em}
  .offen-buch .rechts{padding:20px 26px 22px 30px}.offen figcaption{font-size:22px;margin-bottom:.4em}.halt.offen .quote-text{font-size:1.1em;line-height:1.36}.stimme.lang p{width:19em}
 }
-/* iPad quer: dort sitzt das Fernrohr genau über dem Anführungszeichen */
-@media(min-width:861px) and (max-width:1100px){.stimme.lang .brief::after{display:none}}
+/* Schmal: Das Zeichen steht über dem Namen und wandert mit ihm mit, damit es ihn nie berührt */
+@media(max-width:600px){.stimme .brief::after{display:none}.stimme figcaption::before{content:'';display:block;width:3.7em;height:3.7em;margin:0 0 .6em;background:center/contain no-repeat}}

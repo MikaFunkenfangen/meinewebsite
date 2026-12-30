@@ -36,8 +36,11 @@ if(fest)U.bei.push({messen(H){R.forEach(r=>{const B=r.B=r.buehne.clientWidth,luf
   r.P.forEach(p=>{const l=p.x-r.x,fern=l>B*1.12||l+p.b<-B*.12;if(fern!==p.fern){p.fern=fern;p.h.classList.toggle('fern',fern)}if(fern)return;
    const an=raus((B*1.04-l)/(B*.42)),ab=klemm(-(l+p.b*.5)/(p.b*.7)),m=(l+p.b/2)/B-.5;
    p.h.style.transform=flach||p.breit?`translate3d(0,${p.y.toFixed(1)}px,0)`:`perspective(1500px) translate3d(${((1-an)*.05*B).toFixed(1)}px,${(p.y+(1-an)*H*.09*(p.v<0?-1:1)).toFixed(1)}px,0) rotateY(${((1-an)*-34+ab*24).toFixed(2)}deg) rotate(${((1-an)*(p.v<0?-3:3)).toFixed(2)}deg)`;
-   // Das Faltblatt klappt Seite um Seite auf; beim langen Brief wandert der Name mit, damit immer klar ist, wer spricht
-   p.F.forEach((f,i)=>{const w=flach||!i?0:Math.round((1-klemm((B-l-f.x)/(f.b*.8)))*-78);if(w!==f.w){f.w=w;f.e.style.transform=w?`perspective(1800px) rotateY(${-w}deg)`:'';f.e.style.setProperty('--falz',(w/-78).toFixed(2))}});
+   // Das Leporello steht im Zickzack: Jede Seite beginnt, wo die vorige endet, und klappt auf, sobald ihr Platz ins Bild kommt.
+   // Alle teilen sich einen Blickpunkt in der Bildmitte, darum wandern die Falze beim Blättern räumlich mit
+   if(p.F.length){let X=0,Z=0;const P=Math.max(1500,B*1.25);p.F.forEach((f,i)=>{const zu=flach?0:i?1-klemm((B-l-f.x)/f.b):0,w=flach?0:(i%2?-1:1)*(14+zu*64),c=B/2-l-f.x,t=flach?'':`translateX(${c.toFixed(1)}px) perspective(${P.toFixed(0)}px) translate3d(${(X-f.x-c).toFixed(1)}px,0,${Z.toFixed(1)}px) rotateY(${w.toFixed(2)}deg)`;
+     X+=f.b*Math.cos(w*Math.PI/180);Z-=f.b*Math.sin(w*Math.PI/180);if(t!==f.t){f.t=t;f.e.style.transform=t}const s=Math.round((zu*.9+(w>0?.13:0))*50)/50;if(s!==f.w){f.w=s;f.e.style.setProperty('--falz',s)}})}
+   // Beim langen Brief wandert der Name mit, damit immer klar ist, wer spricht
    if(p.N){const n=Math.round(klemm(-l,0,p.nw));if(n!==p.nx){p.nx=n;p.N.style.transform=n?`translate3d(${n}px,0,0)`:''}}
    if(p.innen)p.innen.style.setProperty('--px',(m*-7).toFixed(2)+'%');
    if(!p.da&&l<B*.88&&vor<.6){p.da=true;p.h.classList.add('da')}

@@ -3,7 +3,7 @@
 const klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),glatt=x=>{x=klemm(x);return x*x*(3-2*x)},raus=x=>1-Math.pow(1-klemm(x),3);
 const U=window.unter={still,klemm,glatt,raus,bei:[],zx:0,zy:0};let zX=0,zY=0,wach=true,mY=-1,mZ=9;
 // Bilder: erst laden, wenn man in die Nähe kommt
-const lade=e=>{$$('[data-srcset]',e).forEach(s=>{s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')});$$('[data-src]',e).forEach(b=>{b.src=b.dataset.src;b.removeAttribute('data-src')})};U.lade=lade;
+const lade=e=>{e.classList.add('nah');$$('[data-srcset]',e).forEach(s=>{s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')});$$('[data-src]',e).forEach(b=>{b.src=b.dataset.src;b.removeAttribute('data-src')})};U.lade=lade;
 const sieh=(L,f,rand)=>{if(!('IntersectionObserver'in window))return L.forEach(e=>f(e,true));const o=new IntersectionObserver(E=>E.forEach(e=>f(e.target,e.isIntersecting,o)),{rootMargin:rand});L.forEach(e=>o.observe(e))};
 sieh($$('[data-lade]'),(e,da,o)=>{if(da){lade(e);o&&o.unobserve(e)}},'140% 0px');
 sieh($$('.auf'),(e,da,o)=>{if(da){e.classList.add('an');o&&o.unobserve(e)}},'0px 0px -9% 0px');
