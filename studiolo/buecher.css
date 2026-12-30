@@ -49,7 +49,8 @@
 .land .gross .bogen{max-width:min(78vw,1700px)}.land .gross .quote-text{max-width:none}
 .land .bogen .quote-author{color:var(--rost)}
 .land .holz,.land .video,.land .seite{box-shadow:0 26px 56px -20px rgba(30,24,16,.75)}
-.zettel{display:table;padding:.26em .55em .32em;background:#f4eddd;color:#1f1510;box-shadow:0 16px 34px -14px rgba(30,24,16,.6)}.teil .zettel{font-size:max(34px,min(3.7vw,94px));margin-bottom:.6em}
+/* Überschriften frei auf dem Gemälde: helle, leuchtende Schrift. Der schmale dunkle Saum hält sie auch vor Schnee und hellem Laub lesbar */
+.lichtschrift{--saum:20,36,42;color:#fffaeb;-webkit-text-stroke:.014em currentColor;text-shadow:0 0 .03em rgba(var(--saum),.95),0 .015em .07em rgba(var(--saum),.95),0 0 .16em rgba(var(--saum),.8),0 0 .4em rgba(var(--saum),.6),0 0 .9em rgba(255,222,150,.6)}.l-gruen .lichtschrift{--saum:16,32,8}.teil .lichtschrift{font-size:max(36px,min(4.1vw,104px))}
 .l-gruen{padding-bottom:calc(var(--svh)*116)}
 
 /* Kolumnen: ein Blatt blaues Papier schiebt sich über die Landschaft, die Hefte fächern sich beim Scrollen auf */
@@ -83,7 +84,7 @@
  .w-lila .werk-text{position:absolute;left:var(--pad);right:var(--pad);width:auto;top:calc(var(--fy) + var(--u)*1.02)}.w-lila .subtitle{font-size:min(5vw,calc(var(--fs)*1.28))}.w-lila.werk h1{font-size:min(13.4vw,7.4vh)}
  .w-gruen.werk::before{right:0;left:0;width:auto;top:40%;bottom:-8%;background:radial-gradient(90% 50% at 50% 50%,rgba(253,251,234,.97),rgba(252,249,226,.92) 56%,rgba(250,246,214,.5) 80%,rgba(250,246,214,0))}
  .wandel{height:calc(var(--svh)*110)}
- .land .gross .bogen{max-width:none}.teil .zettel{font-size:min(9.4vw,68px)}.welt-halt img{object-position:50% 40%}
+ .land .gross .bogen{max-width:none}.welt-halt img{object-position:50% 40%}
  /* Handy und Hochformat: die Hefte ziehen beim Scrollen groß vorbei */
  .kol-kopf{width:auto;margin:0;padding:0}.kolumnen h2{font-size:min(18.6vw,14vh);text-align:left}.kolumnen .kolumnen-sub{text-align:left;font-size:min(5vw,calc(var(--fs)*1.5));margin-top:.4em}
  .kolumnen .register{margin-top:calc(var(--svh)*6)}.kolumnen .kolumne{padding:1em 0;gap:.2em}.kolumnen .kolumne-mag{font-size:min(9.4vw,64px)}
