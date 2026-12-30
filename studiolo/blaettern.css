@@ -22,15 +22,9 @@
 /* Worte kommen nacheinander aufs Papier */
 .wort{opacity:.16;transition:opacity .45s}.wort.da{opacity:1}
 
-/* Wegweiser unter der Reise */
-.leiste{position:absolute;z-index:3;left:50%;bottom:calc(env(safe-area-inset-bottom) + var(--pfeil) + 12px);transform:translateX(-50%);display:flex;background:#f4eddd;color:#1f1510;box-shadow:0 12px 28px -12px rgba(30,24,16,.7);white-space:nowrap}
-.leiste button{padding:.62em 1.05em .72em;min-height:44px;font-style:italic;font-size:max(17px,calc(var(--fs)*.84));line-height:1.2;transition:color .3s}.leiste button.hier{color:var(--rost)}@media(hover:hover){.leiste button:hover{color:var(--rost)}}
-.leiste button:focus-visible{outline-color:var(--rost);outline-offset:-4px}
-.leiste>i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rost);transform:scaleX(0);transform-origin:0 50%}
-
-@media(max-width:860px),(orientation:portrait){.leiste button{display:none}.leiste button.hier{display:block}.bahn{--b:calc(var(--fs)*18*var(--k,1))}.halt.weit .quote-text{font-size:1.24em}.halt.r-film,.halt.r-bild{width:min(84vw,900px)}}
+@media(max-width:860px),(orientation:portrait){.bahn{--b:calc(var(--fs)*18*var(--k,1))}.halt.weit .quote-text{font-size:1.24em}.halt.r-film,.halt.r-bild{width:min(84vw,900px)}}
 @media(max-width:860px),(orientation:portrait){.halt h2.lichtschrift{font-size:min(9.8vw,72px);white-space:nowrap}}
-@media(max-height:560px) and (orientation:landscape){.bahn{--b:calc(var(--fs)*27*var(--k,1));gap:7vw}.halt .bogen{padding:20px 26px}.halt h2{font-size:32px}.halt h2.lichtschrift{font-size:30px}.halt.r-film{width:calc(var(--svh)*88)}.halt.r-bild{width:calc(var(--svh)*76)}.halt .holz{border-width:12px}.halt.weit .quote-text{font-size:1.2em}.buechlein{--bh:calc(var(--svh)*68)}.leiste{bottom:26px}.leiste button{padding-top:.4em;padding-bottom:.5em}}
+@media(max-height:560px) and (orientation:landscape){.bahn{--b:calc(var(--fs)*27*var(--k,1));gap:7vw}.halt .bogen{padding:20px 26px}.halt h2{font-size:32px}.halt h2.lichtschrift{font-size:30px}.halt.r-film{width:calc(var(--svh)*88)}.halt.r-bild{width:calc(var(--svh)*76)}.halt .holz{border-width:12px}.halt.weit .quote-text{font-size:1.2em}.buechlein{--bh:calc(var(--svh)*68)}}
 
 /* Medien: zweite Reihe unter den Texten, Videos und Pressefotos groß nebeneinander */
 .medien .halt.r-film{width:min(84vw,calc(var(--svh)*108*var(--k,1)),1800px)}.medien .halt.r-bild{width:min(82vw,calc(var(--svh)*92*var(--k,1)),1600px)}
