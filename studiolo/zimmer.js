@@ -1,5 +1,5 @@
 // Das Studierzimmer: ein eigens gebautes Zimmer aus Holzprofilen, Pilastern und Bücherregalen. Farbe und Licht sind vorberechnet (raum-*.avif), das Netz steht in raum.bin.
-// Beim Laden gehen die Türen auf, beim Scrollen geht man hindurch in die Landschaft. Gezeichnet wird nur, wenn sich etwas bewegt.
+// Am Anfang sind die Türen ganz zu. Beim Scrollen gehen sie auf und man geht hindurch in die Landschaft. Gezeichnet wird nur, wenn sich etwas bewegt.
 (()=>{const D=document,T=D.querySelector('.einzug'),C=D.querySelector('.zimmer');if(!T||!C)return;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,R=D.documentElement,klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),glatt=x=>{x=klemm(x);return x*x*(3-2*x)};
 let g=null;try{g=C.getContext('webgl',{antialias:true,alpha:false,powerPreference:'low-power'})}catch(e){}
@@ -49,36 +49,34 @@ q('land-vorn',[[vx(lx-LB/2),vy(unten),vz],[vx(lx+LB/2),vy(unten),vz],[vx(lx+LB/2
 // Der Mond hängt zwischen Himmel und Fels: erst im Türspalt, dann steigt er über dem Tal auf
 q('mond',[[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]],voll,4);E.splice(-1,0,E.pop());
 for(const e of E){e.v=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,e.v);g.bufferData(g.ARRAY_BUFFER,e.d,g.STATIC_DRAW)}
-const tx={},RB=['raum-farbe','raum-innen','raum-spalt','raum-offen'],namen=[...new Set(E.map(e=>e.b)),...RB];let nv=0,rv=null,ri=null;let da=0,bereit=false,auf=0,start=0,p=0,pm=0,tot=false;const grenze=g.getParameter(g.MAX_TEXTURE_SIZE),an=g.getExtension('EXT_texture_filter_anisotropic');
+const tx={},RB=['raum-farbe','raum-innen','raum-spalt','raum-offen'],namen=[...new Set(E.map(e=>e.b)),...RB];let nv=0,rv=null,ri=null;let da=0,bereit=false,p=0,pm=0,tot=false;const grenze=g.getParameter(g.MAX_TEXTURE_SIZE),an=g.getExtension('EXT_texture_filter_anisotropic');
 const scharf=innerWidth*(devicePixelRatio||1)>1500&&grenze>=4096&&!((window.leistung||{}).stufe>1),hoch=n=>Math.pow(2,Math.min(scharf?12:11,Math.ceil(Math.log2(n))));
 const lege=(n,b)=>{let s=b;const W=Math.min(hoch(b.naturalWidth),grenze),Hh=Math.min(hoch(b.naturalHeight),grenze);if(W!==b.naturalWidth||Hh!==b.naturalHeight){s=D.createElement('canvas');s.width=W;s.height=Hh;s.getContext('2d').drawImage(b,0,0,W,Hh)}
  const o=tx[n]=g.createTexture();g.bindTexture(g.TEXTURE_2D,o);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.generateMipmap(g.TEXTURE_2D);
  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);const w=g.CLAMP_TO_EDGE;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,w);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,w);if(an)g.texParameterf(g.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8)};
-const fertig=()=>{if(++da===namen.length+1){(window.anfang||Promise.resolve()).then(()=>{if(tot)return;bereit=true;start=performance.now()+650;male(true);requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('zimmer-da')))})}}; // erst deckungsgleich über das Standbild (bilder/anfang-*) blenden, dann gehen die Türen auf. Wer den Raum ändert, muss die Standbilder neu aufnehmen.
+const fertig=()=>{if(++da===namen.length+1){(window.anfang||Promise.resolve()).then(()=>{if(tot)return;bereit=true;male();requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('zimmer-da')))})}}; // erst deckungsgleich über das Standbild (bilder/anfang-*) blenden, die Türen bleiben zu, bis man scrollt. Wer den Raum ändert, muss die Standbilder neu aufnehmen.
 fetch('studiolo/bilder/raum.bin').then(a=>{if(!a.ok)throw 0;return a.arrayBuffer()}).then(b=>{if(tot)return;nv=b.byteLength/64;rv=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,rv);g.bufferData(g.ARRAY_BUFFER,b,g.STATIC_DRAW);const d=new Uint16Array(nv*6);for(let i=0;i<nv;i++)d.set([0,1,2,0,2,3].map(k=>k+i*4),i*6);ri=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ri);g.bufferData(g.ELEMENT_ARRAY_BUFFER,d,g.STATIC_DRAW);fertig()}).catch(ohne);
 const lade=n=>{const b=new Image;let alt=false;b.onload=()=>{if(tot)return;try{lege(n,b)}catch(e){return ohne()}fertig()};
  b.onerror=()=>{if(alt)return ohne();alt=true;b.src='studiolo/bilder/'+n+(n==='land-vorn'?'.png':'.jpg')};b.src='studiolo/bilder/'+n+((n==='land'||n==='mond'||RB.includes(n))&&!scharf?'-klein':'')+'.avif'};
 let B=0,Hh=0,o=0,h=0,mal=0,letzt='';
 const mass=()=>{const s=(window.leistung||{}).stufe||0,d=Math.min(devicePixelRatio||1,[1.75,1.25,.8][s]);B=C.clientWidth;Hh=C.clientHeight;C.width=Math.round(B*d);C.height=Math.round(Hh*d);o=T.getBoundingClientRect().top+scrollY;h=T.offsetHeight-Hh;letzt='';male()};
 const mond=(e,a)=>{const s=glatt(pm/.5),t=glatt((pm-.5)/.5),quer=a>1,z=-6.5,r=(quer?.46:.52)+.34*s+.12*t,x=(quer?-.07:-.3)+((quer?-2.7:-.75)*s)+(quer?-.7:-.2)*t,y=(quer?1.95:2.35)+(quer?.95:.75)*s+.45*t,l=window.mondLicht(-.75+pm*1.7),d=e.d,k=r*2;[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]].forEach((c,i)=>{d[i*5]=x+c[0]*k;d[i*5+1]=y+c[1]*k;d[i*5+2]=z});g.bindBuffer(g.ARRAY_BUFFER,e.v);g.bufferData(g.ARRAY_BUFFER,d,g.DYNAMIC_DRAW);g.uniform3f(U.mL,l[0],l[1],l[2]);g.uniform3f(U.mD,.3-pm*.7,.08,.016)};
-const zeichne=()=>{mal=0;if(!bereit||tot)return;const jetzt=performance.now();let t=still?1:klemm((jetzt-start)/2300);auf=1-Math.pow(1-t,3.2);
- const a=B/Hh,zx=still?0:(window.zeiger||0),zy=still?0:(window.zeigerY||0),f=a>1?2:a>.62?1.7:1.52,s=p*p*(3-2*p);
+const zeichne=()=>{mal=0;if(!bereit||tot)return; const a=B/Hh,zx=still?0:(window.zeiger||0),zy=still?0:(window.zeigerY||0),f=a>1?2:a>.62?1.7:1.52,s=p*p*(3-2*p);
  // Kamerafahrt: durch die Tür bis vor die Landschaft, die am Ende den ganzen Bildschirm füllt
  const dEnde=Math.min(6.2,.94*LH*f/2,.94*LB*f/2/a),zE=lz+dEnde,cz=z0+(zE-z0)*s,anfangY=a>1?.66:.6,cy=anfangY+(ly-.05-anfangY)*glatt((p-.25)/.75),cx=om*(a>1?.6:1)+((a>1?.62:.2)-om*(a>1?.6:1))*Math.pow(klemm((Z-.05-cz)/(Z-.05-zE+.001)),1.5);
  const frei=Math.max(0,LB/2-(cz-lz)*a/f*1.03),ran=s>.6?1:0,kx=ran?klemm(cx+zx*.035,lx-frei,lx+frei):cx+zx*.035,hf=(cz-lz)/f*1.01,ky=cz<.15&&LH/2>hf?klemm(cy-zy*.02,ly-LH/2+hf,ly+LH/2-hf):cy-zy*.02,dreh=-zx*.018,n=.02,F=40,co=Math.cos(dreh),si=Math.sin(dreh);
  const A=f/a,q1=(F+n)/(n-F),q2=2*F*n/(n-F),tX=-(co*kx+si*cz),tZ=-(-si*kx+co*cz);
  const m=[A*co,0,-si*q1,si, 0,f,0,0, A*si,0,co*q1,-co, A*tX,-f*ky,tZ*q1+q2,-tZ];
- const key=[cz.toFixed(4),kx.toFixed(4),ky.toFixed(4),auf.toFixed(4),pm.toFixed(4),C.width,C.height].join();if(key!==letzt){letzt=key;
+ const key=[cz.toFixed(4),kx.toFixed(4),ky.toFixed(4),p.toFixed(4),pm.toFixed(4),C.width,C.height].join();if(key!==letzt){letzt=key;
   g.viewport(0,0,C.width,C.height);g.clearColor(.05,.04,.03,1);g.enable(g.DEPTH_TEST);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.useProgram(P);g.uniformMatrix4fv(U.m,false,m);
-  const w=auf*(.72+1.*glatt(p/.34));g.uniform1f(U.auf,klemm(1-Math.cos(w)+.02));g.uniform1f(U.licht,.95);g.uniform3f(U.oeff,ow,oh,om);g.enableVertexAttribArray(0);g.enableVertexAttribArray(1);
+  const w=1.72*glatt(p/.34);g.uniform1f(U.auf,klemm(1-Math.cos(w)+.02));g.uniform1f(U.licht,.95);g.uniform3f(U.oeff,ow,oh,om);g.enableVertexAttribArray(0);g.enableVertexAttribArray(1);
   const drin=cz<Z-.05;if(!drin){g.useProgram(PR);g.uniformMatrix4fv(UR.m,false,m);const k1=glatt(w/.72),k2=klemm((w-.72)/.98),auf2=Math.max(.02,1-Math.cos(w));g.uniform3f(UR.a,.85,k1*(1-k2),k2);g.uniform3f(UR.auge,kx,ky,cz);g.uniform4f(UR.spalt,om,ow*.5*auf2,oh,2.6);RB.forEach((n,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,tx[n]);g.uniform1i(UR[['t','t1','t2','t3'][i]],i)});g.activeTexture(g.TEXTURE0);
    g.bindBuffer(g.ARRAY_BUFFER,rv);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ri);g.enableVertexAttribArray(2);g.vertexAttribPointer(0,3,g.SHORT,true,16,0);g.vertexAttribPointer(1,2,g.UNSIGNED_SHORT,true,16,8);g.vertexAttribPointer(2,4,g.BYTE,true,16,12);g.drawElements(g.TRIANGLES,nv*6,g.UNSIGNED_SHORT,0);g.disableVertexAttribArray(2);g.useProgram(P)}
   for(const e of E){if(drin&&cz<Z-.6&&e.art<2)continue;const v=e.art>2.5;if(v){g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false)}
    g.uniform1f(U.art,e.art);const hl=e.art>1?1.42-.27*s:e.blatt?1.5:1;g.uniform3f(U.ton,hl,hl*(1-.03*(1-s)),hl*(1-.1*(1-s)));
    if(e.blatt)g.uniform4f(U.blatt,e.blatt[0],w,Z,e.blatt[1]);else g.uniform4f(U.blatt,0,0,0,0);
    if(e.art===4)mond(e,a);
-   g.bindTexture(g.TEXTURE_2D,tx[e.b]);g.bindBuffer(g.ARRAY_BUFFER,e.v);g.vertexAttribPointer(0,3,g.FLOAT,false,20,0);g.vertexAttribPointer(1,2,g.FLOAT,false,20,12);g.drawArrays(g.TRIANGLES,0,6);if(v){g.disable(g.BLEND);g.depthMask(true)}}}
- if(t<1&&!still)male()};
+   g.bindTexture(g.TEXTURE_2D,tx[e.b]);g.bindBuffer(g.ARRAY_BUFFER,e.v);g.vertexAttribPointer(0,3,g.FLOAT,false,20,0);g.vertexAttribPointer(1,2,g.FLOAT,false,20,12);g.drawArrays(g.TRIANGLES,0,6);if(v){g.disable(g.BLEND);g.depthMask(true)}}}};
 const male=()=>{if(!mal)mal=requestAnimationFrame(zeichne)};
 C.addEventListener('webglcontextlost',e=>{e.preventDefault();tot=true;ohne()});
 window.zimmer={bild(y){if(y>o+h+Hh*1.1)return;p=klemm((y-o)/(h*.6));pm=still?0:klemm((y-o)/h);male()}};
